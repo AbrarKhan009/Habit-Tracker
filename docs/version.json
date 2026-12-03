@@ -1,11 +1,9 @@
 {
-  "versionCode": 16,
-  "versionName": "1.6.2",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=16",
+  "versionCode": 17,
+  "versionName": "1.6.3",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=17",
   "notes": [
-    "Sign in with Google, email or username \u2014 your data is saved online automatically",
-    "Prayer times now match Takaful Mosque Chemnitz (can be turned off in Settings)",
-    "New About section in Settings",
-    "Google Drive backup removed \u2014 online saving replaces it; app is smaller"
+    "After \u201cNo, I slipped\u201d you can pick what led to it, plus a private note",
+    "Streak tab shows what leads to your slips"
   ]
 }

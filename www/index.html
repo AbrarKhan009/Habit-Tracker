@@ -250,13 +250,13 @@ table.wk{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}.wk t
 <div class="toast" id="toast"></div>
 <script>
 {
-const APPV='1.6.2',APPCODE=16,UPD_URL='https://abrarkhan009.github.io/Habit-Tracker/version.json';
+const APPV='1.6.3',APPCODE=17,UPD_URL='https://abrarkhan009.github.io/Habit-Tracker/version.json';
 const P=[{k:'fajr',n:'Fajr',a:'الفجر'},{k:'dhuhr',n:'Dhuhr',a:'الظهر'},{k:'asr',n:'Asr',a:'العصر'},{k:'maghrib',n:'Maghrib',a:'المغرب'},{k:'isha',n:'Isha',a:'العشاء'},{k:'witr',n:'Witr',a:'الوتر'}];
 const LS='qaza-tracker-v1',MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DEFH=()=>[{id:'de',n:'German',m:30},{id:'ca',n:'Career step',m:30}].map(h=>({...h,c:today()}));
 const CHIPS=[['cv','Worked on CV'],['li','Updated LinkedIn'],['js','Searched jobs'],['ai','AI learning / project'],['lt','Wrote a cover letter']];
 const zeros=()=>Object.fromEntries(P.map(p=>[p.k,0]));
-const blank=()=>({v:1,witr:true,days:{},backlog:zeros(),made:zeros(),sd:{},rt:{},sinInit:true,careerInit:true,asrH:true,mosq:true,city:'chemnitz',cityInit:true,safe:true,exInit:true,xw:{},why:{},rev:{},rem:{on:true,start:true,warn:true,warnMin:30,nudge:true,t:{de:'19:00',ca:'17:00'},ex:'09:00',ev:'21:30'},hab:DEFH(),hd:{},cl:{},ja:{}});
+const blank=()=>({v:1,witr:true,days:{},backlog:zeros(),made:zeros(),sd:{},rt:{},sinInit:true,careerInit:true,asrH:true,mosq:true,city:'chemnitz',cityInit:true,safe:true,exInit:true,xw:{},why:{},rev:{},sn:{},rem:{on:true,start:true,warn:true,warnMin:30,nudge:true,t:{de:'19:00',ca:'17:00'},ex:'09:00',ev:'21:30'},hab:DEFH(),hd:{},cl:{},ja:{}});
 const SEED={};
 const seeded=()=>({...blank()});
 const $=id=>document.getElementById(id);
@@ -280,8 +280,9 @@ function clean(o){const s=blank();if(!o||typeof o!=='object')return s;s.witr=o.w
   if(o.exInit!==true)s.hab=s.hab.filter(x=>x.id!=='ex');
   if(o.rem&&typeof o.rem==='object'){const r=o.rem,tm=v=>typeof v==='string'&&/^\d{2}:\d{2}$/.test(v)?v:'';for(const k of ['on','start','warn','nudge'])s.rem[k]=r[k]!==false;s.rem.warnMin=[15,30,45,60].includes(r.warnMin)?r.warnMin:30;s.rem.ex=tm(r.ex);s.rem.ev=tm(r.ev);s.rem.t={};if(r.t&&typeof r.t==='object')for(const k in r.t)if(/^[a-z0-9]{1,12}$/.test(k))s.rem.t[k]=tm(r.t[k])}
   s.savedAt=Number.isFinite(+o.savedAt)?+o.savedAt:0;
-  const DK=/^\d{4}-\d{2}-\d{2}$/,RS=['lazy','late','sleep','noalarm','snooze','tired','phone','shift','noplan','forgot','sick','busy','other'];
-  if(o.why&&typeof o.why==='object')for(const k in o.why){if(!DK.test(k)||!o.why[k]||typeof o.why[k]!=='object')continue;const r={};for(const key in o.why[k])if(/^[pxg]:[a-z0-9]{1,12}$/.test(key)&&typeof o.why[k][key]==='string'){const v=o.why[k][key].split(',').filter(x=>RS.includes(x)).join(',');if(v)r[key]=v};if(Object.keys(r).length)s.why[k]=r}
+  if(o.sn&&typeof o.sn==='object')for(const k in o.sn)if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&typeof o.sn[k]==='string'&&o.sn[k].trim())s.sn[k]=o.sn[k].slice(0,400);
+  const DK=/^\d{4}-\d{2}-\d{2}$/,RS=['scroll','night','insta','xapp','otherapp','bored','stress','nosleep','blocker','alone','lazy','late','sleep','noalarm','snooze','tired','phone','shift','noplan','forgot','sick','busy','other'];
+  if(o.why&&typeof o.why==='object')for(const k in o.why){if(!DK.test(k)||!o.why[k]||typeof o.why[k]!=='object')continue;const r={};for(const key in o.why[k])if(/^[pxgs]:[a-z0-9]{1,12}$/.test(key)&&typeof o.why[k][key]==='string'){const v=o.why[k][key].split(',').filter(x=>RS.includes(x)).join(',');if(v)r[key]=v};if(Object.keys(r).length)s.why[k]=r}
   if(o.rev&&typeof o.rev==='object')for(const k in o.rev){const v=o.rev[k];if(!DK.test(k)||!v||typeof v!=='object')continue;const r={};for(const f of ['good','bad','next'])if(typeof v[f]==='string')r[f]=v[f].slice(0,600);if(Number.isFinite(+v.at))r.at=+v.at;s.rev[k]=r}
   return s}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -445,6 +446,11 @@ function longest(){const r=rels();let best=0;for(let i=1;i<r.length;i++)best=Mat
 function clockTxt(){const e=elapsed();if(e===null)return 'No slip recorded yet';const h=Math.floor(e/36e5)%24,m=Math.floor(e/6e4)%60,s=Math.floor(e/1e3)%60;return `${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s on top`}
 function cheer(d){if(d===0)return 'Today is day one. One day at a time — just win today.';if(d<3)return 'Great start. The first days are the hardest; keep going.';if(d<7)return 'Your nafs is getting weaker every day you say no.';if(d<14)return 'Over a week! Your mind is starting to reset. Don’t trade this for a moment.';if(d<30)return 'Strong. Guard your eyes and your phone — that is where most slips start.';if(d<90)return 'MashaAllah, real discipline. Keep thanking Allah for this strength.';return 'MashaAllah! This is who you are now. Stay humble and keep making dua.'}
 let urge=false,slipped=false;
+function slipCard(){const c={};let n=0,last=null;Object.keys(S.why).sort().forEach(k=>{const v=(S.why[k]||{})['s:clean'];if(v){n++;last=k;v.split(',').forEach(r=>c[r]=(c[r]||0)+1)}});
+  const rs=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(!n)return '';const mx=rs[0][1];
+  return `<div class="card"><h3>What leads to your slips</h3><p>${n} ${n===1?'slip':'slips'} with reasons. Biggest trigger: <b>${WHYL[rs[0][0]]}</b>.</p>
+  ${rs.slice(0,6).map(([r,v])=>`<div class="wb"><span>${WHYL[r]}</span><div class="bar"><i style="width:${Math.round(v*100/mx)}%"></i></div><b>${v}</b></div>`).join('')}
+  ${last?`<p style="margin:10px 0 0">Last slip: <b>${shortDay(last)}</b> — ${esc(whyLabel(S.why[last]['s:clean']))}${S.sn[last]?`<br><i>“${esc(S.sn[last])}”</i>`:''}</p>`:''}</div>`}
 function vSin(){
   const e=elapsed(),days=e===null?0:Math.floor(e/864e5),t=today(),s=S.sd[t];
   const next=GOALS.find(g=>g>days)||days+1,prev=[0,...GOALS].filter(g=>g<=days).pop()||0,pct=Math.round((days-prev)*100/Math.max(1,next-prev));
@@ -458,6 +464,8 @@ function vSin(){
   <button class="btn ${urge?'warn':''}" style="width:100%;margin-bottom:12px" data-urge>${urge?'Close':'I’m feeling an urge right now'}</button>
   ${urge?`<div class="card urge"><h3>Do this now — the urge passes in 10–15 minutes</h3><ol><li>Get up and leave the room. Go where other people are.</li><li>Put your phone in another room or close the app/browser.</li><li>Say: A‘ūdhu billāhi min ash-shayṭān ir-rajīm.</li><li>Make wudu with cold water and pray 2 rakat.</li><li>Do 20 push-ups or go for a fast 10-minute walk.</li><li>Remember: ${days} ${days===1?'day':'days'} of effort. Is one moment worth losing them?</li></ol></div>`:''}
   <div class="quote"><p>${q[0]}</p><small>${q[1]}</small></div>
+  ${(()=>{const t=today(),k=S.sd[t]==='r'?t:Object.keys(S.sd).filter(x=>S.sd[x]==='r'&&x>=addDays(t,-6)&&!whyGet(x,'s:clean')).sort().pop();return k&&!whyGet(k,'s:clean')?`<button class="btn ghost" style="width:100%;margin-bottom:12px" data-slipwhy="${k}">Add what led to the slip${k===t?'':' on '+shortDay(k)}</button>`:''})()}
+  ${slipCard()}
   <div class="card"><h3>Last 14 days</h3><p style="margin:0">Tap a day to mark it: clean → slipped → clear.</p><div class="strip">${strip}</div></div>
   <div class="stats"><div><b>${longest()}</b><small>Best streak</small></div><div><b>${Object.values(S.sd).filter(v=>v==='c').length}</b><small>Clean check-ins</small></div><div><b>${relM}</b><small>Slips this month</small></div></div>
   <p class="note">Only you can see this. It counts full days since your last slip.</p>`}
@@ -660,7 +668,8 @@ setInterval(()=>{if(view==='qibla')drawQ()},1000);
 /* ---------- v1.4: skip reasons ---------- */
 const WHY=[['lazy','Laziness / didn’t feel like it'],['tired','Tired / low energy'],['phone','Phone / social media'],['shift','Work shift'],['noplan','No plan / no fixed time'],['forgot','Forgot'],['sick','Sick'],['busy','Guests / busy'],['other','Other']];
 const WHY_FAJR=[['late','Slept late (phone / social media)'],['sleep','Overslept'],['noalarm','No alarm set'],['snooze','Turned alarm off / snoozed'],['tired','Tired / low energy'],['sick','Sick'],['other','Other']];
-const WHYL=Object.fromEntries([...WHY,...WHY_FAJR]);
+const WHY_SLIP=[['scroll','Long social media scrolling before'],['night','Late night / phone in bed'],['insta','Triggered by Instagram / Reels'],['xapp','On X (Twitter)'],['otherapp','Another app or website'],['blocker','Got around my blocker'],['bored','Bored'],['alone','Alone at home'],['stress','Stress / low mood'],['nosleep','Couldn’t sleep'],['tired','Tired'],['other','Other']];
+const WHYL=Object.fromEntries([...WHY,...WHY_FAJR,...WHY_SLIP]);
 const whyLabel=v=>String(v||'').split(',').map(x=>WHYL[x]).filter(Boolean).join(' + ');
 const whyGet=(k,key)=>(S.why[k]||{})[key];
 function whySet(k,key,v){const o={...(S.why[k]||{})};if(v)o[key]=v;else delete o[key];if(Object.keys(o).length)S.why[k]=o;else delete S.why[k]}
@@ -668,9 +677,9 @@ let askWhy=null;
 function whyAsk(k,key,label){askWhy={k,key,label,sel:[]};renderWhy()}
 function renderWhy(){let m=$('whym');if(!askWhy){if(m)m.remove();return}
   if(!m){m=document.createElement('div');m.id='whym';m.className='modal';document.body.appendChild(m)}
-  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Reason"><h3>Why: ${esc(askWhy.label)}</h3><p>Pick one or more reasons, then Save. Over time you’ll see your real triggers.</p><div class="chips">${(askWhy.key==='p:fajr'?WHY_FAJR:WHY).map(([id,l])=>`<button class="${askWhy.sel.includes(id)?'on':''}" data-whyt="${id}" aria-pressed="${askWhy.sel.includes(id)}">${askWhy.sel.includes(id)?'✓ ':''}${l}</button>`).join('')}</div><div class="actions" style="margin-top:14px"><button class="btn" data-why="save" ${askWhy.sel.length?'':'disabled'} style="flex:1">Save${askWhy.sel.length>1?' '+askWhy.sel.length+' reasons':''}</button><button class="btn ghost" data-why="">Not now</button></div></div>`}
+  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Reason"><h3>${askWhy.key==='s:clean'?'What led to the slip?':'Why: '+esc(askWhy.label)}</h3><p>${askWhy.key==='s:clean'?'Pick everything that played a part. This stays private on your phone and in your account.':'Pick one or more reasons, then Save. Over time you’ll see your real triggers.'}</p><div class="chips">${(askWhy.key==='s:clean'?WHY_SLIP:askWhy.key==='p:fajr'?WHY_FAJR:WHY).map(([id,l])=>`<button class="${askWhy.sel.includes(id)?'on':''}" data-whyt="${id}" aria-pressed="${askWhy.sel.includes(id)}">${askWhy.sel.includes(id)?'✓ ':''}${l}</button>`).join('')}</div>${askWhy.key==='s:clean'?`<label class="f" style="margin-top:12px">Note (optional)<textarea id="slipnote" rows="2" maxlength="400" placeholder="What happened, in your own words">${esc(S.sn[askWhy.k]||'')}</textarea></label>`:''}<div class="actions" style="margin-top:14px"><button class="btn" data-why="save" ${askWhy.sel.length?'':'disabled'} style="flex:1">Save${askWhy.sel.length>1?' '+askWhy.sel.length+' reasons':''}</button><button class="btn ghost" data-why="">Not now</button></div></div>`}
 function whyStats(days){const t=today(),c={},items={};let n=0;
-  for(let i=0;i<days;i++){const k=addDays(t,-i),o=S.why[k]||{};for(const key in o){o[key].split(',').forEach(r=>c[r]=(c[r]||0)+1);n++;
+  for(let i=0;i<days;i++){const k=addDays(t,-i),o=S.why[k]||{};for(const key in o){if(key.startsWith('s:'))continue;o[key].split(',').forEach(r=>c[r]=(c[r]||0)+1);n++;
     const nm=key.startsWith('p:')?(P.find(p=>p.k===key.slice(2))||{}).n:key.startsWith('x:')?(EXI[key.slice(2)]||{}).n:(S.hab.find(h=>h.id===key.slice(2))||{}).n;if(nm)items[nm]=(items[nm]||0)+1}}
   return {n,c:Object.entries(c).sort((a,b)=>b[1]-a[1]),items:Object.entries(items).sort((a,b)=>b[1]-a[1])}}
 function whyCard(){const w=whyStats(30);if(!w.n)return `<div class="card"><h3>Why you skip (30 days)</h3><p style="margin:0">No reasons yet. When you mark a prayer missed, skip an exercise or skip a goal, pick a reason — patterns will show up here.</p></div>`;
@@ -682,7 +691,7 @@ const wkStart=k=>{const d=parse(k);d.setDate(d.getDate()-((d.getDay()+6)%7));ret
 let revOpen=false;
 function weekStats(ws){const t=today(),ps=act();let pr=0,mi=0,wo=0;const hb={};S.hab.forEach(h=>hb[h.id]=0);let days=0;
   for(let i=0;i<7;i++){const k=addDays(ws,i);if(k>t)break;days++;ps.forEach(p=>{const s=st(k,p.i);if(s==='p')pr++;if(s==='m')mi++});S.hab.forEach(h=>{if(isDone(k,h.id))hb[h.id]++});if(xDay(k))wo++}
-  const rs={};for(let i=0;i<7;i++){const o=S.why[addDays(ws,i)]||{};for(const key in o)o[key].split(',').forEach(r=>rs[r]=(rs[r]||0)+1)}
+  const rs={};for(let i=0;i<7;i++){const o=S.why[addDays(ws,i)]||{};for(const key in o)if(!key.startsWith('s:'))o[key].split(',').forEach(r=>rs[r]=(rs[r]||0)+1)}
   const top=Object.entries(rs).sort((a,b)=>b[1]-a[1])[0];return {days,pr,mi,wo,hb,top:top?WHYL[top[0]]:null}}
 function focusNow(){const r=S.rev[wkStart(addDays(today(),-7))];return r&&r.next?r.next:''}
 function vReview(){const ws=wkStart(today()),s=weekStats(ws),r=S.rev[ws]||{},end=addDays(ws,6);
@@ -795,11 +804,11 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,tr[data-pick]');if(!b||b.disabled)return;const d=b.dataset;
   if(d.tab){if(d.tab==='today')cur=today();go(d.tab);return}
   if(d.set!==undefined){const i=+d.set,nv=st(cur,i)===d.v?'-':d.v;setSt(cur,i,nv);if(nv==='p'&&LN){const dI=dd(today(),cur),j=P.filter(p=>p.k!=='witr').findIndex(p=>p.k===P[i].k);if(dI>=0&&dI<7&&j>=0)LN.cancel({notifications:[{id:1000+dI*100+10+j}]}).catch(()=>{})}if(nv!=='m')whySet(cur,'p:'+P[i].k,null);save();render();if(nv==='m')whyAsk(cur,'p:'+P[i].k,P[i].n+' missed');return}
-  if(d.whyt){if(askWhy){const s=askWhy.sel,i=s.indexOf(d.whyt);if(i>=0)s.splice(i,1);else s.push(d.whyt);renderWhy()}return}
+  if(d.whyt){const sn=$('slipnote');if(sn&&askWhy)S.sn[askWhy.k]=sn.value.slice(0,400);if(askWhy){const s=askWhy.sel,i=s.indexOf(d.whyt);if(i>=0)s.splice(i,1);else s.push(d.whyt);renderWhy()}return}
   if(d.why!==undefined){if(askWhy&&d.why&&askWhy.sel.length){const k=askWhy.k,rv=askWhy.sel.join(',');
       if(askWhy.key==='G:all'){S.hab.forEach(x=>{if(!isDone(k,x.id))whySet(k,'g:'+x.id,rv)});toast('Goals marked skipped for this day')}
       else if(askWhy.key==='X:all'){EX.forEach(e=>{if(!xIsDone(xget(k,e.id))){xset(k,e.id,'s');whySet(k,'x:'+e.id,rv)}});toast('Exercise marked skipped for this day')}
-      else whySet(k,askWhy.key,rv);save();render()}askWhy=null;renderWhy();return}
+      else{whySet(k,askWhy.key,rv);if(askWhy.key==='s:clean'){const n=$('slipnote');if(n&&n.value.trim())S.sn[k]=n.value.trim().slice(0,400);else delete S.sn[k]}}save();render()}askWhy=null;renderWhy();return}
   if(d.gall!==undefined){whyAsk(gD(),'G:all','all goals skipped');return}
   if(d.xall2!==undefined){whyAsk(xD(),'X:all','no exercise');return}
   if(d.all){act().forEach(p=>{if(st(cur,p.i)==='-')setSt(cur,p.i,'p')});save();render();toast('Unmarked prayers set to prayed');return}
@@ -810,7 +819,8 @@ document.addEventListener('click',e=>{
   if(d.mon){calM+=+d.mon;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}render();return}
   if(d.pick){hSel=hSel===d.pick?null:d.pick;render();if(hSel){const r=document.querySelector('.rep');r&&r.scrollIntoView({behavior:'smooth',block:'start'})}return}
   if(d.editday){cur=d.editday;go('today');return}
-  if(d.clean){const t=today(),v=S.sd[t]===d.clean?'':d.clean;setSd(t,v);slipped=v==='r';save();render();if(v==='c')toast('MashaAllah! Another day won');return}
+  if(d.slipwhy){whyAsk(d.slipwhy,'s:clean','slip');return}
+  if(d.clean){const t=today(),v=S.sd[t]===d.clean?'':d.clean;setSd(t,v);slipped=v==='r';if(v!=='r'){whySet(t,'s:clean',null);delete S.sn[t]}save();render();if(v==='r')whyAsk(t,'s:clean','slip');if(v==='c')toast('MashaAllah! Another day won');return}
   if(d.sd){const k=d.sd,c=S.sd[k],v=!c?'c':c==='c'?'r':'';setSd(k,v);slipped=false;save();render();return}
   if(d.hsk){const t=gD(),key='g:'+d.hsk,hh=S.hab.find(x=>x.id===d.hsk);if(whyGet(t,key)){whySet(t,key,null);save();render()}else whyAsk(t,key,(hh?hh.n:'Goal')+' skipped');return}
   if(d.revopen!==undefined){revOpen=true;render();const c=$('revc');c&&c.scrollIntoView({behavior:'smooth',block:'start'});return}
