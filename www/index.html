@@ -205,6 +205,12 @@ table.wk{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}.wk t
 .about ul{margin:4px 0 12px;padding-left:20px;color:var(--mute);font-size:14px}.about li{margin-bottom:4px}
 .dev{background:var(--bg);border-radius:12px;padding:12px 14px;margin:6px 0 10px}.dev small{display:block;color:var(--mute);font-size:12px;font-weight:600}.dev b{display:block;font-size:17px}.dev a{color:var(--gold);font-weight:600;font-size:14px;word-break:break-all}
 .about .ver{margin:0;font-size:13px}
+.acc .acu{display:flex;align-items:center;gap:12px;margin:6px 0 8px}.ava{width:46px;height:46px;border-radius:50%;background:var(--teal);color:#f6f0e4;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.acu b{display:block;font-size:17px}.acu small{color:var(--mute);font-size:13px;word-break:break-all}.acst{margin:0 0 6px!important;font-weight:600;color:var(--ok)!important}
+.acn{font-size:13px!important;margin:6px 0 10px!important}.acerr{color:var(--miss)!important;font-weight:600;margin:10px 0 0!important}.acok{color:var(--ok)!important;font-weight:600;margin:10px 0 0!important}
+.acc input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff!important;color:#1f1f1f!important;border:1.5px solid #dadce0;font-weight:600}.gbtn svg{width:22px;height:22px}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--mute);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .tabs div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:600px;width:100%}
 .tabs button{min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;letter-spacing:-.1px;font-weight:600;color:var(--mute)}
 .tabs button.on{color:var(--ink)}
@@ -238,7 +244,7 @@ table.wk{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}.wk t
 <div class="toast" id="toast"></div>
 <script>
 {
-const APPV='1.5.0',APPCODE=13,UPD_URL='https://abrarkhan009.github.io/Habit-Tracker/version.json';
+const APPV='1.6.0',APPCODE=14,UPD_URL='https://abrarkhan009.github.io/Habit-Tracker/version.json';
 const P=[{k:'fajr',n:'Fajr',a:'الفجر'},{k:'dhuhr',n:'Dhuhr',a:'الظهر'},{k:'asr',n:'Asr',a:'العصر'},{k:'maghrib',n:'Maghrib',a:'المغرب'},{k:'isha',n:'Isha',a:'العشاء'},{k:'witr',n:'Witr',a:'الوتر'}];
 const LS='qaza-tracker-v1',MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DEFH=()=>[{id:'de',n:'German',m:30},{id:'ca',n:'Career step',m:30}].map(h=>({...h,c:today()}));
@@ -283,7 +289,7 @@ const pending=p=>Math.max(0,S.backlog[p.k]+missedCount(p.i)-S.made[p.k]);
 const totalPending=()=>act().reduce((a,p)=>a+pending(p),0);
 function syncMsg(t){$('sync').textContent=t}
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1800)}
-function save(){setTimeout(()=>{try{widgetPush()}catch(e){}},0);if(loadFailed){toast('Saving paused: your data could not be read. Restore a backup in Settings.');return}S.savedAt=Date.now();const js=JSON.stringify(S);try{localStorage.setItem(LS,js)}catch(e){}try{window.__pref&&window.__pref.set({key:LS,value:js})}catch(e){}if(typeof resched==='function')resched();clearTimeout(timer);timer=setTimeout(flush,600)}
+function save(){setTimeout(()=>{try{widgetPush();cloudSoon()}catch(e){}},0);if(loadFailed){toast('Saving paused: your data could not be read. Restore a backup in Settings.');return}S.savedAt=Date.now();const js=JSON.stringify(S);try{localStorage.setItem(LS,js)}catch(e){}try{window.__pref&&window.__pref.set({key:LS,value:js})}catch(e){}if(typeof resched==='function')resched();clearTimeout(timer);timer=setTimeout(flush,600)}
 async function flush(){if(!ref)return;if(saving){again=true;return}saving=true;syncMsg('Saving…');
   try{await ref.set(JSON.parse(JSON.stringify(S)));syncMsg('Saved ✓')}catch(e){syncMsg('Saved on this phone')}
   saving=false;if(again){again=false;flush()}}
@@ -377,7 +383,8 @@ function vHistory(){
   <div class="card"><h3>Last 7 days</h3><p>✓ done · ✗ not done or skipped · … today, still open · tap a row for details.</p>
   <div class="scroll"><table class="wk"><thead><tr><th></th>${cols.map(c=>`<th>${esc(c.length>8?c.slice(0,7)+'.':c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>`}
 function vSettings(){
-  return `<h2>Settings</h2><p class="sub">Your data is private to your account.</p>
+  return `<h2>Settings</h2><p class="sub">Account, prayer times, reminders and backups.</p>
+  ${accCard()}
   <div class="card"><h3>Prayer times</h3><p>Choose your city. Times are calculated on the phone.</p><select id="city" aria-label="City">${CITIES.map(c=>`<option value="${c[0]}" ${c[0]===S.city?'selected':''}>${c[1]}</option>`).join('')}</select>
   <div class="tog" style="margin-top:14px"><div><b>Hanafi (Karachi method)</b><p style="margin:0">Fajr &amp; Isha at 18°, Asr at shadow ×2. Turn off for Shafi/MWL (Isha 17°, earlier Asr).</p></div><button class="sw ${S.asrH?'on':''}" data-asrh role="switch" aria-checked="${S.asrH}" aria-label="Hanafi Karachi method"></button></div>
   <div class="tog" style="margin-top:14px"><div><b>Safety margins</b><p style="margin:0">Fajr ends 8 min before sunrise, Maghrib starts 5 min after sunset — like mosque timetables.</p></div><button class="sw ${S.safe?'on':''}" data-safe role="switch" aria-checked="${S.safe}" aria-label="Safety margins"></button></div></div>
@@ -609,7 +616,7 @@ if(CAP){(async()=>{try{
   LN.addListener('localNotificationActionPerformed',a=>{const v=a&&a.notification&&a.notification.extra&&a.notification.extra.view;if(v){if(v==='today')cur=today();go(v)}});
   APP.addListener('backButton',()=>{if(view!=='today'){cur=today();go('today')}else APP.exitApp()});
   scheduleAll()}catch(e){console.error('init',e)}})();
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){dayCheck(true);render();resched();widgetPush();gdAuto();checkUpd(false)}})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){dayCheck(true);render();resched();widgetPush();gdAuto();checkUpd(false);if(AU)cloudSync('pull')}else if(AU){clearTimeout(cloudT);cloudSync('push')}})
   const PREF=capacitorExports.registerPlugin('Preferences');window.__pref=PREF;
   PREF.get({key:LS}).then(r=>{let o=null;try{o=r&&r.value?JSON.parse(r.value):null}catch(e){}if(loadFailed&&o){try{S=clean(o);loadFailed=false;render();return}catch(e){}}
     if(o&&(+o.savedAt||0)>(S.savedAt||0)){S=clean(o);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}render();resched()}
@@ -718,6 +725,78 @@ let wT;function widgetPush(){if(!WB||!window.__pref)return;clearTimeout(wT);wT=s
   const t=today(),win=[];[t,addDays(t,1)].forEach(k=>{const W=windows(k);P.filter(p=>p.k!=='witr').forEach(p=>{const w=W[p.k];win.push({n:p.n,s:Math.round(w[0]),e:Math.round(w[1]),sh:fmtH(w[2]),eh:fmtH(w[3]),d:st(k,p.i)==='p'})})});
   win.sort((a,b)=>a.s-b.s);
   await window.__pref.set({key:'widget',value:JSON.stringify({q:totalPending(),g:`${S.hab.filter(h=>isDone(t,h.id)).length}/${S.hab.length}`,x:`${xDone(t)}/${NX}`,win})});await WB.refresh()}catch(e){console.error('widget',e)}},600)}
+/* ---------- account: Firebase Auth + Firestore over REST (own data only) ---------- */
+const FB={key:'AIzaSyAkYz_Lrp_MFpqBN7PZa5BMk0MxBKH_tBQ',project:'habit-tracker-77f78',webClient:'11792801632-skas67v0imes842amad7sru5eksail0r.apps.googleusercontent.com',redirect:'https://abrarkhan009.github.io/Habit-Tracker/auth/',userDomain:'users.habittracker.app'};
+const GL=CAP&&window.Capacitor&&Capacitor.isPluginAvailable&&Capacitor.isPluginAvailable('GoogleLogin')?capacitorExports.registerPlugin('GoogleLogin'):null;
+let AU=null;try{AU=JSON.parse(localStorage.getItem(LS+'-auth')||'null')}catch(e){AU=null}
+let acV={ac_name:'',ac_user:'',ac_pw:''},acMode='in',acBusy=false,acMsg='',acErr='',cloudT=null,cloudBusy=false,cloudAgain=false;
+const saveAU=()=>{try{AU?localStorage.setItem(LS+'-auth',JSON.stringify(AU)):localStorage.removeItem(LS+'-auth')}catch(e){}};
+function fbErr(m){m=String(m||'');const map={EMAIL_EXISTS:'That email or username already has an account. Sign in instead.',INVALID_LOGIN_CREDENTIALS:'Wrong email/username or password.',INVALID_PASSWORD:'Wrong password.',EMAIL_NOT_FOUND:'No account with that email or username.',USER_DISABLED:'This account is disabled.',INVALID_EMAIL:'That email address is not valid.',MISSING_PASSWORD:'Please enter a password.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many tries. Wait a few minutes and try again.',cancelled:'Sign-in was cancelled.',bad_state:'Sign-in could not be verified. Please try again.',access_denied:'Sign-in was cancelled.'};
+  for(const k in map)if(m.includes(k))return map[k];if(m.includes('WEAK_PASSWORD'))return 'Password must be at least 6 characters.';if(/Failed to fetch|NetworkError/i.test(m))return 'No internet connection.';return 'Something went wrong: '+m.slice(0,100)}
+async function fbPost(path,body,host){const r=await fetch(`https://${host||'identitytoolkit.googleapis.com/v1'}/${path}?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j}
+function setSession(j,extra){AU={uid:j.localId||j.user_id,idToken:j.idToken||j.id_token,refresh:j.refreshToken||j.refresh_token,exp:Date.now()+((+(j.expiresIn||j.expires_in)||3600)-120)*1000,email:j.email||(AU&&AU.email)||'',name:j.displayName||(AU&&AU.name)||'',via:(extra&&extra.via)||(AU&&AU.via)||'email',lastSync:AU&&AU.lastSync||0};if(extra)Object.assign(AU,extra);saveAU()}
+async function idTok(){if(!AU)throw new Error('signed_out');if(Date.now()<AU.exp)return AU.idToken;
+  const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AU.refresh)});
+  const j=await r.json().catch(()=>({}));if(!r.ok){const m=(j.error&&j.error.message)||'';if(/TOKEN_EXPIRED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|USER_DISABLED/.test(m)){AU=null;saveAU();render()}throw new Error(m||'refresh_failed')}
+  AU.idToken=j.id_token;AU.refresh=j.refresh_token;AU.exp=Date.now()+((+j.expires_in||3600)-120)*1000;saveAU();return AU.idToken}
+const docURL=()=>`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/users/${encodeURIComponent(AU.uid)}`;
+async function cloudGet(){const t=await idTok();const r=await fetch(docURL(),{headers:{Authorization:'Bearer '+t}});if(r.status===404)return null;const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+  const f=j.fields||{};try{return f.data&&f.data.stringValue?JSON.parse(f.data.stringValue):null}catch(e){return null}}
+async function cloudPut(){const t=await idTok();const fields={data:{stringValue:JSON.stringify(S)},savedAt:{integerValue:String(S.savedAt||Date.now())},name:{stringValue:AU.name||''},app:{stringValue:APPV},last:{timestampValue:new Date().toISOString()}};
+  const r=await fetch(docURL(),{method:'PATCH',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({fields})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status))}
+/* merge two saved states: union of days; for a day in both, the newer save wins; settings from the newer save */
+function mergeState(a,b){const A=clean(a),B=clean(b),newer=(A.savedAt||0)>=(B.savedAt||0)?A:B,older=newer===A?B:A,m=clean(JSON.parse(JSON.stringify(newer)));
+  for(const k of ['days','sd','rt','hd','cl','ja','xw','why','rev']){m[k]={...(older[k]||{}),...(newer[k]||{})}}
+  for(const p of P){m.made[p.k]=Math.max(A.made[p.k]||0,B.made[p.k]||0)}
+  m.savedAt=Math.max(A.savedAt||0,B.savedAt||0);return clean(m)}
+async function cloudSync(mode){if(!AU||cloudBusy){if(cloudBusy)cloudAgain=true;return}cloudBusy=true;updAcc();
+  try{if(mode==='pull'||mode==='merge'){const c=await cloudGet();if(c){const before=JSON.stringify(S);const m=mode==='merge'?mergeState(S,c):((+c.savedAt||0)>(S.savedAt||0)?mergeState(S,c):S);if(JSON.stringify(m)!==before){S=m;loadFailed=false;try{localStorage.setItem(LS,JSON.stringify(S));window.__pref&&window.__pref.set({key:LS,value:JSON.stringify(S)})}catch(e){}render()}}}
+    await cloudPut();AU.lastSync=Date.now();AU.err='';saveAU()}
+  catch(e){console.error('cloud',e);if(AU){AU.err=fbErr(e.message);saveAU()}}
+  finally{cloudBusy=false;updAcc();if(cloudAgain){cloudAgain=false;cloudSync('push')}}}
+function cloudSoon(){if(!AU)return;clearTimeout(cloudT);cloudT=setTimeout(()=>cloudSync('push'),4000)}
+function ago(t){if(!t)return 'not yet';const s=Math.round((Date.now()-t)/1000);if(s<45)return 'just now';const m=Math.round(s/60);if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' h ago';return Math.round(h/24)+' days ago'}
+function accStatus(){if(!AU)return '';if(cloudBusy)return 'Saving online…';if(AU.err)return '⚠ '+AU.err;return 'Progress saved online · '+ago(AU.lastSync)}
+function updAcc(){const e=$('acst');if(e)e.textContent=accStatus()}
+setInterval(updAcc,30000);
+async function acDo(kind){if(acBusy)return;acErr='';acMsg='';const v=id=>{const e=$(id);return e?e.value.trim():''};
+  let who=v('ac_user'),pw=$('ac_pw')?$('ac_pw').value:'',nm=v('ac_name');
+  const isEmail=who.includes('@'),email=isEmail?who.toLowerCase():(who?who.toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@'+FB.userDomain:'');
+  try{
+    if(kind==='forgot'){if(!isEmail){acErr='Password reset works only for accounts with a real email.';render();return}acBusy=true;render();await fbPost('accounts:sendOobCode',{requestType:'PASSWORD_RESET',email});acMsg='Reset link sent to '+email+'. Check your inbox (and spam).';return}
+    if(!who){acErr=isEmail||kind!=='up'?'Enter your email or username.':'Choose an email or username.';render();return}
+    if(!isEmail&&!/^[a-z0-9._-]{3,30}$/.test(email.split('@')[0])){acErr='Username: 3–30 letters, numbers, dots, dashes or underscores.';render();return}
+    if(pw.length<6){acErr='Password must be at least 6 characters.';render();return}
+    acBusy=true;render();
+    if(kind==='up'){if(!nm){acBusy=false;acErr='Please enter your name.';render();return}
+      const j=await fbPost('accounts:signUp',{email,password:pw,returnSecureToken:true});
+      const u=await fbPost('accounts:update',{idToken:j.idToken,displayName:nm,returnSecureToken:true});
+      setSession({...j,displayName:nm,idToken:u.idToken||j.idToken,refreshToken:u.refreshToken||j.refreshToken},{via:isEmail?'email':'username'})}
+    else{const j=await fbPost('accounts:signInWithPassword',{email,password:pw,returnSecureToken:true});setSession(j,{via:isEmail?'email':'username'})}
+    acV={ac_name:'',ac_user:'',ac_pw:''};acBusy=false;render();toast('Signed in ✓');await cloudSync('merge')}
+  catch(e){acErr=fbErr(e.message)}finally{acBusy=false;render()}}
+async function acGoogle(){if(!GL||acBusy)return;acErr='';acBusy=true;acMsg='Waiting for Google…';render();
+  try{const nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+    const r=await GL.signIn({clientId:FB.webClient,redirect:FB.redirect,nonce});
+    const j=await fbPost('accounts:signInWithIdp',{postBody:'id_token='+encodeURIComponent(r.idToken)+'&providerId=google.com',requestUri:FB.redirect,returnSecureToken:true,returnIdpCredential:true});
+    setSession(j,{via:'google'});acV={ac_name:'',ac_user:'',ac_pw:''};acMsg='';acBusy=false;render();toast('Signed in with Google ✓');await cloudSync('merge')}
+  catch(e){acErr=fbErr(e.message||e);acMsg=''}finally{acBusy=false;render()}}
+async function acCancelGoogle(){try{GL&&await GL.cancel()}catch(e){}acBusy=false;acMsg='';render()}
+function acSignOut(){if(!AU)return;const keep=AU;clearTimeout(cloudT);AU=null;saveAU();acMode='in';render();toast('Signed out — your data stays on this phone');void keep}
+function accCard(){const notice='<p class="acn">Your data is saved in your own private space. Nobody else can see it in the app.</p>';
+  if(AU){const who=AU.via==='username'?AU.email.split('@')[0]+' (username)':AU.email;
+    return `<div class="card acc"><h3>Account</h3><div class="acu"><div class="ava">${esc((AU.name||who||'?').trim().charAt(0).toUpperCase())}</div><div><b>${esc(AU.name||'Signed in')}</b><small>${esc(who)}${AU.via==='google'?' · Google':''}</small></div></div>
+    <p class="acst" id="acst">${esc(accStatus())}</p>${notice}<div class="actions"><button class="btn ghost" data-acout>Sign out</button></div></div>`}
+  const up=acMode==='up';
+  return `<div class="card acc"><h3>Account</h3><p>Sign in so your data is saved online automatically and comes back on a new phone.</p>
+  ${GL?`<button class="btn gbtn" data-acg ${acBusy?'disabled':''}><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>Continue with Google</button>${acBusy&&acMsg==='Waiting for Google…'?'<button class="btn ghost" data-acgx style="width:100%;margin-top:8px">Cancel</button>':''}<div class="or"><span>or</span></div>`:''}
+  <div class="segtab" style="margin-bottom:12px"><button class="${up?'':'on'}" data-acmode="in">Sign in</button><button class="${up?'on':''}" data-acmode="up">Create account</button></div>
+  ${up?`<label class="f">Your name<input id="ac_name" autocomplete="name" maxlength="40" value="${esc(acV.ac_name)}"></label>`:''}
+  <label class="f" style="margin-top:10px">Email or username<input id="ac_user" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="you@gmail.com or a username" value="${esc(acV.ac_user)}"></label>
+  <label class="f" style="margin-top:10px">Password${up?' (min. 6 characters)':''}<input id="ac_pw" type="password" autocomplete="${up?'new-password':'current-password'}" maxlength="100" value="${esc(acV.ac_pw)}"></label>
+  ${acErr?`<p class="acerr" role="alert">${esc(acErr)}</p>`:''}${acMsg&&acMsg!=='Waiting for Google…'?`<p class="acok">${esc(acMsg)}</p>`:''}
+  <div class="actions" style="margin-top:12px"><button class="btn" data-acgo="${up?'up':'in'}" ${acBusy?'disabled':''}>${acBusy?'Please wait…':up?'Create account':'Sign in'}</button>${up?'':'<button class="btn ghost" data-acgo="forgot">Forgot password</button>'}</div>
+  <p class="acn" style="margin-top:12px">No email? Choose a username instead. Password reset only works with a real email.</p></div>`}
 /* ---------- self-update from GitHub Pages ---------- */
 let updInfo=null,updLast=0;
 function vNotes(n){return Array.isArray(n)?n.map(x=>'• '+esc(x)).join('<br>'):esc(n||'')}
@@ -763,6 +842,11 @@ document.addEventListener('click',e=>{
   if(d.revopen!==undefined){revOpen=true;render();const c=$('revc');c&&c.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.revclose!==undefined){revOpen=false;render();return}
   if(d.revdone!==undefined){const ws=wkStart(today());S.rev[ws]={...(S.rev[ws]||{}),at:Date.now()};save();revOpen=false;render();toast('Weekly review saved ✓');return}
+  if(d.acmode){acMode=d.acmode;acErr='';acMsg='';render();return}
+  if(d.acgo){acDo(d.acgo);return}
+  if(d.acg!==undefined){acGoogle();return}
+  if(d.acgx!==undefined){acCancelGoogle();return}
+  if(d.acout!==undefined){acSignOut();return}
   if(d.updchk!==undefined){checkUpd(true);return}
   if(d.updlater!==undefined){const m=$('updm');m&&m.remove();return}
   if(d.gdnow!==undefined){driveBackup(true);return}
@@ -804,7 +888,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const rt=e.target.dataset&&e.target.dataset.rt;if(rt){const v=/^\d{2}:\d{2}$/.test(e.target.value)?e.target.value:'';if(rt==='ex'||rt==='ev')S.rem[rt]=v;else S.rem.t[rt]=v;save();toast(v?'Reminder set for '+v:'Reminder off');return}
   if(e.target.id==='warnMin'){S.rem.warnMin=+e.target.value;save();return}
   if(e.target.id==='city'){S.city=e.target.value;save();toast('Prayer times: '+getLoc().n)}});
-document.addEventListener('input',e=>{const ds=e.target.dataset||{};
+document.addEventListener('input',e=>{if(e.target.id&&e.target.id in acV){acV[e.target.id]=e.target.value;return}const ds=e.target.dataset||{};
   if(ds.rv){const ws=wkStart(today());S.rev[ws]={...(S.rev[ws]||{}),[ds.rv]:e.target.value.slice(0,600)};clearTimeout(window.__rvT);window.__rvT=setTimeout(save,700);return}
   if(ds.hn){const h=S.hab.find(x=>x.id===ds.hn);if(h){h.n=e.target.value.slice(0,40)||'Habit';save()}return}
   if(ds.hm){const h=S.hab.find(x=>x.id===ds.hm);if(h){h.m=Math.min(600,int(e.target.value));save()}return}
@@ -815,7 +899,7 @@ window.addEventListener('focus',()=>{if(view==='today'&&cur<today()&&!document.q
 {let raw=null;try{raw=localStorage.getItem(LS)}catch(e){}
  if(raw){try{S=clean(JSON.parse(raw))}catch(e){console.error('load',e);loadFailed=true;try{localStorage.setItem(LS+'-recovery-'+Date.now(),raw)}catch(_){}}}}
 render();
-setTimeout(()=>{try{widgetPush();gdAuto();if(CAP)checkUpd(false)}catch(e){}},1500);
+setTimeout(()=>{try{widgetPush();gdAuto();if(CAP)checkUpd(false);if(AU)cloudSync('pull')}catch(e){}},1500);
 syncMsg('v'+APPV);
 }
 </script>

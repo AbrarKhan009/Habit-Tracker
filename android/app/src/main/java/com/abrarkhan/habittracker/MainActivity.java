@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(DriveAuthPlugin.class);
         registerPlugin(WidgetBridgePlugin.class);
+        registerPlugin(GoogleLoginPlugin.class);
         super.onCreate(savedInstanceState);
     }
 

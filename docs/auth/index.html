@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Returning to Habit Tracker…</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0e4a47;color:#f6f0e4;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}
+a{display:inline-block;margin-top:18px;background:#d9a441;color:#1d2a28;font-weight:700;padding:14px 24px;border-radius:14px;text-decoration:none}</style></head>
+<body><div><h1 style="font-size:24px;margin:0 0 8px">Signing you in…</h1><p id="t">Returning to Habit Tracker.</p><a id="b" href="#">Open Habit Tracker</a></div>
+<script>
+(function(){
+  var h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search),o=new URLSearchParams();
+  ['id_token','state','error'].forEach(function(k){var v=h.get(k)||q.get(k);if(v)o.set(k,v)});
+  if(!o.has('id_token')&&!o.has('error'))o.set('error','no_token');
+  var url='intent://auth?'+o.toString()+'#Intent;scheme=habittracker;package=com.abrarkhan.habittracker;end';
+  history.replaceState(null,'',location.pathname); // keep the token out of history
+  document.getElementById('b').href=url;
+  if(o.get('error'))document.getElementById('t').textContent='Sign-in was not completed ('+o.get('error')+'). Return to the app and try again.';
+  location.href=url;
+})();
+</script></body></html>
