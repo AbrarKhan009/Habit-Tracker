@@ -1,0 +1,17 @@
+{
+  "appId": "com.abrarkhan.habittracker",
+  "appName": "Habit Tracker",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0e4a47"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notify",
+      "iconColor": "#d9a441"
+    },
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# dependencies & build output
+node_modules/
+android/app/build/
+android/build/
+android/.gradle/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+*.apk
+*.aab
+
+# signing key — NEVER commit (anyone with it could publish fake updates)
+keystore/
+*.jks
+*.keystore
+keystore.properties
