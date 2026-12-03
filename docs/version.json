@@ -1,0 +1,9 @@
+{
+  "versionCode": 13,
+  "versionName": "1.5.0",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=13",
+  "notes": [
+    "Checks GitHub for updates by itself",
+    "Small text fixes"
+  ]
+}

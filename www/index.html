@@ -238,7 +238,7 @@ table.wk{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}.wk t
 <div class="toast" id="toast"></div>
 <script>
 {
-const APPV='1.4.7';
+const APPV='1.5.0',APPCODE=13,UPD_URL='https://abrarkhan009.github.io/Habit-Tracker/version.json';
 const P=[{k:'fajr',n:'Fajr',a:'الفجر'},{k:'dhuhr',n:'Dhuhr',a:'الظهر'},{k:'asr',n:'Asr',a:'العصر'},{k:'maghrib',n:'Maghrib',a:'المغرب'},{k:'isha',n:'Isha',a:'العشاء'},{k:'witr',n:'Witr',a:'الوتر'}];
 const LS='qaza-tracker-v1',MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DEFH=()=>[{id:'de',n:'German',m:30},{id:'ca',n:'Career step',m:30}].map(h=>({...h,c:today()}));
@@ -403,8 +403,9 @@ function vSettings(){
   <p>A personal companion for namaz, qaza and daily habits — built to make procrastination visible and help you stay consistent, one day at a time.</p>
   <ul><li>Prayer times calculated on the phone (works offline), with qaza warnings</li><li>Qaza count, clean streak, goals, exercise and full day-by-day history</li><li>“Why did I skip?” insights and a Sunday weekly review</li><li>Reminders, home-screen widget, qibla compass and Google Drive backup</li></ul>
   <p>Your data stays on this phone. It only goes to your own Google Drive if you connect it.</p>
-  <div class="dev"><small>Developer</small><b>Muhammad Abrar Khan</b><a href="https://www.linkedin.com/in/abrar-khan-35b456b0" target="_blank" rel="noopener">LinkedIn: linkedin.com/in/abrar-khan-35b456b0</a></div>
-  <p class="ver">Version ${APPV} · Package com.abrarkhan.habittracker</p></div>`}
+  <div class="dev"><small>Developer</small><b>Muhammad Abrar Khan</b><a href="https://www.linkedin.com/in/abrar-khan-35b456b0" rel="noopener">LinkedIn: linkedin.com/in/abrar-khan-35b456b0</a></div>
+  <p class="ver">Version ${APPV} · Package com.abrarkhan.habittracker</p>
+  <div class="actions" style="margin-top:10px"><button class="btn ghost" data-updchk>Check for updates</button></div><p class="ver" id="updst" style="margin-top:6px"></p></div>`}
 const Q=[
  ['Say: My servants who have wronged themselves, do not lose hope in Allah’s mercy. Allah forgives all sins.','Az-Zumar 39:53 (meaning)'],
  ['Allah loves those who keep turning back to Him, and loves those who keep themselves pure.','Al-Baqarah 2:222 (meaning)'],
@@ -433,7 +434,7 @@ function vSin(){
   const month=t.slice(0,7),relM=rels().filter(k=>k.startsWith(month)).length;
   let strip='';for(let i=13;i>=0;i--){const k=addDays(t,-i),v=S.sd[k]||'',dt=parse(k);strip+=`<button class="${v}" data-sd="${k}" aria-label="${fmtDay(k)}"><span>${['Su','Mo','Tu','We','Th','Fr','Sa'][dt.getDay()]}</span><b>${dt.getDate()}</b></button>`}
   return `<div class="streak"><div class="dn" id="sdays">${days}</div><div class="dl">${days===1?'day':'days'} clean</div><div class="clock" id="sclock">${clockTxt()}</div>
-   <div class="bar"><i style="width:${pct}%"></i></div><div class="goal">Next goal: ${next} days · ${next-days} to go</div></div>
+   <div class="bar"><i style="width:${pct}%"></i></div><div class="goal">Next goal: ${next} ${next===1?'day':'days'} · ${next-days} to go</div></div>
   ${slipped?`<div class="card"><h3>A slip is not the end</h3><p style="margin:0">Make sincere tauba, do ghusl, pray, and start again right now. Allah loves those who keep coming back to Him. Your best streak of ${longest()} days still counts — you can beat it.</p></div>`:`<div class="quote"><p>${cheer(days)}</p></div>`}
   <div class="ask"><h3>Did you stay clean today?</h3><div class="seg"><button class="p ${s==='c'?'on':''}" data-clean="c">✓ Yes, stayed clean</button><button class="m ${s==='r'?'on':''}" data-clean="r">✗ No, I slipped</button></div></div>
   <button class="btn ${urge?'warn':''}" style="width:100%;margin-bottom:12px" data-urge>${urge?'Close':'I’m feeling an urge right now'}</button>
@@ -608,7 +609,7 @@ if(CAP){(async()=>{try{
   LN.addListener('localNotificationActionPerformed',a=>{const v=a&&a.notification&&a.notification.extra&&a.notification.extra.view;if(v){if(v==='today')cur=today();go(v)}});
   APP.addListener('backButton',()=>{if(view!=='today'){cur=today();go('today')}else APP.exitApp()});
   scheduleAll()}catch(e){console.error('init',e)}})();
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){dayCheck(true);render();resched();widgetPush();gdAuto()}})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){dayCheck(true);render();resched();widgetPush();gdAuto();checkUpd(false)}})
   const PREF=capacitorExports.registerPlugin('Preferences');window.__pref=PREF;
   PREF.get({key:LS}).then(r=>{let o=null;try{o=r&&r.value?JSON.parse(r.value):null}catch(e){}if(loadFailed&&o){try{S=clean(o);loadFailed=false;render();return}catch(e){}}
     if(o&&(+o.savedAt||0)>(S.savedAt||0)){S=clean(o);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}render();resched()}
@@ -717,6 +718,15 @@ let wT;function widgetPush(){if(!WB||!window.__pref)return;clearTimeout(wT);wT=s
   const t=today(),win=[];[t,addDays(t,1)].forEach(k=>{const W=windows(k);P.filter(p=>p.k!=='witr').forEach(p=>{const w=W[p.k];win.push({n:p.n,s:Math.round(w[0]),e:Math.round(w[1]),sh:fmtH(w[2]),eh:fmtH(w[3]),d:st(k,p.i)==='p'})})});
   win.sort((a,b)=>a.s-b.s);
   await window.__pref.set({key:'widget',value:JSON.stringify({q:totalPending(),g:`${S.hab.filter(h=>isDone(t,h.id)).length}/${S.hab.length}`,x:`${xDone(t)}/${NX}`,win})});await WB.refresh()}catch(e){console.error('widget',e)}},600)}
+/* ---------- self-update from GitHub Pages ---------- */
+let updInfo=null,updLast=0;
+function vNotes(n){return Array.isArray(n)?n.map(x=>'• '+esc(x)).join('<br>'):esc(n||'')}
+function showUpd(u){let m=$('updm');if(!m){m=document.createElement('div');m.id='updm';m.className='modal';document.body.appendChild(m)}
+  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Update available"><h3>Update available · v${esc(u.versionName)}</h3><p style="margin-bottom:10px">You have v${APPV}. Your data stays when you install the update.</p>${u.notes?`<p style="color:var(--ink);margin-bottom:12px">${vNotes(u.notes)}</p>`:''}<div class="actions"><a class="btn" style="flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(u.apk)}" rel="noopener" data-upddl>Download update</a><button class="btn ghost" data-updlater>Later</button></div></div>`}
+async function checkUpd(manual){if(!manual&&Date.now()-updLast<6*36e5)return;updLast=Date.now();const st=$('updst');if(manual&&st)st.textContent='Checking…';
+  try{const r=await fetch(UPD_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);const u=await r.json();
+    if(+u.versionCode>APPCODE&&/^https:\/\//.test(u.apk||'')){updInfo=u;showUpd(u);if(st)st.textContent='Update v'+u.versionName+' available'}else if(st)st.textContent=manual?'You have the latest version ✓':''}
+  catch(e){if(st&&manual)st.textContent='Could not check — no internet?'}}
 function render(){
   $('ttl').textContent={today:'Today’s Namaz',qaza:'Qaza Namaz',history:'History',sin:'Clean Streak',goals:'Daily Goals',ex:'Exercise',qibla:'Qibla',settings:'Settings'}[view]||'Habit Tracker';
   if(view==='qibla'){const L=getLoc();$('tot').textContent=Math.round(qiblaBearing(L.lat,L.lng))+'°';$('totl').textContent='qibla from North · '+L.n}
@@ -753,6 +763,8 @@ document.addEventListener('click',e=>{
   if(d.revopen!==undefined){revOpen=true;render();const c=$('revc');c&&c.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.revclose!==undefined){revOpen=false;render();return}
   if(d.revdone!==undefined){const ws=wkStart(today());S.rev[ws]={...(S.rev[ws]||{}),at:Date.now()};save();revOpen=false;render();toast('Weekly review saved ✓');return}
+  if(d.updchk!==undefined){checkUpd(true);return}
+  if(d.updlater!==undefined){const m=$('updm');m&&m.remove();return}
   if(d.gdnow!==undefined){driveBackup(true);return}
   if(d.gdrest!==undefined){driveRestore();return}
   if(d.gdoff!==undefined){driveOff();render();return}
@@ -803,7 +815,7 @@ window.addEventListener('focus',()=>{if(view==='today'&&cur<today()&&!document.q
 {let raw=null;try{raw=localStorage.getItem(LS)}catch(e){}
  if(raw){try{S=clean(JSON.parse(raw))}catch(e){console.error('load',e);loadFailed=true;try{localStorage.setItem(LS+'-recovery-'+Date.now(),raw)}catch(_){}}}}
 render();
-setTimeout(()=>{try{widgetPush();gdAuto()}catch(e){}},1500);
+setTimeout(()=>{try{widgetPush();gdAuto();if(CAP)checkUpd(false)}catch(e){}},1500);
 syncMsg('v'+APPV);
 }
 </script>

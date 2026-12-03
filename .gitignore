@@ -6,6 +6,7 @@ android/.gradle/
 android/capacitor-cordova-android-plugins/build/
 android/local.properties
 *.apk
+!docs/HabitTracker.apk
 *.aab
 
 # signing key — NEVER commit (anyone with it could publish fake updates)

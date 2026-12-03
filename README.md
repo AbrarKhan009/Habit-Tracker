@@ -4,6 +4,8 @@ A personal Android app for **namaz, qaza and daily habits**, built to make procr
 
 **Developer:** Muhammad Abrar Khan · [LinkedIn](https://www.linkedin.com/in/abrar-khan-35b456b0)
 
+**Download:** https://abrarkhan009.github.io/Habit-Tracker/
+
 ## Features
 - **Namaz:** prayer times calculated on the phone (works offline) — Hanafi/Karachi method or standard, safety margins, "safe Dhuhr" time, live countdown to qaza.
 - **Qaza:** count of prayers to make up, older missed prayers, "+1 prayed".
@@ -22,6 +24,11 @@ All data stays on the phone. It is only uploaded to the user's own Google Drive 
 ## Tech
 - Web app in `www/index.html` (HTML/CSS/JS, no framework), wrapped with [Capacitor 8](https://capacitorjs.com/) for Android.
 - Native parts in `android/app/src/main/java/...`: home-screen widget, widget bridge, Google Drive sign-in (Google Authorization API, `drive.file` scope).
+
+## Release
+1. Bump `APPV`/`APPCODE` in `www/index.html` and `versionCode`/`versionName` in `android/app/build.gradle`.
+2. Build (below), then `python3 scripts/publish.py "what changed"` — copies the APK to `docs/` and writes `docs/version.json`.
+3. Commit and push. Installed apps see the update within a few hours (or via Settings → Check for updates).
 
 ## Build
 ```bash
