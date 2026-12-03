@@ -250,7 +250,7 @@ table.wk{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}.wk t
 <div class="toast" id="toast"></div>
 <script>
 {
-const APPV='1.6.0',APPCODE=14,UPD_URL='https://abrarkhan009.github.io/Habit-Tracker/version.json';
+const APPV='1.6.1',APPCODE=15,UPD_URL='https://abrarkhan009.github.io/Habit-Tracker/version.json';
 const P=[{k:'fajr',n:'Fajr',a:'الفجر'},{k:'dhuhr',n:'Dhuhr',a:'الظهر'},{k:'asr',n:'Asr',a:'العصر'},{k:'maghrib',n:'Maghrib',a:'المغرب'},{k:'isha',n:'Isha',a:'العشاء'},{k:'witr',n:'Witr',a:'الوتر'}];
 const LS='qaza-tracker-v1',MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DEFH=()=>[{id:'de',n:'German',m:30},{id:'ca',n:'Career step',m:30}].map(h=>({...h,c:today()}));
@@ -410,7 +410,6 @@ function vSettings(){
   <div class="actions"><button class="btn" data-copy>Copy backup</button></div>
   <p style="margin:14px 0 8px">To restore, paste a backup here:</p><textarea id="rest" placeholder="Paste backup text"></textarea>
   <div class="actions" style="margin-top:10px"><button class="btn ${confirmRestore?'warn':'ghost'}" data-restore>${confirmRestore?'Tap again to replace all data':'Restore backup'}</button></div></div>
-  ${gdCard()}
   <div class="card"><h3>Start over</h3><p>Deletes all history and counts.</p><button class="btn ${confirmReset?'warn':'ghost'}" data-reset>${confirmReset?'Tap again to delete everything':'Reset all data'}</button></div>
   <p class="sect">About</p>
   <div class="card ab">
@@ -627,7 +626,7 @@ if(CAP){(async()=>{try{
   LN.addListener('localNotificationActionPerformed',a=>{const v=a&&a.notification&&a.notification.extra&&a.notification.extra.view;if(v){if(v==='today')cur=today();go(v)}});
   APP.addListener('backButton',()=>{if(view!=='today'){cur=today();go('today')}else APP.exitApp()});
   scheduleAll()}catch(e){console.error('init',e)}})();
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){dayCheck(true);render();resched();widgetPush();gdAuto();checkUpd(false);if(AU)cloudSync('pull')}else if(AU){clearTimeout(cloudT);cloudSync('push')}})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){dayCheck(true);render();resched();widgetPush();checkUpd(false);if(AU)cloudSync('pull')}else if(AU){clearTimeout(cloudT);cloudSync('push')}})
   const PREF=capacitorExports.registerPlugin('Preferences');window.__pref=PREF;
   PREF.get({key:LS}).then(r=>{let o=null;try{o=r&&r.value?JSON.parse(r.value):null}catch(e){}if(loadFailed&&o){try{S=clean(o);loadFailed=false;render();return}catch(e){}}
     if(o&&(+o.savedAt||0)>(S.savedAt||0)){S=clean(o);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}render();resched()}
@@ -693,44 +692,7 @@ function vReview(){const ws=wkStart(today()),s=weekStats(ws),r=S.rev[ws]||{},end
   <label class="f rq">What did I delay, and why?<textarea data-rv="bad" rows="2" placeholder="e.g. Career step — no fixed time after shifts">${esc(r.bad||'')}</textarea></label>
   <label class="f rq">My ONE focus for next week<textarea data-rv="next" rows="2" placeholder="e.g. Apply to 3 jobs, 30 min after Dhuhr">${esc(r.next||'')}</textarea></label>
   <div class="actions"><button class="btn" data-revdone>Save review</button><button class="btn ghost" data-revclose>Close</button></div></div>`}
-/* ---------- Google Drive backup (Android) ---------- */
-const DA=CAP?capacitorExports.registerPlugin('DriveAuth'):null;
 const WB=CAP?capacitorExports.registerPlugin('WidgetBridge'):null;
-let gd={};try{gd=JSON.parse(localStorage.getItem(LS+'-gd')||'{}')||{}}catch(e){gd={}}
-let gdBusy=false,gdRestArm=false;
-const saveGd=()=>{try{localStorage.setItem(LS+'-gd',JSON.stringify(gd))}catch(e){}};
-function gdFriendly(e){const m=String(e&&e.message||e);if(/auth_error_10|DEVELOPER/i.test(m))return 'Google setup is not finished yet (check the Cloud project steps).';if(/needs_consent/.test(m))return 'Please tap “Back up now” to sign in to Google again.';if(/canceled|cancelled|auth_failed: 16|12501/i.test(m))return 'Sign-in was cancelled.';if(/Failed to fetch|NetworkError|network/i.test(m))return 'No internet — it will try again later.';return 'Backup failed: '+m.slice(0,120)}
-async function gdReq(tok,method,url,body,ctype){const h={Authorization:'Bearer '+tok};if(ctype)h['Content-Type']=ctype;const r=await fetch(url,{method,headers:h,body});
-  if(!r.ok){const tx=await r.text();const e=new Error(r.status+' '+tx.slice(0,160));e.status=r.status;throw e}const ct=r.headers.get('content-type')||'';return ct.includes('json')?r.json():r.text()}
-function gdMp(meta,content){const b='ht'+Date.now();return {ct:'multipart/related; boundary='+b,body:`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${content}\r\n--${b}--`}}
-async function gdFolder(tok){if(gd.folder){try{const f=await gdReq(tok,'GET',`https://www.googleapis.com/drive/v3/files/${gd.folder}?fields=id,trashed`);if(!f.trashed)return gd.folder}catch(e){}}
-  const f=await gdReq(tok,'POST','https://www.googleapis.com/drive/v3/files',JSON.stringify({name:'Habit Tracker Backups',mimeType:'application/vnd.google-apps.folder'}),'application/json');gd.folder=f.id;return f.id}
-async function gdPut(tok,name,content,id,folder){if(id){try{const m=gdMp({name},content);return (await gdReq(tok,'PATCH',`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=multipart`,m.body,m.ct)).id}catch(e){if(e.status!==404&&e.status!==403)throw e}}
-  const m=gdMp({name,parents:[folder],mimeType:'application/json'},content);return (await gdReq(tok,'POST','https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',m.body,m.ct)).id}
-async function driveBackup(manual){if(!DA){toast('Google Drive backup works in the Android app');return}if(gdBusy)return;gdBusy=true;updGd('Backing up…');
-  try{const tok=(await DA.getToken({interactive:!!manual})).token,folder=await gdFolder(tok),js=JSON.stringify(S);
-    gd.main=await gdPut(tok,'HabitTracker-latest.json',js,gd.main,folder);
-    const wk=wkStart(today());if(gd.wk!==wk){await gdPut(tok,`HabitTracker-week-${wk}.json`,js,null,folder);gd.wk=wk}
-    gd.on=true;gd.last=Date.now();gd.err='';saveGd();if(manual)toast('Backed up to Google Drive ✓')}
-  catch(e){console.error('drive',e);gd.err=gdFriendly(e);saveGd();if(manual)toast(gd.err)}finally{gdBusy=false;updGd()}}
-async function driveRestore(){if(!DA){toast('Works in the Android app');return}if(gdBusy)return;
-  if(!gdRestArm){gdRestArm=true;updGd();return}gdRestArm=false;gdBusy=true;updGd('Restoring…');
-  try{const tok=(await DA.getToken({interactive:true})).token;
-    const q=encodeURIComponent("name='HabitTracker-latest.json' and trashed=false");
-    const l=await gdReq(tok,'GET',`https://www.googleapis.com/drive/v3/files?q=${q}&orderBy=modifiedTime desc&fields=files(id,modifiedTime)&pageSize=1`);
-    if(!l.files||!l.files.length){toast('No backup found on your Google Drive');return}
-    const txt=await gdReq(tok,'GET',`https://www.googleapis.com/drive/v3/files/${l.files[0].id}?alt=media`);
-    const o=typeof txt==='string'?JSON.parse(txt):txt;S=clean(o);loadFailed=false;gd.main=l.files[0].id;gd.on=true;saveGd();save();render();toast('Restored from Google Drive ✓')}
-  catch(e){toast(gdFriendly(e))}finally{gdBusy=false;updGd()}}
-async function driveOff(){try{if(DA){const tok=(await DA.getToken({interactive:false})).token;await fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(tok),{method:'POST'})}}catch(e){}
-  gd={};saveGd();updGd();toast('Google Drive disconnected')}
-function gdStatus(){if(gdBusy)return '';if(!gd.on)return 'Not connected. Connect once — after that the app backs up by itself every day you open it, plus one copy per week.';
-  return `Connected ✓ · last backup ${gd.last?new Date(gd.last).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—'}${gd.err?` · ⚠ ${gd.err}`:''}`}
-function updGd(msg){const e=$('gdst');if(e)e.textContent=msg||gdStatus();const r=$('gdrest');if(r){r.textContent=gdRestArm?'Tap again — replaces all data on this phone':'Restore from Drive';r.classList.toggle('warn',gdRestArm);r.classList.toggle('ghost',!gdRestArm)}}
-function gdCard(){return `<div class="card"><h3>Google Drive backup</h3><p id="gdst">${gdStatus()}</p>
-  <div class="actions"><button class="btn" data-gdnow>${gd.on?'Back up now':'Connect Google Drive'}</button><button class="btn ghost" id="gdrest" data-gdrest>Restore from Drive</button>${gd.on?'<button class="btn ghost" data-gdoff>Disconnect</button>':''}</div>
-  <p style="margin:10px 0 0">Backups go to a folder called <b>Habit Tracker Backups</b> in your Drive. The app can only see files it created itself.</p></div>`}
-function gdAuto(){if(DA&&gd.on&&!gdBusy&&Date.now()-(gd.last||0)>20*36e5)driveBackup(false)}
 /* ---------- home-screen widget data ---------- */
 let wT;function widgetPush(){if(!WB||!window.__pref)return;clearTimeout(wT);wT=setTimeout(async()=>{try{
   const t=today(),win=[];[t,addDays(t,1)].forEach(k=>{const W=windows(k);P.filter(p=>p.k!=='witr').forEach(p=>{const w=W[p.k];win.push({n:p.n,s:Math.round(w[0]),e:Math.round(w[1]),sh:fmtH(w[2]),eh:fmtH(w[3]),d:st(k,p.i)==='p'})})});
@@ -827,7 +789,7 @@ function render(){
   $('view').innerHTML=view==='today'?vToday():view==='qaza'?vQaza():view==='history'?vHistory():view==='sin'?vSin():view==='goals'?vGoals():view==='ex'?vEx():view==='qibla'?vQibla():vSettings();
   updTicker();
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===view))}
-function go(v){view=v;revOpen=false;gdRestArm=false;confirmRestore=confirmReset=false;urge=slipped=editH=false;gSel=null;xSel=null;hSel=null;gDay=xK=null;render();window.scrollTo(0,0)}
+function go(v){view=v;revOpen=false;confirmRestore=confirmReset=false;urge=slipped=editH=false;gSel=null;xSel=null;hSel=null;gDay=xK=null;render();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,tr[data-pick]');if(!b||b.disabled)return;const d=b.dataset;
   if(d.tab){if(d.tab==='today')cur=today();go(d.tab);return}
@@ -860,9 +822,6 @@ document.addEventListener('click',e=>{
   if(d.acout!==undefined){acSignOut();return}
   if(d.updchk!==undefined){checkUpd(true);return}
   if(d.updlater!==undefined){const m=$('updm');m&&m.remove();return}
-  if(d.gdnow!==undefined){driveBackup(true);return}
-  if(d.gdrest!==undefined){driveRestore();return}
-  if(d.gdoff!==undefined){driveOff();render();return}
   if(d.hd){const t=gD();whySet(t,'g:'+d.hd,null);setDone(t,d.hd,!isDone(t,d.hd));save();render();if(isDone(t,d.hd))toast('Nice! Keep the streak going');return}
   if(d.tm){if(TM&&TM.id===d.tm){TM=null}else{const h=S.hab.find(x=>x.id===d.tm);if(h)TM={id:h.id,end:Date.now()+h.m*6e4}}saveTM();render();return}
   if(d.chip){const t=gD();let c=(S.cl[t]||[]).filter(x=>x!==d.chip);if(!(S.cl[t]||[]).includes(d.chip)){c.push(d.chip);if(S.hab.some(h=>h.id==='ca'))setDone(t,'ca',true)}if(c.length)S.cl[t]=c;else delete S.cl[t];save();render();return}
@@ -910,7 +869,7 @@ window.addEventListener('focus',()=>{if(view==='today'&&cur<today()&&!document.q
 {let raw=null;try{raw=localStorage.getItem(LS)}catch(e){}
  if(raw){try{S=clean(JSON.parse(raw))}catch(e){console.error('load',e);loadFailed=true;try{localStorage.setItem(LS+'-recovery-'+Date.now(),raw)}catch(_){}}}}
 render();
-setTimeout(()=>{try{widgetPush();gdAuto();if(CAP)checkUpd(false);if(AU)cloudSync('pull')}catch(e){}},1500);
+setTimeout(()=>{try{widgetPush();if(CAP)checkUpd(false);if(AU)cloudSync('pull')}catch(e){}},1500);
 syncMsg('v'+APPV);
 }
 </script>
