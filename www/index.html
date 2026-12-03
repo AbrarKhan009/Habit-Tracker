@@ -250,13 +250,13 @@ table.wk{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}.wk t
 <div class="toast" id="toast"></div>
 <script>
 {
-const APPV='1.6.1',APPCODE=15,UPD_URL='https://abrarkhan009.github.io/Habit-Tracker/version.json';
+const APPV='1.6.2',APPCODE=16,UPD_URL='https://abrarkhan009.github.io/Habit-Tracker/version.json';
 const P=[{k:'fajr',n:'Fajr',a:'الفجر'},{k:'dhuhr',n:'Dhuhr',a:'الظهر'},{k:'asr',n:'Asr',a:'العصر'},{k:'maghrib',n:'Maghrib',a:'المغرب'},{k:'isha',n:'Isha',a:'العشاء'},{k:'witr',n:'Witr',a:'الوتر'}];
 const LS='qaza-tracker-v1',MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DEFH=()=>[{id:'de',n:'German',m:30},{id:'ca',n:'Career step',m:30}].map(h=>({...h,c:today()}));
 const CHIPS=[['cv','Worked on CV'],['li','Updated LinkedIn'],['js','Searched jobs'],['ai','AI learning / project'],['lt','Wrote a cover letter']];
 const zeros=()=>Object.fromEntries(P.map(p=>[p.k,0]));
-const blank=()=>({v:1,witr:true,days:{},backlog:zeros(),made:zeros(),sd:{},rt:{},sinInit:true,careerInit:true,asrH:true,city:'chemnitz',cityInit:true,safe:true,exInit:true,xw:{},why:{},rev:{},rem:{on:true,start:true,warn:true,warnMin:30,nudge:true,t:{de:'19:00',ca:'17:00'},ex:'09:00',ev:'21:30'},hab:DEFH(),hd:{},cl:{},ja:{}});
+const blank=()=>({v:1,witr:true,days:{},backlog:zeros(),made:zeros(),sd:{},rt:{},sinInit:true,careerInit:true,asrH:true,mosq:true,city:'chemnitz',cityInit:true,safe:true,exInit:true,xw:{},why:{},rev:{},rem:{on:true,start:true,warn:true,warnMin:30,nudge:true,t:{de:'19:00',ca:'17:00'},ex:'09:00',ev:'21:30'},hab:DEFH(),hd:{},cl:{},ja:{}});
 const SEED={};
 const seeded=()=>({...blank()});
 const $=id=>document.getElementById(id);
@@ -265,7 +265,7 @@ const today=()=>ymd(new Date());
 const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const addDays=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return ymd(d)};
 const int=v=>{v=Math.floor(Number(v));return Number.isFinite(v)&&v>0?Math.min(v,999999):0};
-function clean(o){const s=blank();if(!o||typeof o!=='object')return s;s.witr=o.witr!==false;s.asrH=o.asrH!==false;s.safe=o.safe!==false;s.city=typeof o.city==='string'&&/^[a-z]{2,12}$/.test(o.city)?o.city:'chemnitz';if(o.cityInit!==true)s.city='chemnitz';
+function clean(o){const s=blank();if(!o||typeof o!=='object')return s;s.witr=o.witr!==false;s.asrH=o.asrH!==false;s.mosq=o.mosq!==false;s.safe=o.safe!==false;s.city=typeof o.city==='string'&&/^[a-z]{2,12}$/.test(o.city)?o.city:'chemnitz';if(o.cityInit!==true)s.city='chemnitz';
   if(o.days&&typeof o.days==='object')for(const k in o.days){const v=o.days[k];if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&typeof v==='string'&&/^[pm-]{6}$/.test(v))s.days[k]=v}
   for(const p of P){s.backlog[p.k]=int(o.backlog&&o.backlog[p.k]);s.made[p.k]=int(o.made&&o.made[p.k])}
   if(o.sd&&typeof o.sd==='object')for(const k in o.sd)if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&(o.sd[k]==='c'||o.sd[k]==='r'))s.sd[k]=o.sd[k];
@@ -306,12 +306,12 @@ const getLoc=()=>{const c=CITIES.find(x=>x[0]===S.city)||CITIES[0];return{n:c[1]
 const RD=Math.PI/180,sn=x=>Math.sin(x*RD),cs=x=>Math.cos(x*RD),tn=x=>Math.tan(x*RD),fx=(a,b)=>((a%b)+b)%b;
 function jdate(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
 function sunPos(j){const D=j-2451545,g=fx(357.529+.98560028*D,360),q=fx(280.459+.98564736*D,360),L=fx(q+1.915*sn(g)+.02*sn(2*g),360),e=23.439-.00000036*D,RA=fx(Math.atan2(cs(e)*sn(L),cs(L))/RD/15,24),dec=Math.asin(sn(e)*sn(L))/RD;return{dec,eq:fx(q/15-RA+12,24)-12}}
-const ptCache={},IA=()=>S.asrH?18:17;
-function ptimes(k){const L=getLoc(),key=k+S.city+S.asrH;if(ptCache[key])return ptCache[key];
+const ptCache={},MQ=()=>(S.mosq&&S.city==='chemnitz'),IA=()=>MQ()?16:S.asrH?18:17,HA=()=>S.asrH&&!MQ();
+function ptimes(k){const L=getLoc(),key=k+S.city+S.asrH+MQ();if(ptCache[key])return ptCache[key];
   const[y,m,d]=k.split('-').map(Number),tz=L.tz!=null?L.tz:-new Date(y,m-1,d,12).getTimezoneOffset()/60,j=jdate(y,m,d)-L.lng/360,lat=L.lat;
   const ang=(a,t,ccw)=>{const{dec,eq}=sunPos(j+t/24),v=(-sn(a)-sn(dec)*sn(lat))/(cs(dec)*cs(lat));if(Math.abs(v)>1)return NaN;const h=Math.acos(v)/RD/15;return ccw?12-eq-h:12-eq+h};
   const asr=f=>{const{dec}=sunPos(j+13/24);return ang(-Math.atan(1/(f+tn(Math.abs(lat-dec))))/RD,13,false)};
-  const T={fajr:ang(18,5,true),sunrise:ang(.833,6,true),dhuhr:12-sunPos(j+.5).eq+2/60,asr:asr(S.asrH?2:1),asr1:asr(1),sunset:ang(.833,18,false),isha:ang(IA(),18,false)};
+  const T={fajr:ang(18,5,true),sunrise:ang(.833,6,true),dhuhr:12-sunPos(j+.5).eq+(MQ()?5:2)/60,asr:MQ()?asr(1)+5/60:asr(S.asrH?2:1),asr2:asr(2),asr1:asr(1),sunset:ang(.833,18,false),isha:ang(IA(),18,false)};
   const night=24-(T.sunset-T.sunrise);
   if(isNaN(T.fajr)||T.sunrise-T.fajr>18/60*night)T.fajr=T.sunrise-18/60*night;
   if(isNaN(T.isha)||T.isha-T.sunset>IA()/60*night)T.isha=T.sunset+IA()/60*night;
@@ -320,13 +320,13 @@ function ptimes(k){const L=getLoc(),key=k+S.city+S.asrH;if(ptCache[key])return p
   return ptCache[key]={h:H,ms:M}}
 const fmtH=h=>{h=fx(h,24);let hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm===60){mm=0;hh=(hh+1)%24}return (hh%12||12)+':'+String(mm).padStart(2,'0')+' '+(hh<12?'AM':'PM')};
 function windows(k){const a=ptimes(k),b=ptimes(addDays(k,1)),mid=(a.ms.sunset+b.ms.fajr)/2,midH=a.h.sunset+(b.h.fajr+24-a.h.sunset)/2;
-  const sf=S.safe?1:0,fe=8*sf,ms=5*sf;
+  const sf=S.safe?1:0,fe=MQ()?8:8*sf,ms=MQ()?8:5*sf;
   const W={fajr:[a.ms.fajr,a.ms.sunrise-fe*6e4,a.h.fajr,a.h.sunrise-fe/60],dhuhr:[a.ms.dhuhr,a.ms.asr,a.h.dhuhr,a.h.asr],dsafe:[a.ms.asr1,a.h.asr1],asr:[a.ms.asr,a.ms.sunset,a.h.asr,a.h.sunset],maghrib:[a.ms.sunset+ms*6e4,a.ms.isha,a.h.sunset+ms/60,a.h.isha],isha:[a.ms.isha,b.ms.fajr,a.h.isha,b.h.fajr]};
   W.witr=W.isha;W.mid=midH;return W}
 const dur=ms=>{const m=Math.max(0,Math.round(ms/6e4)),h=Math.floor(m/60);return h?`${h}h ${m%60}m`:`${m} min`};
 function nowLine(){const now=Date.now(),W=windows(today()),ps=act().filter(p=>p.k!=='witr');
   const cur_=ps.find(p=>now>=W[p.k][0]&&now<W[p.k][1]);
-  if(cur_&&cur_.k==='dhuhr'&&S.asrH&&st(today(),cur_.i)!=='p'){const w=W.dhuhr,sf=W.dsafe;return now<sf[0]?{k:'dhuhr',t:`Dhuhr time now — pray before ${fmtH(sf[1])} to be safe (${dur(sf[0]-now)} left) · Hanafi until ${fmtH(w[3])}`,urgent:sf[0]-now<30*6e4}:{k:'dhuhr',t:`Pray Dhuhr now — safe time passed at ${fmtH(sf[1])}, Hanafi time ends in ${dur(w[1]-now)} (${fmtH(w[3])})`,urgent:true}}
+  if(cur_&&cur_.k==='dhuhr'&&HA()&&st(today(),cur_.i)!=='p'){const w=W.dhuhr,sf=W.dsafe;return now<sf[0]?{k:'dhuhr',t:`Dhuhr time now — pray before ${fmtH(sf[1])} to be safe (${dur(sf[0]-now)} left) · Hanafi until ${fmtH(w[3])}`,urgent:sf[0]-now<30*6e4}:{k:'dhuhr',t:`Pray Dhuhr now — safe time passed at ${fmtH(sf[1])}, Hanafi time ends in ${dur(w[1]-now)} (${fmtH(w[3])})`,urgent:true}}
   if(cur_){const w=W[cur_.k],s=st(today(),cur_.i);return {k:cur_.k,t:s==='p'?`${cur_.n} prayed ✓ — ${cur_.n} time ends at ${fmtH(w[3])}`:`${cur_.n} time now — becomes qaza in ${dur(w[1]-now)} (at ${fmtH(w[3])})`,urgent:s!=='p'&&w[1]-now<30*6e4}}
   const yW=windows(addDays(today(),-1));if(now>=yW.isha[0]&&now<yW.isha[1]){const s=st(addDays(today(),-1),4);return{k:'isha-y',t:s==='p'?`Next: Fajr at ${fmtH(W.fajr[2])} (in ${dur(W.fajr[0]-now)})`:`Last night’s Isha ends in ${dur(yW.isha[1]-now)} (at ${fmtH(yW.isha[3])})`,urgent:false}}
   const nx=ps.map(p=>({p,t:W[p.k][0]})).filter(x=>x.t>now).sort((a,b)=>a.t-b.t)[0];
@@ -335,12 +335,12 @@ setInterval(()=>{if(view!=='today'||cur!==today())return;const e=$('nowb');if(!e
 function vToday(){
   const ps=act(),isT=cur===today(),W=windows(cur),nl=isT?nowLine():null;
   const rows=ps.map(p=>{const s=st(cur,p.i),w=W[p.k],live=nl&&nl.k===p.k;return `<div class="row ${s==='-'?'':s} ${live?'live':''}"><div class="nm"><b>${p.n}</b><span class="ar" lang="ar">${p.a}</span></div>
-  <div class="seg"><button class="p ${s==='p'?'on':''}" data-set="${p.i}" data-v="p" aria-pressed="${s==='p'}">✓ Prayed</button><button class="m ${s==='m'?'on':''}" data-set="${p.i}" data-v="m" aria-pressed="${s==='m'}">✗ Missed</button></div><div class="ptm"><span>${fmtH(w[2])} – ${fmtH(w[3])}</span><small>${p.k==='fajr'?(S.safe?'qaza by sunrise · ends 8 min early for safety':'qaza after sunrise'):p.k==='dhuhr'?(S.asrH?`safest before ${fmtH(W.dsafe[1])} · Hanafi until ${fmtH(w[3])}`:'qaza when Asr starts'):p.k==='asr'?(S.asrH?`Hanafi start · others from ${fmtH(W.dsafe[1])} · qaza at sunset`:'qaza at sunset · avoid last 20 min'):p.k==='maghrib'?'qaza when Isha starts':'qaza at Fajr · best before '+fmtH(W.mid)}</small></div></div>`}).join('');
+  <div class="seg"><button class="p ${s==='p'?'on':''}" data-set="${p.i}" data-v="p" aria-pressed="${s==='p'}">✓ Prayed</button><button class="m ${s==='m'?'on':''}" data-set="${p.i}" data-v="m" aria-pressed="${s==='m'}">✗ Missed</button></div><div class="ptm"><span>${fmtH(w[2])} – ${fmtH(w[3])}</span><small>${p.k==='fajr'?(S.safe?'qaza by sunrise · ends 8 min early for safety':'qaza after sunrise'):p.k==='dhuhr'?(HA()?`safest before ${fmtH(W.dsafe[1])} · Hanafi until ${fmtH(w[3])}`:'qaza when Asr starts'):p.k==='asr'?(MQ()?`qaza at sunset · Hanafi Asr from ${fmtH(ptimes(cur).h.asr2)}`:S.asrH?`Hanafi start · others from ${fmtH(W.dsafe[1])} · qaza at sunset`:'qaza at sunset · avoid last 20 min'):p.k==='maghrib'?'qaza when Isha starts':'qaza at Fajr · best before '+fmtH(W.mid)}</small></div></div>`}).join('');
   const done=ps.filter(p=>st(cur,p.i)!=='-').length;
   return `<div class="dnav"><button class="ib" data-day="-1" aria-label="Previous day">‹</button><div class="lbl"><b>${fmtDay(cur)}</b><small>${rel(cur)} · ${done} of ${ps.length} marked</small></div><button class="ib" data-day="1" aria-label="Next day" ${isT?'disabled':''}>›</button></div>
   ${nl&&nl.t?`<div class="nowb ${nl.urgent?'urg':''}" id="nowb"><span>${nl.t}</span></div>`:''}
   ${rows}<div class="actions"><button class="btn ghost" data-all="p">Mark all prayed</button>${isT?'':'<button class="btn ghost" data-go="today">Back to today</button>'}</div>
-  <p class="note">Times for ${getLoc().n}, ${S.asrH?'Hanafi, Karachi method':'Shafi / MWL'}. Calculated, so they can differ by a few minutes from your mosque — don’t leave a prayer to the last minutes. Change city in Settings. Tap a choice again to clear it; every “Missed” goes to your qaza list.</p>`}
+  <p class="note">Times for ${getLoc().n}, ${MQ()?'matching Takaful Mosque':S.asrH?'Hanafi, Karachi method':'Shafi / MWL'}. Calculated, so they can differ by a few minutes from your mosque — don’t leave a prayer to the last minutes. Change city in Settings. Tap a choice again to clear it; every “Missed” goes to your qaza list.</p>`}
 function vQaza(){
   const ps=act(),tot=totalPending();
   return `<h2>${tot?tot+' qaza to make up':'No qaza pending'}</h2><p class="sub">${tot?'When you pray a qaza, tap “+1 prayed” on that prayer.':'Alhamdulillah, you are all caught up.'}</p>
@@ -392,7 +392,8 @@ function vSettings(){
   return `<h2>Settings</h2><p class="sub">Account, prayer times, reminders and backups.</p>
   ${accCard()}
   <div class="card"><h3>Prayer times</h3><p>Choose your city. Times are calculated on the phone.</p><select id="city" aria-label="City">${CITIES.map(c=>`<option value="${c[0]}" ${c[0]===S.city?'selected':''}>${c[1]}</option>`).join('')}</select>
-  <div class="tog" style="margin-top:14px"><div><b>Hanafi (Karachi method)</b><p style="margin:0">Fajr &amp; Isha at 18°, Asr at shadow ×2. Turn off for Shafi/MWL (Isha 17°, earlier Asr).</p></div><button class="sw ${S.asrH?'on':''}" data-asrh role="switch" aria-checked="${S.asrH}" aria-label="Hanafi Karachi method"></button></div>
+  ${S.city==='chemnitz'?`<div class="tog" style="margin-top:14px"><div><b>Match Takaful Mosque Chemnitz</b><p style="margin:0">Same times as the mosque: Asr standard, Isha 16°, Dhuhr/Asr +5 min, Maghrib +8 min. Turn off to use your own method below.</p></div><button class="sw ${S.mosq?'on':''}" data-mosq role="switch" aria-checked="${S.mosq}" aria-label="Match Takaful Mosque"></button></div>`:''}
+  <div class="tog" style="margin-top:14px${MQ()?';opacity:.45':''}"><div><b>Hanafi (Karachi method)</b><p style="margin:0">Fajr &amp; Isha at 18°, Asr at shadow ×2. Turn off for Shafi/MWL (Isha 17°, earlier Asr).</p></div><button class="sw ${S.asrH?'on':''}" data-asrh role="switch" aria-checked="${S.asrH}" aria-label="Hanafi Karachi method"></button></div>
   <div class="tog" style="margin-top:14px"><div><b>Safety margins</b><p style="margin:0">Fajr ends 8 min before sunrise, Maghrib starts 5 min after sunset — like mosque timetables.</p></div><button class="sw ${S.safe?'on':''}" data-safe role="switch" aria-checked="${S.safe}" aria-label="Safety margins"></button></div></div>
   <div class="card"><div class="tog"><div><h3>Count Witr</h3><p style="margin:0">Track Witr as a 6th prayer (Hanafi: wajib).</p></div><button class="sw ${S.witr?'on':''}" data-witr role="switch" aria-checked="${S.witr}" aria-label="Count Witr"></button></div></div>
   <div class="card"><h3>Older missed prayers</h3><p>If you missed prayers before you started using this app, enter how many of each. They are added to your qaza total.</p>
@@ -415,7 +416,7 @@ function vSettings(){
   <div class="card ab">
     <div class="abr abh"><div><b>Habit Tracker</b><small>Namaz, qaza and daily habits — beat procrastination</small></div></div>
     <div class="abr"><b>App version</b><span>${APPV} (${APPCODE})</span></div>
-    <div class="abr"><b>Prayer times</b><span>${esc(getLoc().n)} · ${S.asrH?'Hanafi':'Standard'}</span></div>
+    <div class="abr"><b>Prayer times</b><span>${esc(getLoc().n)} · ${MQ()?'Takaful Mosque':S.asrH?'Hanafi':'Standard'}</span></div>
     <div class="abr"><b>Days tracked</b><span>${(n=>n+(n===1?' day':' days'))(new Set([...Object.keys(S.days),...Object.keys(S.hd),...Object.keys(S.xw),...Object.keys(S.sd)]).size)}</span></div>
     <button class="btn ghost abup" data-updchk>Check for updates</button><p class="ver" id="updst"></p>
     <div class="abr"><b>Contact</b><a href="mailto:engr.abrar096@gmail.com">engr.abrar096@gmail.com</a></div>
@@ -608,7 +609,7 @@ async function schedOnce(){try{
   for(let d=0;d<7;d++){const k=addDays(t0,d),W=windows(k),b=1000+d*100;
     P5.forEach((p,j)=>{const w=W[p.k];
       if(R.start)add(b+j,w[0],`${p.n} time has started`,`${p.n} becomes qaza at ${fmtH(w[3])}.`,'today');
-      if(R.warn&&st(k,p.i)!=='p'){if(p.k==='dhuhr'&&S.asrH)add(b+10+j,W.dsafe[0]-R.warnMin*6e4,`Pray Dhuhr now — ${R.warnMin} min left (safe time)`,`To be safe, pray Dhuhr before ${fmtH(W.dsafe[1])}. Hanafi time lasts until ${fmtH(w[3])}.`,'today');else add(b+10+j,w[1]-R.warnMin*6e4,`${p.n} becomes qaza in ${R.warnMin} min`,`Pray now — ${p.n} time ends at ${fmtH(w[3])}.`,'today')}});
+      if(R.warn&&st(k,p.i)!=='p'){if(p.k==='dhuhr'&&HA())add(b+10+j,W.dsafe[0]-R.warnMin*6e4,`Pray Dhuhr now — ${R.warnMin} min left (safe time)`,`To be safe, pray Dhuhr before ${fmtH(W.dsafe[1])}. Hanafi time lasts until ${fmtH(w[3])}.`,'today');else add(b+10+j,w[1]-R.warnMin*6e4,`${p.n} becomes qaza in ${R.warnMin} min`,`Pray now — ${p.n} time ends at ${fmtH(w[3])}.`,'today')}});
     S.hab.forEach((h,j)=>{const tm=R.t[h.id];if(!tm||isDone(k,h.id))return;const at=atTime(k,tm),s=hStats(h);
       add(b+20+j,at,`${h.n}${h.m?' — '+h.m+' min':''}`,d===0&&s.delay>=2?`Delayed ${s.delay} days. Start just 5 minutes now.`:'Start now — even 5 minutes counts.','goals');
       if(R.nudge)add(b+40+j,at+2*36e5,`${h.n} is still not done`,'Never miss two days in a row. Start for 5 minutes.','goals')});
@@ -846,6 +847,7 @@ document.addEventListener('click',e=>{
   if(d.safe!==undefined){S.safe=!S.safe;save();render();return}
   if(d.rem){S.rem[d.rem]=!S.rem[d.rem];save();render();return}
   if(d.test!==undefined){testNotif();return}
+  if(d.mosq!==undefined){S.mosq=!S.mosq;save();render();return}
   if(d.asrh!==undefined){S.asrH=!S.asrH;save();render();return}
   if(d.witr!==undefined){S.witr=!S.witr;save();render();return}
   if(d.copy!==undefined){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast('Backup copied'),()=>{const t=$('rest');t.value=JSON.stringify(S);t.select();toast('Copy the selected text')});return}
