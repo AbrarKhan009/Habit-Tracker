@@ -1,9 +1,11 @@
 {
-  "versionCode": 17,
-  "versionName": "1.6.3",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=17",
+  "versionCode": 18,
+  "versionName": "1.7.0",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=18",
   "notes": [
-    "After \u201cNo, I slipped\u201d you can pick what led to it, plus a private note",
-    "Streak tab shows what leads to your slips"
+    "Countdown circle to the next prayer on the Day tab; Fajr to Witr fit on one screen",
+    "No more qaza reminders for a prayer you already marked prayed",
+    "Month calendars for Streak and Exercise; Month calendar link in Goals",
+    "Anything left unmarked 24 hours after its day is marked missed / skipped"
   ]
 }
