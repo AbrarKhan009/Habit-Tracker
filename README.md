@@ -5,14 +5,14 @@
 <h1 align="center">Habit Tracker</h1>
 
 <p align="center">
-  <b>Namaz, qaza and daily habits — one honest place to stay consistent.</b><br>
-  A personal, offline-first Android app that makes procrastination visible: prayers, goals, exercise and the reasons you skip.
+  <b>Namaz, qaza, Quran, duas and daily habits — one honest place to stay consistent.</b><br>
+  An offline-first Android app for daily Muslim practice that makes procrastination visible: prayers, Quran, dhikr, goals, exercise and the reasons you skip.
 </p>
 
 <p align="center">
   <a href="https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download-Android%20APK-0E4A44?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="https://abrarkhan009.github.io/Habit-Tracker/"><img alt="Website" src="https://img.shields.io/badge/Website-GitHub%20Pages-2563EB?style=for-the-badge"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.6.3-E0A93B?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.9.0-E0A93B?style=for-the-badge">
 </p>
 
 <p align="center">
@@ -32,17 +32,24 @@ Most habit apps only count streaks. They don't show **why** a day went wrong, or
 
 | | |
 |---|---|
-| 🕌 **Namaz times (offline)** | Calculated on the phone — no internet needed. A *Match Takaful Mosque Chemnitz* mode (Fajr 18°, Isha 16°, mosque margins), plus Hanafi/Karachi or standard Asr, and safety margins |
-| ⏳ **"Becomes qaza in …"** | Every prayer shows its window and until when it can be prayed; a live ticker counts down to qaza |
-| 📿 **Qaza tracker** | Missed prayers are added automatically; older qaza can be entered, and every made-up prayer is counted with **+1 prayed** |
-| 📅 **Full history** | Calendar of every day with prayers, goals and exercise, day reports and a last-7-days table — nothing is ever thrown away |
-| 🛡 **Private streak** | A private "clean streak" counter for quitting a habit, with motivation, an urge plan, and what led to a slip (multi-select + private note) |
-| 🎯 **Daily goals** | Habits like *German* and *Career step* with 30-min timers, streaks, **days-delayed** tracking, a career log and a job-application counter |
+| 🕌 **Namaz times (offline)** | Calculated on the phone, no internet needed. Choose the juristic method (Hanafi or Shafi/Maliki/Hanbali) and one of 13 calculation methods (Karachi, MWL, ISNA, Umm al-Qura, Egypt, Turkey …). Accurate times in Chemnitz, including summer Fajr/Isha |
+| ⏳ **"Becomes qaza in …"** | Every prayer shows its window and until when it can be prayed; a countdown ring shows the next prayer |
+| 📿 **Qaza Namaz History** | Missed prayers are added automatically; older qaza can be entered, every made-up prayer is counted, and a full namaz calendar shows every day |
+| 📖 **Quran** | All 114 surahs in IndoPak script with Urdu (Fateh Muhammad Jalandhari) and English (Saheeh International) translations, Arabic-only mode, bookmarks, continue reading and easy surah search |
+| 📗 **15-line IndoPak mushaf** | 610 pages laid out like the printed 15-line Qudratullah Quran, cream or dark page, swipe to turn pages |
+| 🔊 **Recitation** | Verse-by-verse audio from 8 reciters with speed control (0.75×–2×); text works offline |
+| 🤲 **Duas & Dhikr** | 97 authentic duas with Arabic, transliteration, translation and reference, by category, with search and saved duas; Dua of the Day; share any dua as an image with 8 backgrounds |
+| 📿 **Tasbih & daily adhkar** | Tasbih counter (33/34/3/100) with auto-next and vibration switch, 99 Names, and 63 daily adhkar you can switch on as daily dhikr goals with a tap counter |
+| 🏅 **Rewards** | Badges for prayers offered (5 up to 10,000) and prayer streaks (7/30/100 days), a profile page with today's progress and recent days |
+| 🎯 **Your own goals** | Create, edit and delete your own daily goals with minutes per day, a time limit and a reminder; a Quran page goal that ticks itself while you read |
+| 🛡 **Private streak** | A private clean streak for quitting a habit, with motivation, an urge plan, and what led to a slip (multi-select + private note) |
+| 🌸 **Menstrual Mode** | Optional, for sisters: prayers are excused and alerts pause, plus a period calendar with Hanafi rules and estimates |
 | 💪 **Exercise** | Short no-equipment workout (warm-up, push-ups, squats, plank …) with sets × reps; 4 exercises count as a workout day |
-| ❓ **"Why did I skip?"** | Pick one or more reasons (Fajr has its own: slept late, no alarm, snooze …); the app shows your top triggers |
+| ❓ **"Why did I skip?"** | Pick one or more reasons, or write your own; the app shows your top triggers |
 | 🗓 **Weekly review** | Every Sunday: what went well, what didn't, one focus for next week |
-| 🔔 **Reminders** | Prayer start, qaza warning (only for prayers not yet marked), task reminders and an evening check-in |
+| 🔔 **Reminders** | Prayer start (sound, silent or off per prayer), qaza warning (only for prayers not yet marked), goal reminders and an evening check-in |
 | 🧭 **Widget & qibla** | Home-screen prayer widget and an offline qibla compass |
+| 🎨 **Light & dark** | Warm light theme by default, dark theme or follow the phone |
 | ☁️ **Account & online saving** | Sign in with Google, email or a username — data saves online automatically and comes back on a new phone |
 | 🔄 **Self-updating** | New versions are announced inside the app from GitHub Pages — no Play Store needed |
 | 🔒 **Private** | Works fully without an account; with an account, only you can read your data |
@@ -83,7 +90,7 @@ flowchart LR
 | Layer | Technology |
 |---|---|
 | App | Single-page app in plain **HTML, CSS and JavaScript** (no framework) — everything in `www/index.html` |
-| Android | **Capacitor 8** shell with Local Notifications, Preferences and App plugins |
+| Android | **Capacitor 8** shell with Local Notifications, Preferences, App, Share and Filesystem plugins |
 | Native code | Java: home-screen **PrayerWidget**, widget bridge, Google sign-in plugin (Custom Tab + deep link) |
 | Prayer times | Own astronomical calculation (sun position, angle method) — fully offline |
 | Target | `minSdk 24` · `targetSdk 36` · adaptive launcher icon |
@@ -95,7 +102,10 @@ flowchart LR
 ```
 Habit-Tracker/
 ├── www/
-│   └── index.html                 # the whole app: UI, prayer times, history, reminders, account
+│   ├── index.html                 # the whole app: UI, prayer times, history, reminders, account
+│   ├── quran/                     # Quran text, translations and the 15-line mushaf layout
+│   ├── duas/                      # duas.json + its MIT licence
+│   └── fonts/
 ├── android/
 │   └── app/
 │       ├── build.gradle           # versionCode / versionName, release signing
@@ -139,6 +149,14 @@ keyPassword=...
 ```
 
 > The signing keystore and its passwords are **never** stored in this repository.
+
+## 🙏 Credits
+
+- **Duas:** [fitrahive/dua-dhikr](https://github.com/fitrahive/dua-dhikr) (MIT licence, see `www/duas/LICENSE-dua-dhikr.txt`)
+- **IndoPak Quran text, 15-line Qudratullah layout and IndoPak Nastaleeq font:** [Quranic Universal Library (QUL) by Tarteel](https://qul.tarteel.ai)
+- **Translations:** Urdu by Fateh Muhammad Jalandhari and English by Saheeh International, via [Tanzil.net](https://tanzil.net/trans/)
+- **Recitation audio:** streamed from [everyayah.com](https://everyayah.com)
+- **Fonts:** Figtree, Amiri, Amiri Quran and Noto Nastaliq Urdu (SIL Open Font License)
 
 ## 👤 Author
 

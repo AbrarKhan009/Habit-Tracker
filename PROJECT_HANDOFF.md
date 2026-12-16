@@ -12,9 +12,9 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 
 | Item | State |
 |---|---|
-| Last **published** release | **v1.7.0** (versionCode 18). Live on GitHub Pages; `docs/version.json` still says 1.7.0 |
+| Last **published** release | **v1.9.0** (versionCode 21), published 16 Dec 2026 (GitHub Pages `docs/`, `docs/version.json`). Before that: v1.7.0 (18) |
 | Last **committed** code | `2ac1ed5` "v1.7.0: next-prayer ring, compact Day tab, notification fix, month calendars, auto-mark after 24h" |
-| Working tree | ⚠️ **All work since v1.7.0 is uncommitted** (see below). Only this file and `CLAUDE.md` were committed in this session |
+| Working tree | All work up to v1.9.0 was committed and pushed with the v1.9.0 release on 16 Dec. The list below is historical |
 | Version in code now | `APPV='1.9.0'`, `APPCODE=21` in `www/index.html`. `versionCode 21` / `versionName "1.9.0"` in `android/app/build.gradle` |
 | Latest test APK | `..\HabitTracker-v1.9.0-TEST.apk`, 4,860,211 bytes, built 16 Dec 2026 03:06. It is one folder above the repo, in `C:\Users\abrar\Desktop\claude work\Quran Arabic APP\`. Signature verified |
 | Waiting for | The owner's phone test of that APK, then the word **"publish"** |
@@ -102,7 +102,7 @@ Outside the repo, in `C:\Users\abrar\Desktop\claude work\Quran Arabic APP\`:
    - That page hands the token back to the app through the deep link `habittracker://auth`.
    - The app then exchanges it with Firebase Auth (`acGoogle`).
 3. **Dua-share link:**
-   - `APPURL = 'https://github.com/AbrarKhan009/Habit-Tracker/releases/latest'` is printed on shared dua and badge images and in the share text.
+   - `APPURL = 'https://abrarkhan009.github.io/Habit-Tracker/'` (the Pages download page) is printed on shared dua and badge images and in the share text. Changed on 16 Dec from the GitHub Releases link, because the repo has no Releases.
    - ⚠️ No GitHub Release exists yet. The link currently lands on an empty Releases page. See §6.
 4. Nothing else is pulled from GitHub. Quran text, translations, duas and fonts are **bundled offline** in `www/`.
 5. **Other internet services:**
@@ -404,9 +404,7 @@ The owner asked for all of this on 15 Dec, then said on 15 Dec 20:55: **"we will
 
 ## 6. Known bugs and open issues
 
-1. **Dua/badge share link points to an empty page.** `APPURL` = `github.com/AbrarKhan009/Habit-Tracker/releases/latest`, but the repo has **no GitHub Releases**. It redirects to the empty `/releases` page (checked 16 Dec).
-   - Fix: either create a GitHub Release on publish, or (simpler) change `APPURL` to the Pages download page `https://abrarkhan009.github.io/Habit-Tracker/`.
-   - Ask the owner which. Recommendation: the Pages URL.
+1. ~~Dua/badge share link pointed to an empty page~~ **Fixed 16 Dec:** `APPURL` now points to `https://abrarkhan009.github.io/Habit-Tracker/`.
 2. **Calculation method has no effect in Chemnitz**, because the mosque timetable silently wins. This is intended (owner's choice), but someone in Chemnitz who changes the method sees no change.
 3. **Multi-device merge weak spots (found 12 Dec, not fixed):**
    - A day auto-marked missed on one phone can overwrite "prayed" from another phone (each day is merged as one block).
@@ -504,7 +502,6 @@ cp app/build/outputs/apk/release/app-release.apk "/c/Users/abrar/Desktop/claude 
 4. Update `README.md` (features and credits; §4 #15) with the private-streak wording only.
 5. `git add` the source, `www/quran`, `www/duas`, the new fonts, `docs/`, `package*.json` and the changed android files. **Not** the keystore, and not files with line-ending-only changes.
 6. Commit as "Muhammad Abrar Khan <AbrarKhan009@users.noreply.github.com>" (the previous commits use this). Then push `main`. GitHub Pages serves the update and phones see it within 6 h.
-7. Optionally create a GitHub Release so `APPURL` works (or change `APPURL` first; §6 #1).
 
 ### Install on the phone
 Send the APK to the phone (Drive, WhatsApp to self, USB) and tap Install. Or use `adb install -r <apk>` with USB debugging on; platform-tools are installed. Windows can't run an APK itself.
@@ -513,9 +510,9 @@ Send the APK to the phone (Drive, WhatsApp to self, USB) and tap Install. Or use
 
 ## 9. Recommended next steps (priority order)
 
-1. **Get the owner's phone-test feedback on v1.9.0 build 5** (checklist in §6 #10). Fix anything he reports, batched.
-2. **Decide the share link** (§6 #1). Recommend switching `APPURL` to `https://abrarkhan009.github.io/Habit-Tracker/`. It's a tiny change; do it before publishing.
-3. **Publish when the owner says "publish"** (§8). Include the README update and credits. Commit all the uncommitted work. Until then, the new work only exists on this PC, so suggest at least a local commit or a backup if the owner agrees.
+1. **Get the owner's feedback on the published v1.9.0** (checklist in §6 #10). Fix anything he reports, batched, as v1.9.1 / code 22.
+2. ~~Decide the share link~~ Done 16 Dec (Pages URL).
+3. ~~Publish~~ v1.9.0 was published on 16 Dec 2026. The next release must use versionCode 22 or higher.
 4. **Remind the owner of the deferred audit plan (§5) and the Firebase console steps.** Start with §5 part 1 only (~250k) if approved.
 5. Next feature candidates from the owner's own marked priorities: the **Quran ⚙ Personalise screen** (red circle, ~40k), then the Quran home with Juz tab, jump dialog and mini player (~70k).
 6. Later:

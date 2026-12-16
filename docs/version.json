@@ -1,11 +1,13 @@
 {
-  "versionCode": 18,
-  "versionName": "1.7.0",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=18",
+  "versionCode": 21,
+  "versionName": "1.9.0",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=21",
   "notes": [
-    "Countdown circle to the next prayer on the Day tab; Fajr to Witr fit on one screen",
-    "No more qaza reminders for a prayer you already marked prayed",
-    "Month calendars for Streak and Exercise; Month calendar link in Goals",
-    "Anything left unmarked 24 hours after its day is marked missed / skipped"
+    "Quran in IndoPak script with Urdu and English translation, recitation with speed control",
+    "15-line IndoPak mushaf (610 pages), cream or dark page",
+    "Duas & Dhikr with Dua of the Day; share duas as images",
+    "Tasbih with auto-next, daily adhkar and dhikr goals with a tap counter",
+    "Badges and a profile page; create your own goals",
+    "Prayer calculation and juristic methods, light and dark theme, first-start setup, Menstrual Mode"
   ]
 }
