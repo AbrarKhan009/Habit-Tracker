@@ -32,22 +32,23 @@ Most habit apps only count streaks. They don't show **why** a day went wrong, or
 
 | | |
 |---|---|
-| 🕌 **Namaz times (offline)** | Calculated on the phone, no internet needed. Choose the juristic method (Hanafi or Shafi/Maliki/Hanbali) and one of 13 calculation methods (Karachi, MWL, ISNA, Umm al-Qura, Egypt, Turkey …). Accurate times in Chemnitz, including summer Fajr/Isha |
+| 🕌 **Namaz times (offline)** | Calculated on the phone, no internet needed. Pick any of about 31,700 cities worldwide or use GPS; choose the juristic method (Hanafi or Shafi/Maliki/Hanbali) and one of 13 calculation methods |
 | ⏳ **"Becomes qaza in …"** | Every prayer shows its window and until when it can be prayed; a countdown ring shows the next prayer |
-| 📿 **Qaza Namaz History** | Missed prayers are added automatically; older qaza can be entered, every made-up prayer is counted, and a full namaz calendar shows every day |
+| 📿 **Qaza Namaz History** | Only you mark a prayer missed; nothing is marked automatically. Unmarked days stay neutral and you get a reminder. Older qaza can be entered and every made-up prayer is counted |
 | 📖 **Quran** | All 114 surahs in IndoPak script with Urdu (Fateh Muhammad Jalandhari) and English (Saheeh International) translations, Arabic-only mode, bookmarks, continue reading and easy surah search |
 | 📗 **15-line IndoPak mushaf** | 610 pages laid out like the printed 15-line Qudratullah Quran, cream or dark page, swipe to turn pages |
 | 🔊 **Recitation** | Verse-by-verse audio from 8 reciters with speed control (0.75×–2×); text works offline |
 | 🤲 **Duas & Dhikr** | 97 authentic duas with Arabic, transliteration, translation and reference, by category, with search and saved duas; Dua of the Day; share any dua as an image with 8 backgrounds |
 | 📿 **Tasbih & daily adhkar** | Tasbih counter (33/34/3/100) with auto-next and vibration switch, 99 Names, and 63 daily adhkar you can switch on as daily dhikr goals with a tap counter |
 | 🏅 **Rewards** | Badges for prayers offered (5 up to 10,000) and prayer streaks (7/30/100 days), a profile page with today's progress and recent days |
-| 🎯 **Your own goals** | Create, edit and delete your own daily goals with minutes per day, a time limit and a reminder; a Quran page goal that ticks itself while you read |
+| 🎯 **Your own goals** | Create, edit and delete your own daily goals with minutes per day, a time limit and a reminder, shown separately from zikr and duas; a Quran page goal that ticks itself while you read |
 | 🛡 **Private streak** | A private clean streak for quitting a habit, with motivation, an urge plan, and what led to a slip (multi-select + private note) |
 | 🌸 **Menstrual Mode** | Optional, for sisters: prayers are excused and alerts pause, plus a period calendar with Hanafi rules and estimates |
 | 💪 **Exercise** | Short no-equipment workout (warm-up, push-ups, squats, plank …) with sets × reps; 4 exercises count as a workout day |
+| 📊 **Last 7 days** | Namaz, Quran and Tasbih at a glance, with any other habits you add as columns |
 | ❓ **"Why did I skip?"** | Pick one or more reasons, or write your own; the app shows your top triggers |
 | 🗓 **Weekly review** | Every Sunday: what went well, what didn't, one focus for next week |
-| 🔔 **Reminders** | Prayer start (sound, silent or off per prayer), qaza warning (only for prayers not yet marked), goal reminders and an evening check-in |
+| 🔔 **Reminders** | Per prayer: athan, beep, silent (vibrate) or off; qaza warning, unmarked-day reminder, goal reminders and an evening check-in |
 | 🧭 **Widget & qibla** | Home-screen prayer widget and an offline qibla compass |
 | 🎨 **Light & dark** | Warm light theme by default, dark theme or follow the phone |
 | ☁️ **Account & online saving** | Sign in with Google, email or a username — data saves online automatically and comes back on a new phone |
@@ -155,6 +156,7 @@ keyPassword=...
 - **Duas:** [fitrahive/dua-dhikr](https://github.com/fitrahive/dua-dhikr) (MIT licence, see `www/duas/LICENSE-dua-dhikr.txt`)
 - **IndoPak Quran text, 15-line Qudratullah layout and IndoPak Nastaleeq font:** [Quranic Universal Library (QUL) by Tarteel](https://qul.tarteel.ai)
 - **Translations:** Urdu by Fateh Muhammad Jalandhari and English by Saheeh International, via [Tanzil.net](https://tanzil.net/trans/)
+- **City list:** [GeoNames](https://www.geonames.org/) (CC BY 4.0). Details in [CREDITS.md](CREDITS.md)
 - **Recitation audio:** streamed from [everyayah.com](https://everyayah.com)
 - **Fonts:** Figtree, Amiri, Amiri Quran and Noto Nastaliq Urdu (SIL Open Font License)
 

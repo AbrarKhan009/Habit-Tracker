@@ -8,6 +8,48 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 
 ---
 
+## -00. Latest, 16 Dec 2026 (overrides older sections)
+
+- **Test APK built:** `..\HabitTracker-v1.10.0-TEST.apk` (1.10.0 / 22, 7.47 MB, release key verified). Native athan code compiles; **not yet tried on a phone**.
+- Menstrual Mode tile is always in More. Layout fits 320 px width and 130% font (`www/v110.css`); `MainActivity` caps WebView text zoom at 130%.
+- README updated. Work is committed **locally on branch `v1.10.0`**, not pushed. On "publish": merge into `main`, run `scripts/publish.py`, push.
+- Waiting for the owner's phone test.
+
+---
+
+## -0. Second round, 16 Dec 2026 (newer than the section below)
+
+Uncommitted, tested in the browser only, **no APK built**, version still 1.9.0/21 (bump to 1.10.0/22 at build time).
+
+- **Nothing is auto-marked any more** (`autoMark` removed). `www/track.js`: unmarked-days banner, one 10:00 reminder the next day, repair of old `unmk` marks (card on Home, backup in localStorage `qaza-tracker-v1-backup-unmk`, user confirms; `S.noAuto` stops sync restoring them).
+- Calendar and day report show namaz only. "Why you skip" ignores auto marks.
+- Last 7 days: Namaz, Quran, Tasbih, plus chosen columns (`S.cols`, max depends on width). Tasbih per day is now stored in `S.tbd`.
+- Home: "Zikr & duas" (items with a counter `t>0`) separate from "Today's goals".
+- City picker: one search field with country filter, biggest first, region names, duplicates removed (`cities.json` has `r` region list). Cause of the "Kabal" pick: typing in the old native dropdown.
+- Athan: only the owner's `audio_adhan.m4a` -> `www/audio/athan.mp3` (the 4 earlier ones are deleted).
+
+**Pending:** **Check athan audio rights before publishing to Google Play** (the file is the same size as the one in facemosque-pi-enduser, which has no licence). Build APK only when asked; native athan code is still uncompiled. `../athans/` (about 550 MB) is not used.
+
+---
+
+## -1. First round, 16 Dec 2026
+
+v1.9.0 **is published** (commit `2aeb2f1`). Sections below that call it uncommitted or unpublished are out of date.
+
+**Uncommitted work after v1.9.0** (tested in the browser only; no APK built, version still 1.9.0/21, next release must be 22 or higher):
+- Prayers can't be marked before their time starts; Witr unlocks with Isha; "Mark all prayed" only after Isha. After midnight a "Last night's Isha & Witr" card opens yesterday. Today's early marks are cleared once on upgrade (`fx-early`).
+- No default city. New installs must choose one; without a location a picker covers the app.
+- Worldwide picker (`www/places.js`, `www/geo/cities.json`, GeoNames CC BY 4.0, about 1 MB, ~0.4 MB compressed), city time zones, latitude clamped to 65 degrees, compass declination from Android.
+- Alerts per prayer: Athan / Beep / Silent / Off, with previews (`www/athan.js`, `www/audio/`, 3.6 MB). 4 athans, licences in `CREDITS.md` and Settings > About.
+- Native full athan: `AthanPlugin`, `AthanAlarms`, `AthanService` + manifest permissions. **Never compiled or run yet.**
+- The main script in `index.html` is no longer wrapped in `{ }`, so the new files can see its names. New styles are in `www/v110.css`.
+
+**Still pending:** build a test APK only when the owner asks (check the Java compiles), phone tests (athan when the app is closed, after reboot, on silent; beep and vibrate channels; GPS; compass), listening to the 4 athans (not heard by Claude), a Fajr athan with the extra line (none found), README update. The facemosque-pi-enduser athan was **not** copied: that repo has no licence.
+
+**Owner's new rule:** never build first; show changes on localhost in the preview pane (config `www-preview`, port 8790).
+
+---
+
 ## 0. Current state at a glance
 
 | Item | State |
