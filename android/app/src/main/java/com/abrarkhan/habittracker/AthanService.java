@@ -23,6 +23,7 @@ public class AthanService extends Service {
     private static final int ID = 7001;
     private MediaPlayer player;
     private String title = "", body = "";
+    private final AudioManager.OnAudioFocusChangeListener focus = change -> { };
 
     static void stop(Context c) {
         c.stopService(new Intent(c, AthanService.class));
@@ -50,6 +51,7 @@ public class AthanService extends Service {
             return START_NOT_STICKY;
         }
         try (AssetFileDescriptor f = getAssets().openFd("public/audio/" + intent.getStringExtra("sound") + ".mp3")) {
+            am.requestAudioFocus(focus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT);
             player = new MediaPlayer();
             player.setAudioAttributes(new AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_NOTIFICATION)
@@ -103,6 +105,7 @@ public class AthanService extends Service {
     }
 
     private void release() {
+        ((AudioManager) getSystemService(AUDIO_SERVICE)).abandonAudioFocus(focus);
         if (player != null) {
             player.release();
             player = null;

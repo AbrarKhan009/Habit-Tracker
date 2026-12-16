@@ -8,6 +8,21 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 
 ---
 
+## -0000. Published: v1.11.0 (versionCode 23), 17 Dec 2026 (overrides older sections)
+
+- The owner tested on a phone ("everything is working") and said "publish". Includes all 1.10.0 and 1.11.0 work, merged into `main` and pushed.
+- Still pending: check athan audio rights before publishing to Google Play.
+
+---
+
+## -000. Latest, 17 Dec 2026 (overrides older sections)
+
+- **Background recitation added.** Test APK `..\HabitTracker-v1.11.0-TEST.apk` (1.11.0 / 23, release key verified). Android: `QuranService.java`, `QuranPlugin.java`; app side: `www/quranbg.js`. Browsers keep the old in-page player.
+- App-side glue checked with a stub plugin; the native player is **not yet tried on a phone**.
+- **Not committed.** Branch `v1.10.0` holds only the 1.10.0 commit; nothing pushed.
+
+---
+
 ## -00. Latest, 16 Dec 2026 (overrides older sections)
 
 - **Test APK built:** `..\HabitTracker-v1.10.0-TEST.apk` (1.10.0 / 22, 7.47 MB, release key verified). Native athan code compiles; **not yet tried on a phone**.

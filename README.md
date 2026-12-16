@@ -37,7 +37,7 @@ Most habit apps only count streaks. They don't show **why** a day went wrong, or
 | 📿 **Qaza Namaz History** | Only you mark a prayer missed; nothing is marked automatically. Unmarked days stay neutral and you get a reminder. Older qaza can be entered and every made-up prayer is counted |
 | 📖 **Quran** | All 114 surahs in IndoPak script with Urdu (Fateh Muhammad Jalandhari) and English (Saheeh International) translations, Arabic-only mode, bookmarks, continue reading and easy surah search |
 | 📗 **15-line IndoPak mushaf** | 610 pages laid out like the printed 15-line Qudratullah Quran, cream or dark page, swipe to turn pages |
-| 🔊 **Recitation** | Verse-by-verse audio from 8 reciters with speed control (0.75×–2×); text works offline |
+| 🔊 **Recitation** | Verse-by-verse audio from 8 reciters with speed control (0.75×–2×); on Android it keeps playing with the screen off or in another app, with lock screen controls; text works offline |
 | 🤲 **Duas & Dhikr** | 97 authentic duas with Arabic, transliteration, translation and reference, by category, with search and saved duas; Dua of the Day; share any dua as an image with 8 backgrounds |
 | 📿 **Tasbih & daily adhkar** | Tasbih counter (33/34/3/100) with auto-next and vibration switch, 99 Names, and 63 daily adhkar you can switch on as daily dhikr goals with a tap counter |
 | 🏅 **Rewards** | Badges for prayers offered (5 up to 10,000) and prayer streaks (7/30/100 days), a profile page with today's progress and recent days |

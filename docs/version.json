@@ -1,13 +1,13 @@
 {
-  "versionCode": 21,
-  "versionName": "1.9.0",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=21",
+  "versionCode": 23,
+  "versionName": "1.11.0",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=23",
   "notes": [
-    "Quran in IndoPak script with Urdu and English translation, recitation with speed control",
-    "15-line IndoPak mushaf (610 pages), cream or dark page",
-    "Duas & Dhikr with Dua of the Day; share duas as images",
-    "Tasbih with auto-next, daily adhkar and dhikr goals with a tap counter",
-    "Badges and a profile page; create your own goals",
-    "Prayer calculation and juristic methods, light and dark theme, first-start setup, Menstrual Mode"
+    "Quran recitation keeps playing with the screen off, with lock screen controls",
+    "Athan, beep or silent alerts for each prayer",
+    "Choose your city from about 31,700 worldwide, or use GPS",
+    "Prayers are no longer marked missed automatically; unmarked days get a reminder",
+    "New 7-day overview, and Zikr shown separately from goals",
+    "Better fit on small screens and large font sizes"
   ]
 }

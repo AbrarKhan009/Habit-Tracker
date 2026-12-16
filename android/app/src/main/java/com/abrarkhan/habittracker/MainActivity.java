@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(WidgetBridgePlugin.class);
         registerPlugin(GoogleLoginPlugin.class);
         registerPlugin(AthanPlugin.class);
+        registerPlugin(QuranPlugin.class);
         super.onCreate(savedInstanceState);
         // follow the phone font size, up to 130% (the layout is tested to there)
         android.webkit.WebSettings web = getBridge().getWebView().getSettings();
