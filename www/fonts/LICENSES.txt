@@ -1,0 +1,10 @@
+Fonts shipped with the app, with their licences.
+
+figtree-latin-400/600/800-normal.woff2  Figtree, SIL Open Font License 1.1, https://github.com/erikdkennedy/figtree (via @fontsource/figtree)
+amiri-arabic-700-normal.woff2           Amiri, SIL Open Font License 1.1, https://github.com/aliftype/amiri (via @fontsource/amiri)
+amiri-quran-arabic-400-normal.woff2     Amiri Quran, SIL Open Font License 1.1, https://github.com/aliftype/amiri-quran
+noto-nastaliq-urdu-arabic-400-normal.woff2  Noto Nastaliq Urdu, SIL Open Font License 1.1, https://github.com/notofonts/nastaliq-urdu
+indopak-nastaleeq.woff2                 IndoPak Nastaleeq, from the Quranic Universal Library (QUL). Licence not yet confirmed by QUL; see CREDITS.md.
+
+The SIL Open Font License 1.1 text: https://openfontlicense.org/open-font-license-official-text/
+Dua and dhikr data: see www/duas/LICENSE-dua-dhikr.txt (MIT).

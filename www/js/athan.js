@@ -22,7 +22,6 @@ function athCredits(){return `<p class="note">City list: <a href="https://www.ge
 /* click handling; returns true when it took the click */
 function athClick(d){
   const redraw=()=>{render();if($('onb'))onbDraw();setTimeout(pvMark,30)};
-  if(d.plp){const[cc,i]=d.plp.split(':');plPick(cc,+i);return true}
   if(d.pv){pvPlay(d.pv);return true}
   if(d.pvx!==undefined){pvStop();return true}
   if(d.pm){const v=PMNEXT[S.rem.pm[d.pm]||'s'];S.rem.pm[d.pm]=v;save();redraw();pvMode(v,d.pm);return true}

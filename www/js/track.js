@@ -13,7 +13,7 @@ const shortNum=k=>{const d=parse(k);return d.getDate()+' '+MON[d.getMonth()].sli
 function unmarkedBanner(){const u=unmarkedDays();if(!u.length)return '';
   return `<button class="card umk" data-editday="${u[0]}"><b>${u.length} ${u.length===1?'day':'days'} not marked</b><small>${u.slice(0,4).map(shortNum).join(', ')}${u.length>4?'…':''} · Tap to review</small></button>`}
 /* one reminder, the morning after a day that was left unmarked */
-function unmarkedNotes(add,t0){for(let d=0;d<7;d++){const day=addDays(t0,d),y=addDays(day,-1);if(!unmarkedOn(y)||y<trackStart())continue;
+function unmarkedNotes(add,t0){for(let d=0;d<14;d++){const day=addDays(t0,d),y=addDays(day,-1);if(!unmarkedOn(y)||y<trackStart())continue;
   const older=unmarkedDays(y).length;
   add(nslot(day)+85,atTime(day,'10:00'),'Mark your namaz',`You haven’t marked your namaz for ${fmtDay(y)}${older?` (and ${older} earlier ${older===1?'day':'days'})`:''}. Please mark which prayers you prayed and which were missed.`,'mark','',y)}}
 /* ---- repair: undo what older versions marked automatically (reason "unmk") ---- */

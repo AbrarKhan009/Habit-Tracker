@@ -32,14 +32,14 @@ Most habit apps only count streaks. They don't show **why** a day went wrong, or
 
 | | |
 |---|---|
-| 🕌 **Namaz times (offline)** | Calculated on the phone, no internet needed. Pick any of about 31,700 cities worldwide or use GPS; choose the juristic method (Hanafi or Shafi/Maliki/Hanbali) and one of 13 calculation methods |
+| 🕌 **Namaz times (offline)** | Calculated on the phone, no internet needed. Set from your phone's location (GPS) anywhere in the world; choose the juristic method (Hanafi or Shafi/Maliki/Hanbali) and one of 13 calculation methods |
 | ⏳ **"Becomes qaza in …"** | Every prayer shows its window and until when it can be prayed; a countdown ring shows the next prayer |
 | 📿 **Qaza Namaz History** | Only you mark a prayer missed; nothing is marked automatically. Unmarked days stay neutral and you get a reminder. Older qaza can be entered and every made-up prayer is counted |
 | 📖 **Quran** | All 114 surahs in IndoPak script with Urdu (Fateh Muhammad Jalandhari) and English (Saheeh International) translations, Arabic-only mode, bookmarks, continue reading and easy surah search |
 | 📗 **15-line IndoPak mushaf** | 610 pages laid out like the printed 15-line Qudratullah Quran, cream or dark page, swipe to turn pages |
 | 🔊 **Recitation** | Verse-by-verse audio from 8 reciters with speed control (0.75×–2×); on Android it keeps playing with the screen off or in another app, with lock screen controls; text works offline |
 | 🤲 **Duas & Dhikr** | 97 authentic duas with Arabic, transliteration, translation and reference, by category, with search and saved duas; Dua of the Day; share any dua as an image with 8 backgrounds |
-| 📿 **Tasbih & daily adhkar** | Tasbih counter (33/34/3/100) with auto-next and vibration switch, 99 Names, and 63 daily adhkar you can switch on as daily dhikr goals with a tap counter |
+| 📿 **Tasbih & daily adhkar** | Tasbih counter with automatic targets (SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 34, the rest 3), your own number for any dhikr, auto-next, vibration switch and a full-screen mode with Close and Back at the top and bottom, 99 Names, and 63 daily adhkar you can switch on as daily dhikr goals with a tap counter |
 | 🏅 **Rewards** | Badges for prayers offered (5 up to 10,000) and prayer streaks (7/30/100 days), a profile page with today's progress and recent days |
 | 🎯 **Your own goals** | Create, edit and delete your own daily goals with minutes per day, a time limit and a reminder, shown separately from zikr and duas; a Quran page goal that ticks itself while you read |
 | 🛡 **Private streak** | A private clean streak for quitting a habit, with motivation, an urge plan, and what led to a slip (multi-select + private note) |
@@ -51,7 +51,7 @@ Most habit apps only count streaks. They don't show **why** a day went wrong, or
 | 🔔 **Reminders** | Per prayer: athan, beep, silent (vibrate) or off; qaza warning, unmarked-day reminder, goal reminders and an evening check-in |
 | 🧭 **Widget & qibla** | Home-screen prayer widget and an offline qibla compass |
 | 🎨 **Light & dark** | Warm light theme by default, dark theme or follow the phone |
-| ☁️ **Account & online saving** | Sign in with Google, email or a username — data saves online automatically and comes back on a new phone |
+| ☁️ **Account & online saving** | Sign in with Google, email or a username — data saves online automatically and comes back on a new phone; you can delete your account and online data from Settings |
 | 🔄 **Self-updating** | New versions are announced inside the app from GitHub Pages — no Play Store needed |
 | 🔒 **Private** | Works fully without an account; with an account, only you can read your data |
 
@@ -90,7 +90,7 @@ flowchart LR
 
 | Layer | Technology |
 |---|---|
-| App | Single-page app in plain **HTML, CSS and JavaScript** (no framework) — everything in `www/index.html` |
+| App | Single-page app in plain **HTML, CSS and JavaScript** (no framework) — page in `www/index.html`, code in `www/js/`, styles in `www/css/` |
 | Android | **Capacitor 8** shell with Local Notifications, Preferences, App, Share and Filesystem plugins |
 | Native code | Java: home-screen **PrayerWidget**, widget bridge, Google sign-in plugin (Custom Tab + deep link) |
 | Prayer times | Own astronomical calculation (sun position, angle method) — fully offline |
@@ -103,7 +103,16 @@ flowchart LR
 ```
 Habit-Tracker/
 ├── www/
-│   ├── index.html                 # the whole app: UI, prayer times, history, reminders, account
+│   ├── index.html                 # page shell: header, tabs, and the scripts in load order
+│   ├── css/                       # app.css, fit.css (small screens and large fonts)
+│   ├── js/                        # one file per area, sharing one global scope:
+│   │   ├── state.js               #   version, saved data    · prayer-times.js
+│   │   ├── today.js, home.js      #   Today screen           · track.js (unmarked days, 7-day table)
+│   │   ├── quran.js, quranbg.js   #   reader and recitation  · duas.js, adhkar-badges-more.js, tasbih.js
+│   │   ├── habits.js              #   goals, exercise        · history-settings.js
+│   │   ├── android.js             #   reminders, qibla       · athan.js, places.js
+│   │   ├── account.js, update.js  #   online saving, updates
+│   │   └── app.js                 #   drawing and navigation; loads saved data last
 │   ├── quran/                     # Quran text, translations and the 15-line mushaf layout
 │   ├── duas/                      # duas.json + its MIT licence
 │   └── fonts/
@@ -119,6 +128,7 @@ Habit-Tracker/
 │               └── GoogleLoginPlugin.java   # Google sign-in via Custom Tab
 ├── docs/                          # GitHub Pages: download page, HabitTracker.apk, version.json, auth/
 ├── scripts/publish.py             # copies the APK to docs/ and writes version.json
+├── scripts/check.js               # error check for the web code
 ├── capacitor.config.json
 └── package.json
 ```
@@ -126,7 +136,10 @@ Habit-Tracker/
 ## 🚀 How to release
 
 ```bash
-# 1. Bump APPV / APPCODE in www/index.html
+# 0. Check the web code
+node scripts/check.js
+
+# 1. Bump APPV / APPCODE in www/js/state.js
 #    and versionCode / versionName in android/app/build.gradle
 
 # 2. Build the signed APK

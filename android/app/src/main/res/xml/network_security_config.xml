@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- every connection must be https, also on Android 7 and 8 -->
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

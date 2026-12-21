@@ -13,3 +13,12 @@ keystore/
 *.jks
 *.keystore
 keystore.properties
+
+# other secrets, never commit
+.env
+.env.*
+*.p12
+*.pem
+*.key
+google-services.json
+*service-account*.json

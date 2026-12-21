@@ -3,7 +3,9 @@
   "appName": "Habit Tracker",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#0e4a47"
+    "backgroundColor": "#0e4a47",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
   },
   "plugins": {
     "LocalNotifications": {

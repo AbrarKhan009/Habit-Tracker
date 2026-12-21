@@ -20,6 +20,8 @@ import java.util.UUID;
 public class GoogleLoginPlugin extends Plugin {
     private PluginCall pending;
     private String state;
+    private long startedAt;
+    private static final long LIFETIME_MS = 10 * 60 * 1000L;
 
     private static String enc(String s) {
         try { return URLEncoder.encode(s, "UTF-8"); } catch (Exception e) { return s; }
@@ -38,6 +40,7 @@ public class GoogleLoginPlugin extends Plugin {
             + "&response_type=id_token&scope=" + enc("openid email profile")
             + "&nonce=" + enc(nonce) + "&state=" + enc(state) + "&prompt=select_account";
         pending = call;
+        startedAt = System.currentTimeMillis();
         call.setKeepAlive(true);
         Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
         Bundle extras = new Bundle();
@@ -68,12 +71,14 @@ public class GoogleLoginPlugin extends Plugin {
         Uri d = intent == null ? null : intent.getData();
         if (d == null || !"habittracker".equals(d.getScheme()) || !"auth".equals(d.getHost())) return;
         if (pending == null) return;
+        if (System.currentTimeMillis() - startedAt > LIFETIME_MS) { PluginCall old = pending; pending = null; old.setKeepAlive(false); old.reject("expired"); return; }
+        // a link that does not carry our state is not ours: ignore it and keep waiting
+        if (state == null || !state.equals(d.getQueryParameter("state"))) return;
         PluginCall c = pending;
         pending = null;
         c.setKeepAlive(false);
         String err = d.getQueryParameter("error");
         if (err != null) { c.reject(err); return; }
-        if (state == null || !state.equals(d.getQueryParameter("state"))) { c.reject("bad_state"); return; }
         String tok = d.getQueryParameter("id_token");
         if (tok == null) { c.reject("no_token"); return; }
         JSObject o = new JSObject();

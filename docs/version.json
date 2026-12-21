@@ -1,13 +1,12 @@
 {
-  "versionCode": 23,
-  "versionName": "1.11.0",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=23",
+  "versionCode": 24,
+  "versionName": "1.12.0",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=24",
   "notes": [
-    "Quran recitation keeps playing with the screen off, with lock screen controls",
-    "Athan, beep or silent alerts for each prayer",
-    "Choose your city from about 31,700 worldwide, or use GPS",
-    "Prayers are no longer marked missed automatically; unmarked days get a reminder",
-    "New 7-day overview, and Zikr shown separately from goals",
-    "Better fit on small screens and large font sizes"
+    "Safer accounts: delete your account and online data, stronger passwords, protection when switching accounts",
+    "Tasbih: automatic targets (33, 33, 34, then 3), your own number for any dhikr, full screen with Close and Back",
+    "Clearer screens: bigger touch targets, readable colours, retry for duas, confirmations before deleting",
+    "Reminders now scheduled 14 days ahead; saved duas sync with your account",
+    "Location is now set with Use my location"
   ]
 }

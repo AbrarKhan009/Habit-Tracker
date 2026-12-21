@@ -1,0 +1,20 @@
+rules_version = '2';
+// Each signed-in user can read and write only their own document, with fixed fields and a size limit.
+// Everything else is closed. Keep in step with cloudPut() in www/js/account.js (scripts/security-tests.js checks it).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      function own() { return request.auth != null && request.auth.uid == uid; }
+      allow get, delete: if own();
+      allow create, update: if own()
+        && request.resource.data.keys().hasOnly(['data', 'savedAt', 'name', 'app', 'last'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 1000000
+        && request.resource.data.savedAt is int
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 256
+        && request.resource.data.app is string
+        && request.resource.data.app.size() <= 20;
+    }
+  }
+}

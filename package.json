@@ -2,6 +2,7 @@
   "name": "habit-tracker",
   "version": "1.0.0",
   "private": true,
+  "scripts": { "test": "node scripts/check.js && node scripts/security-tests.js" },
   "description": "Personal namaz, qaza, streak, goals and exercise tracker for Android",
   "dependencies": {
     "@capacitor/android": "^8.6.3",

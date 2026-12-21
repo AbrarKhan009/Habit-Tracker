@@ -8,6 +8,20 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 
 ---
 
+## -00000. Latest, 17 Dec 2026: restructure (overrides older sections about file layout)
+
+- On branch `restructure`, **not committed, not published**. `www/index.html` is now a shell; code is in `www/js/*.js`, styles in `www/css/`. `APPV`/`APPCODE` are in `www/js/state.js`.
+- Run `node scripts/check.js` before every build. ESLint and `tsc` are not installed yet (needs the owner's OK to download).
+- Checked in the browser only; no APK built since the split.
+- 21 Dec: the city and country list was removed on the owner's request. Location is set only with "Use my location" (GPS); `www/geo/cities.json` is still used to name the GPS point.
+- 21 Dec: second fix batch done and browser-tested, no APK, not committed: accounts (other-account data asks first, delete account and online data, 8-character passwords, verification mail, update links pinned to the GitHub Pages address, Google nonce check), Android (backup off, narrower file sharing, state checked first on sign-in links, Gradle checksum, content security policy, backup copy warning), screens (messages above pop-ups, Back closes every pop-up, readable colours, 44px touch targets, duas retry, confirmations, spoken labels, Escape closes sheets), bugs (reminders 14 days ahead, goal timer credits the start day, saved duas sync, an idle phone no longer undoes a reset). Java changes only compile-checked (`gradlew compileReleaseJavaWithJavac`).
+- 21 Dec: tasbih: each dhikr has its own target (`S.tb.tg`; defaults in `defT`), a ✎ own-number button, and full screen with Close at the top and Back at the bottom. Browser-tested only.
+- 21 Dec: security prompt file applied: `npm test` (23 checks), `firebase/firestore.rules` (to be published by the owner), `docs/privacy.html`, font licences, GitHub Actions test workflow, cleartext off, sign-in expiry. Report: `..\Security-Audit-Report.md` (kept out of the repo).
+- Next release must be 1.12.0 / 24 or higher. Run `node scripts/check.js` first.
+- Audit done; report is outside the repo (`..\AUDIT_REPORT.md`). First fix batch done and browser-tested, no APK. No cheating checks (no leaderboard in this app).
+
+---
+
 ## -0000. Published: v1.11.0 (versionCode 23), 17 Dec 2026 (overrides older sections)
 
 - The owner tested on a phone ("everything is working") and said "publish". Includes all 1.10.0 and 1.11.0 work, merged into `main` and pushed.
