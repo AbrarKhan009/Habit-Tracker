@@ -21,7 +21,7 @@ function duList(){const bm=duBM(),q=duQ.trim().toLowerCase();
   return h}
 function vDuas(){if(!DU)return duWait();
   if(duSel)return duDetail();
-  return `<div class="dsr"><input id="duq" type="search" placeholder="Search: sleep, travel, rain, forgiveness…" value="${esc(duQ)}" aria-label="Search duas"><button class="chip ${duBmOnly?'on':''}" data-dubm aria-pressed="${duBmOnly}">${duBmOnly?'★':'☆'} Saved</button></div><div id="dul">${duList()}</div>
+  return `<div class="dsr"><input id="duq" type="search" placeholder="Search duas, e.g. travel" value="${esc(duQ)}" aria-label="Search duas"><button class="chip ${duBmOnly?'on':''}" data-dubm aria-pressed="${duBmOnly}">${duBmOnly?'★':'☆'} Saved</button></div><div id="dul">${duList()}</div>
   <p class="note">Duas with references from the open “dua-dhikr” collection (MIT licence). Always check a reference you are unsure of with a scholar.</p>`}
 function duDetail(full=true){const [ci,i]=duSel,c=DU[ci],x=c.a[i],bm=duBM().includes(x.t),nx=i+1<c.a.length?[ci,i+1]:ci+1<DU.length?[ci+1,0]:null;
   return `${full?`<button class="btn ghost dback" data-duback>‹ ${c.i} ${esc(c.n)}</button>`:''}

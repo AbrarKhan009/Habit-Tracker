@@ -1,12 +1,11 @@
 {
-  "versionCode": 24,
-  "versionName": "1.12.0",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=24",
+  "versionCode": 25,
+  "versionName": "1.12.1",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=25",
   "notes": [
-    "Safer accounts: delete your account and online data, stronger passwords, protection when switching accounts",
-    "Tasbih: automatic targets (33, 33, 34, then 3), your own number for any dhikr, full screen with Close and Back",
-    "Clearer screens: bigger touch targets, readable colours, retry for duas, confirmations before deleting",
-    "Reminders now scheduled 14 days ahead; saved duas sync with your account",
-    "Location is now set with Use my location"
+    "On/off switches have their normal shape again",
+    "Light/dark button at the top of every page",
+    "Tasbih: combined SubhanAllahi dua, the long Istighfar and Ayatul Kursi (full screen)",
+    "Clearer Arabic in duas and pop-ups, and small layout fixes"
   ]
 }

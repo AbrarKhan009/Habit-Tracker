@@ -44,7 +44,7 @@ table.wk7{table-layout:fixed}.wk7 th,.wk7 td{padding:8px 1px;white-space:normal;
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--goldtx);outline-offset:2px}
 #view button,.sheet button{min-height:44px}
 .lnk,.hgb{min-height:44px}.lnk{padding-block:10px}.cal button{aspect-ratio:auto}.abr a,.dev a{padding-block:12px}
-.sw{position:relative}.sw::after{content:'';position:absolute;inset:-8px -4px}
+.sw{position:relative}.sw::before{content:'';position:absolute;inset:-8px -4px}
 .cnt{flex-wrap:wrap}.hb{flex-wrap:wrap}.hb>*{min-width:0}
 /* locked streak card: its mint colours must win over .card, or dark mode shows dark text on dark */
 .card.skc{background:linear-gradient(135deg,#bcd4cb,#9fc2b6);color:#13302a}
@@ -57,3 +57,32 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .tbfs .tbx{position:static;align-self:center;min-width:160px;min-height:52px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:600;margin:calc(12px + var(--safe-area-inset-top,env(safe-area-inset-top,0px))) 16px 8px}
 .tbfs .tbx.bottom{margin:8px 16px calc(14px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
 .tbfs .tbfc:focus-visible,.tbfs .tbx:focus-visible{outline:2px solid var(--goldtx);outline-offset:-4px}
+/* theme button on every page */
+.thb{min-width:44px;min-height:44px;border-radius:50%;border:1px solid rgba(246,240,228,.45);background:none;color:inherit;font-size:20px;line-height:1;flex:none}
+/* dhikr list: room under the Arabic so it does not touch the English, and no squashed circle */
+.tbi .tba2{line-height:2;padding-bottom:6px;overflow-wrap:normal}
+.tbi .ck{width:30px;height:44px;min-width:30px;border:0;flex:none}
+.tbfull-hint{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--goldtx)}
+/* full-screen tasbih */
+.tbtopbar{display:flex;justify-content:center;align-items:center;gap:10px;padding:calc(12px + var(--safe-area-inset-top,env(safe-area-inset-top,0px))) 16px 8px}
+.tbfs .tbtopbar .tbx{margin:0}
+.tbfs .tbtopbar .thb{min-width:52px;width:52px;border-radius:12px;border-color:var(--line)}
+.tbfs .tbscroll{flex:0 1 auto;min-height:0;overflow-y:auto;max-width:100%;padding:0 18px;text-align:center}
+.tbfs .tbscroll .tba{display:block}
+.tbfs .tbfc.long .tba{font-size:28px;line-height:2.1}
+.tbfs .tbfc.long .tbn{font-size:56px}
+.tbfs .tbfc.long{justify-content:flex-start}
+.tbfs .tbfc.long .tbscroll{flex:1 1 0}
+/* sheets (dua and dhikr pop-ups): clear Arabic, and never under the phone's own buttons */
+.sheet p.dua-ar{color:var(--ink)}
+.modal{padding:calc(8px + var(--safe-area-inset-top,env(safe-area-inset-top,0px))) 0 var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+.modal .sheet{max-height:100%;padding-bottom:28px}
+/* Arabic is the main text: full strength, not grey */
+.dua-ar,.card p.dua-ar,.sheet p.dua-ar,.hga{color:var(--ink)}
+/* tasbih target buttons: two even rows instead of one button alone on a line */
+.tbts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+/* exercise: Sets and Reps one under the other on narrow phones, so the words are never cut */
+.sr{flex-wrap:wrap}.sr .stp{flex:1 1 100%;min-width:0}.sr .stp span{flex:1}
+@media (min-width:560px){.sr .stp{flex:1 1 220px}}
+/* switches keep their normal pill shape; the bigger touch area is the invisible ::before */
+#view button.sw,.sheet button.sw,button.sw{width:52px;height:30px;min-height:30px;padding:0;border:0}

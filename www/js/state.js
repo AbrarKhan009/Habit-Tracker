@@ -1,5 +1,5 @@
 /* state: see README, 'Project structure' */
-const APPV='1.12.0',APPCODE=24,UPD_BASE='https://abrarkhan009.github.io/Habit-Tracker/',UPD_URL=UPD_BASE+'version.json';
+const APPV='1.12.1',APPCODE=25,UPD_BASE='https://abrarkhan009.github.io/Habit-Tracker/',UPD_URL=UPD_BASE+'version.json';
 const P=[{k:'fajr',n:'Fajr',a:'الفجر'},{k:'dhuhr',n:'Dhuhr',a:'الظهر'},{k:'asr',n:'Asr',a:'العصر'},{k:'maghrib',n:'Maghrib',a:'المغرب'},{k:'isha',n:'Isha',a:'العشاء'},{k:'witr',n:'Witr',a:'الوتر'}];
 const LS='qaza-tracker-v1',MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DHX=[{id:'dk1',n:'Strengthen your Imaan',t:3,a:'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا',l:'Raditu billahi rabban, wa bil-islami dinan, wa bi-Muhammadin nabiyya',tr:'I am pleased with Allah as my Lord, with Islam as my religion and with Muhammad ﷺ as my Prophet.'},
@@ -53,7 +53,7 @@ function clean(o){const s=blank();if(!o||typeof o!=='object')return s;s.witr=o.w
   if(o.dod&&typeof o.dod==='object')for(const k in o.dod)if(DK.test(k)&&o.dod[k])s.dod[k]=1;
   if(o.dc&&typeof o.dc==='object')for(const k in o.dc)if(DK.test(k)&&o.dc[k]&&typeof o.dc[k]==='object'){const r={};for(const id in o.dc[k]){const n=int(o.dc[k][id]);if(n&&/^[a-z0-9]{1,12}$/.test(id))r[id]=Math.min(1000,n)}if(Object.keys(r).length)s.dc[k]=r}
   if(o.dhV1!==true)DHX.forEach(x=>{if(s.hab.length<12&&!s.hab.some(h=>h.id===x.id))s.hab.push({...x,m:0,c:today(),e:''})});
-  if(o.tb&&typeof o.tb==='object'){const b=o.tb,T=s.tb;if(typeof b.i==='string'&&TK.test(b.i))T.i=b.i;if(b.tg&&typeof b.tg==='object')for(const k in b.tg){const v=Math.floor(+b.tg[k]);if(TK.test(k)&&v>=1&&v<=9999)T.tg[k]=v}T.c=int(b.c);T.r=int(b.r);if(b.tot&&typeof b.tot==='object')for(const k in b.tot)if(TK.test(k)&&int(b.tot[k]))T.tot[k]=int(b.tot[k]);if(DK.test(b.dd))T.dd=b.dd;T.dn=int(b.dn);T.v=b.v!==false;T.an=b.an!==false}}
+  if(o.tb&&typeof o.tb==='object'){const b=o.tb,T=s.tb;if(typeof b.i==='string'&&TK.test(b.i))T.i=b.i==='sa'?'sw':b.i;if(b.tg&&typeof b.tg==='object')for(const k in b.tg){const v=Math.floor(+b.tg[k]);if(TK.test(k)&&v>=1&&v<=9999)T.tg[k]=v}T.c=int(b.c);T.r=int(b.r);if(b.tot&&typeof b.tot==='object')for(const k in b.tot)if(TK.test(k)&&int(b.tot[k]))T.tot[k]=int(b.tot[k]);if(DK.test(b.dd))T.dd=b.dd;T.dn=int(b.dn);T.v=b.v!==false;T.an=b.an!==false}}
   return s}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let loadFailed=false,S=seeded(),view='today',cur=today(),calY,calM,ref=null,saving=false,again=false,timer,confirmRestore=false,confirmReset=false;

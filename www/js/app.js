@@ -1,6 +1,8 @@
 /* app: see README, 'Project structure' */
+const isDark=()=>{const t=S.theme||'light';return t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+function thbSync(){const b=$('thb');if(b){b.textContent=isDark()?'☀':'☾';b.setAttribute('aria-label',isDark()?'Switch to light theme':'Switch to dark theme')}}
 function thApply(){const t=S.theme||'light';if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t}
-function render(){thApply();if($('onb')&&(onbS===1||onbS===5))setTimeout(onbDraw,0);
+function render(){thApply();thbSync();if($('onb')&&(onbS===1||onbS===5))setTimeout(onbDraw,0);
   $('ttl').textContent={today:'Today’s Namaz',qaza:'Qaza Namaz History',history:'Profile',more:'Features',duas:'Duas & Dhikr',dotd:'Dua of the day',period:'Period calendar',adhkar:'Daily Adhkar',sin:'Clean Streak',goals:'Daily Goals',ex:'Exercise',qibla:'Qibla',quran:'Quran',tasbih:'Tasbih',settings:'Settings'}[view]||'Habit Tracker';
   if(view==='qibla'){const L=getLoc();$('tot').textContent=Math.round(qiblaBearing(L.lat,L.lng))+'°';$('totl').textContent='qibla from North · '+L.n}
   else if(view==='ex'){$('tot').textContent=xDone(xD())+'/'+NX;$('totl').textContent='exercises done '+(xK?'on '+shortDay(xK):'today')}
@@ -19,7 +21,7 @@ function render(){thApply();if($('onb')&&(onbS===1||onbS===5))setTimeout(onbDraw
   const MG=['sin','goals','ex','qibla','history','settings','more','dotd','period'],tv=MG.includes(view)?'more':view==='qaza'||view==='adhkar'?'today':view;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tv))}
 function go(v){pvStop();qLeave();duStop();shClose();duSel=null;const dm=$('dsm');dm&&dm.remove();qSur=null;qPg=null;tbFullShow(false);view=v;revOpen=false;confirmRestore=confirmReset=false;urge=slipped=editH=false;gSel=null;xSel=null;hSel=null;gDay=xK=null;render();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button,tr[data-pick]');if(!b||b.disabled)return;const d=b.dataset;if(e.target.closest('[data-tbfx]')){tbFullShow(false);return}if(qClick(d)||tbClick(d)||duClick(d))return;
+  const b=e.target.closest('button,tr[data-pick]');if(!b||b.disabled)return;const d=b.dataset;if(e.target.closest('[data-tbfx]')){tbFullShow(false);return}if(d.thb!==undefined){S.theme=isDark()?'light':'dark';save();render();if($('tbfs'))tbFullShow(true);return}if(qClick(d)||tbClick(d)||duClick(d))return;
   if(d.tab){if(d.tab==='today')cur=today();go(d.tab);return}
   if(d.set!==undefined){const i=+d.set;if(lockedP(cur,i))return;const nv=st(cur,i)===d.v?'-':d.v;setSt(cur,i,nv);if(nv==='p')notifDone(cur,i);if(nv!=='m')whySet(cur,'p:'+P[i].k,null);save();render();if(nv==='m')whyAsk(cur,'p:'+P[i].k,P[i].n+' missed');return}
   if(d.whyt){const wo=$('whyother');if(wo&&askWhy)askWhy.ot=wo.value;const sn=$('slipnote');if(sn&&askWhy)S.sn[askWhy.k]=sn.value.slice(0,400);if(askWhy){const s=askWhy.sel,i=s.indexOf(d.whyt);if(i>=0)s.splice(i,1);else s.push(d.whyt);renderWhy()}return}

@@ -21,7 +21,7 @@ window.addEventListener('scroll',()=>{if(view!=='quran'||!qSur)return;clearTimeo
 function vQuran(){if(!QD){qLoad().then(()=>{if(view==='quran')render()},()=>{const e=$('qload');if(e)e.textContent='Could not load the Quran files.'});return '<p class="sub" id="qload">Loading the Quran…</p>'}
   return qPg?qMushaf():qSur?qReader():qIndex()}
 function qIndex(){const M=QD.m,l=S.qn.l,[ls,la]=l?l.split(':').map(Number):[0,0],g=S.qn.g,n=qToday();
-  return `<div class="qsrch"><input id="qfind" type="search" placeholder="Type a surah name, e.g. Yaseen, Rahman, Mulk" value="${esc(qFind)}" autocomplete="off" aria-label="Search surah"></div>
+  return `<div class="qsrch"><input id="qfind" type="search" placeholder="Search surah, e.g. Yaseen" value="${esc(qFind)}" autocomplete="off" aria-label="Search surah"></div>
   ${ls?`<button class="card qcont" data-qopen="${l}"><small>Continue reading</small><b>${esc(M[ls-1][1])} · ${ls}:${la}</b><span>›</span></button>`:''}
   <div class="card qgoal"><b>Today: ${n} of ${g} ${g===1?'page':'pages'} read</b><div class="bar"><i style="width:${Math.min(100,Math.round(n*100/g))}%"></i></div><small>A page counts when it stays on screen for a few seconds. Change the goal under More → Goals.</small></div>
   <button class="card qcont" data-qmp="${S.qn.pg}"><small>IndoPak mushaf · 15 lines</small><b>Open the mushaf · page ${S.qn.pg} of 610</b><span>📖</span></button>
