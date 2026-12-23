@@ -595,3 +595,11 @@ Send the APK to the phone (Drive, WhatsApp to self, USB) and tap Install. Or use
    - monthly timetable
    - custom angles
    - responsive fit (§5.3)
+
+## Added 23 Dec 2026 (not yet built or published)
+- "My duas" and "Rabbana duas" groups in Duas: data in `www/duas/mine.json` (Arabic, English, Urdu where the owner gave it), shown with the framed card (`.card.duf` in `css/fit.css`). Hadith texts and Urdu were typed by hand and still need a knowledgeable check.
+- 1.12.3 test build: action buttons sit under the dua; "Add to Tasbih" keeps user duas in `S.tb.my` (max 30).
+- 1.12.4 test build: Rabbana duas removed; top flat list in `www/duas/order.json`; dua Arabic converted to Indo-Pak writing (Quran passages from `www/quran/ar.json`). No Urdu yet for the older duas.
+
+- 1.12.6 / 30 (published as part of 1.12.7): app renamed to "Azan: Prayer Times & Dua" (icon label "Azan"), new icon and splash (dawn-sky mosque, owner's pick C3). Package id, repo, download link and APK file name are unchanged so updates keep working. Owner still to rename the Google sign-in consent screen.
+- 1.12.7 / 31 (published): tasbih card shows "Today" and "All time" for the selected dhikr (new S.tb.td, reset daily); the top number stays all dhikr today.

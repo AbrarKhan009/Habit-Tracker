@@ -1,5 +1,5 @@
 /* adhkar-badges-more: see README, 'Project structure' */
-function adkList(){const L=DHX.map(x=>({id:x.id,t:x.n,a:x.a,l:x.l,e:x.tr}));if(DU)DU.forEach((c,ci)=>{if(c.g!=='Azkar')return;c.a.forEach((x,i)=>L.push({id:'z'+ci+'i'+i,t:x.t,a:x.a,l:x.l,e:x.e}))});return L}
+function adkList(){const L=DHX.map(x=>({id:x.id,t:x.n,a:x.a,l:x.l,e:x.tr}));if(DU)DU.forEach((c,ci)=>{if(c.g!=='Azkar')return;c.a.forEach((x,i)=>L.push({id:'z'+c.k+'i'+i,t:x.t,a:x.a,l:x.l,e:x.e}))});return L}
 function vAdhkar(){if(!DU)return duWait();
   const C=[1,3,7,10,33,100];
   return `<p class="sub" style="margin:0 0 12px">Select your favourite dhikr to do every day. Each one you turn on shows on Home with a counter.</p>`+adkList().map(x=>{const h=S.hab.find(y=>y.id===x.id),on=!!h;
@@ -7,7 +7,7 @@ function vAdhkar(){if(!DU)return duWait();
 function duClick(d){
   if(athClick(d)||trackClick(d))return true;
   if(d.bdgx!==undefined){const m=$('bdgm');m&&m.remove();return true}
-  if(d.bdgsh!==undefined&&bdgCur){const I=bdgInfo(...bdgCur);shareCv(bdgImg(...bdgCur),'Badge: '+I.name,'Alhamdulillah! I earned the "'+I.name+'" badge ('+I.sub+') in the Habit Tracker app. Download it free: '+APPURL);return true}
+  if(d.bdgsh!==undefined&&bdgCur){const I=bdgInfo(...bdgCur);shareCv(bdgImg(...bdgCur),'Badge: '+I.name,'Alhamdulillah! I earned the "'+I.name+'" badge ('+I.sub+') in the Azan app. Download it free: '+APPURL);return true}
   if(d.bdgv){const ty=d.bdgv[0],n=+d.bdgv.slice(1);if(bdgEarned().includes(d.bdgv))bdgShow(ty,n);else{const I=bdgInfo(ty,n);toast(I.name+': '+(ty==='p'?(n-prTotal())+' more prayers to go':'reach a '+n+'-day streak'))}return true}
   if(d.onbn!==undefined){pvStop();if(onbS===1&&!hasLoc())return true;onbS=Math.min(ONBN-1,onbS+1);onbMsg='';onbDraw();return true}
   if(d.onbb!==undefined){pvStop();onbS=Math.max(0,onbS-1);onbDraw();return true}
@@ -43,6 +43,7 @@ function duClick(d){
   if(d.gmr){shClose();goalDel(d.gmr);return true}
   if(d.dks){dkSheet(d.dks);return true}
   if(d.dkt){const h=S.hab.find(x=>x.id===d.dkt),t=today();if(!h||isDone(t,h.id))return true;const r=S.dc[t]||(S.dc[t]={}),n=Math.min(h.t,(r[h.id]||0)+1);r[h.id]=n;try{navigator.vibrate&&navigator.vibrate(n>=h.t?[120,80,120]:25)}catch(e){}if(n>=h.t){setDone(t,h.id,true);whySet(t,'g:'+h.id,null);toast(h.n+' done ✓ MashaAllah')}save();render();dkSheet(h.id);return true}
+  if(d.dutb!==undefined){tbToggle(duCur());render();return true}
   if(d.duuse!==undefined){const x=duCur();if(S.hab.some(h=>h.n===x.t)){toast('Already in your goals');return true}if(S.hab.length>=40){toast('Maximum 40 goals — delete one first');return true}let id;do{id='h'+Math.random().toString(36).slice(2,8)}while(S.hab.some(h=>h.id===id));S.hab.push({id,n:x.t.slice(0,40),m:0,c:today(),e:'',t:3,a:x.a.slice(0,1500),l:(x.l||'').slice(0,800),tr:(x.e||'').slice(0,800)});save();toast('Added to your daily goals (3× a day)');return true}
   if(d.qhome){go('quran');qOpen(d.qhome+':1');return true}
   if(d.hsug){if(S.hab.length<40&&!S.hab.some(x=>x.n===d.hsug)){let id;do{id='h'+Math.random().toString(36).slice(2,8)}while(S.hab.some(h=>h.id===id));S.hab.push({id,n:d.hsug,m:0,c:today()});save();render();toast('Goal added: '+d.hsug)}return true}
@@ -51,7 +52,7 @@ function duClick(d){
   if(d.duback!==undefined){duSel=null;render();return true}
   if(d.dubm!==undefined){duBmOnly=!duBmOnly;render();return true}
   if(d.dusave!==undefined){const t=duCur().t,b=duBM(),k=b.indexOf(t);k<0?b.push(t):b.splice(k,1);S.dsv=b;save();toast(k<0?'Saved':'Removed from saved');render();return true}
-  if(d.ducopy!==undefined){const x=duCur();navigator.clipboard.writeText(`${x.t}\n\n${x.a}\n\n${x.l?x.l+'\n\n':''}${x.e}\n— ${x.s}`).then(()=>toast('Dua copied'));return true}
+  if(d.ducopy!==undefined){const x=duCur();navigator.clipboard.writeText(`${x.t}\n\n${x.a}\n\n${x.u?x.u+'\n\n':''}${x.l?x.l+'\n\n':''}${x.e}${x.s?'\n— '+x.s:''}`).then(()=>toast('Dua copied'));return true}
   if(d.dushare!==undefined){duSharePick();return true}
   if(d.dubg!==undefined){duBg=+d.dubg;duSharePick();return true}
   if(d.dsx!==undefined){$('dsm').remove();return true}
@@ -76,8 +77,8 @@ function bdgShow(ty,n){bdgCur=[ty,n];const I=bdgInfo(ty,n);let m=$('bdgm');if(!m
   m.innerHTML=`<button class="bdx" data-bdgx aria-label="Close">✕</button><div class="bdc"><div class="spk">✦ ✧ ✦</div>${coin(n,true,true)}<h2>${esc(I.name.toUpperCase())}</h2><p class="bds">${esc(I.sub)}</p><svg class="bdl" viewBox="0 0 300 30" aria-hidden="true"><path d="M0 26h110a12 12 0 0 1 16-10a24 24 0 0 1 48 0a12 12 0 0 1 16 10h110" fill="none" stroke="#fff" stroke-width="2"/></svg><p>${esc(I.msg)}</p></div><button class="btn ghost bdsh" data-bdgsh>Share</button>`}
 function bdgImg(ty,n){const I=bdgInfo(ty,n),W=1080,H=1350,cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=W;cv.height=H;const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#13294a');g.addColorStop(1,'#06101e');c.fillStyle=g;c.fillRect(0,0,W,H);bgPat(c,W,H,'stars');
   const cx=W/2,cy=520;c.fillStyle='#f3c34a';c.beginPath();c.arc(cx,cy,190,0,7);c.fill();c.fillStyle='#ffd66b';c.beginPath();c.arc(cx,cy,140,0,7);c.fill();c.fillStyle='#c98f16';c.font='800 120px Figtree,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(kfmt(n),cx,cy+6);
-  c.textBaseline='top';c.fillStyle='#f3c34a';c.font='700 72px Figtree,sans-serif';c.fillText(I.name.toUpperCase(),cx,780);c.fillStyle='#fff';c.font='44px Figtree,sans-serif';c.fillText(I.sub,cx,880);c.font='36px Figtree,sans-serif';c.globalAlpha=.85;c.fillText('Keeping my prayers on time with Habit Tracker',cx,960);c.globalAlpha=1;
-  c.fillStyle='rgba(0,0,0,.3)';c.fillRect(0,H-110,W,110);c.fillStyle='#fff';c.font='600 34px Figtree,sans-serif';c.fillText('Habit Tracker · free app',cx,H-88);c.font='26px Figtree,sans-serif';c.globalAlpha=.85;c.fillText(APPURL.replace('https://',''),cx,H-44);c.globalAlpha=1;return cv}
+  c.textBaseline='top';c.fillStyle='#f3c34a';c.font='700 72px Figtree,sans-serif';c.fillText(I.name.toUpperCase(),cx,780);c.fillStyle='#fff';c.font='44px Figtree,sans-serif';c.fillText(I.sub,cx,880);c.font='36px Figtree,sans-serif';c.globalAlpha=.85;c.fillText('Keeping my prayers on time with Azan',cx,960);c.globalAlpha=1;
+  c.fillStyle='rgba(0,0,0,.3)';c.fillRect(0,H-110,W,110);c.fillStyle='#fff';c.font='600 34px Figtree,sans-serif';c.fillText('Azan: Prayer Times & Dua · free app',cx,H-88);c.font='26px Figtree,sans-serif';c.globalAlpha=.85;c.fillText(APPURL.replace('https://',''),cx,H-44);c.globalAlpha=1;return cv}
 async function shareCv(cv,title,text){duPl();
   try{if(SHARE&&FSY){const r=await FSY.writeFile({path:'share.png',data:cv.toDataURL('image/png').split(',')[1],directory:'CACHE'});await SHARE.share({title,text,files:[r.uri],dialogTitle:title});return}
     const bl=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([bl],'share.png',{type:'image/png'});

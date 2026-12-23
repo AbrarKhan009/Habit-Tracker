@@ -42,7 +42,7 @@ function vSettings(){
   ${fixUndoCard()}
   <p class="sect">About</p>
   <div class="card ab">
-    <div class="abr abh"><div><b>Habit Tracker</b><small>Namaz, qaza and daily habits — beat procrastination</small></div></div>
+    <div class="abr abh"><div><b>Azan: Prayer Times &amp; Dua</b><small>Namaz, qaza, duas and daily habits</small></div></div>
     <div class="abr">${athCredits()}</div>
     <div class="abr"><b>App version</b><span>${APPV} (${APPCODE})</span></div>
     <div class="abr"><b>Prayer times</b><span>${esc(getLoc().n)} · ${S.asrH?'Hanafi':'Shafi'} · ${CMD()[0].replace(/ \(.*\)/,'')}</span></div>

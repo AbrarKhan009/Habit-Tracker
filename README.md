@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/img/icon.png" width="110" alt="Habit Tracker logo">
+  <img src="docs/img/icon.png" width="110" alt="Azan logo">
 </p>
 
-<h1 align="center">Habit Tracker</h1>
+<h1 align="center">Azan: Prayer Times &amp; Dua</h1>
 
 <p align="center">
   <b>Namaz, qaza, Quran, duas and daily habits — one honest place to stay consistent.</b><br>
@@ -26,7 +26,7 @@
 
 ## 💡 Why
 
-Most habit apps only count streaks. They don't show **why** a day went wrong, or how long a task has been put off. Prayer apps show times, but not **until when** a prayer can still be prayed before it becomes qaza, or how much qaza is still left. **Habit Tracker** puts namaz, qaza, daily goals and exercise in one place. It records every skip with its reason, so procrastination and its triggers become visible and can be fixed, one day at a time.
+Most habit apps only count streaks. They don't show **why** a day went wrong, or how long a task has been put off. Prayer apps show times, but not **until when** a prayer can still be prayed before it becomes qaza, or how much qaza is still left. **Azan** puts namaz, qaza, daily goals and exercise in one place. It records every skip with its reason, so procrastination and its triggers become visible and can be fixed, one day at a time.
 
 ## ✨ Features
 

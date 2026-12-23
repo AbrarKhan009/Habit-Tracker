@@ -29,7 +29,7 @@ public class PrayerWidget extends AppWidgetProvider {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int[] ids = m.getAppWidgetIds(new ComponentName(c, PrayerWidget.class));
         if (ids == null || ids.length == 0) return;
-        String l1 = "Open Habit Tracker", l2 = "to load today’s prayer times", l3 = "";
+        String l1 = "Open Azan", l2 = "to load today’s prayer times", l3 = "";
         long next = 0, now = System.currentTimeMillis();
         boolean urgent = false;
         try {
@@ -57,7 +57,7 @@ public class PrayerWidget extends AppWidgetProvider {
                         if (s > now) { l1 = "Next: " + p.getString("n") + " at " + p.getString("sh"); l2 = "No prayer time right now"; next = s; found = true; break; }
                     }
                 }
-                if (!found) { l1 = "Open Habit Tracker"; l2 = "to refresh prayer times"; }
+                if (!found) { l1 = "Open Azan"; l2 = "to refresh prayer times"; }
                 l3 = "Qaza " + o.optInt("q") + "   ·   Goals " + o.optString("g") + "   ·   Exercise " + o.optString("x");
             }
         } catch (Exception ignored) { }

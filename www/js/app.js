@@ -3,7 +3,7 @@ const isDark=()=>{const t=S.theme||'light';return t==='dark'||(t==='auto'&&match
 function thbSync(){const b=$('thb');if(b){b.textContent=isDark()?'☀':'☾';b.setAttribute('aria-label',isDark()?'Switch to light theme':'Switch to dark theme')}}
 function thApply(){const t=S.theme||'light';if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t}
 function render(){thApply();thbSync();if($('onb')&&(onbS===1||onbS===5))setTimeout(onbDraw,0);
-  $('ttl').textContent={today:'Today’s Namaz',qaza:'Qaza Namaz History',history:'Profile',more:'Features',duas:'Duas & Dhikr',dotd:'Dua of the day',period:'Period calendar',adhkar:'Daily Adhkar',sin:'Clean Streak',goals:'Daily Goals',ex:'Exercise',qibla:'Qibla',quran:'Quran',tasbih:'Tasbih',settings:'Settings'}[view]||'Habit Tracker';
+  $('ttl').textContent={today:'Today’s Namaz',qaza:'Qaza Namaz History',history:'Profile',more:'Features',duas:'Duas & Dhikr',dotd:'Dua of the day',period:'Period calendar',adhkar:'Daily Adhkar',sin:'Clean Streak',goals:'Daily Goals',ex:'Exercise',qibla:'Qibla',quran:'Quran',tasbih:'Tasbih',settings:'Settings'}[view]||'Azan';
   if(view==='qibla'){const L=getLoc();$('tot').textContent=Math.round(qiblaBearing(L.lat,L.lng))+'°';$('totl').textContent='qibla from North · '+L.n}
   else if(view==='ex'){$('tot').textContent=xDone(xD())+'/'+NX;$('totl').textContent='exercises done '+(xK?'on '+shortDay(xK):'today')}
   else if(view==='goals'){const n=goalsL().filter(x=>isDone(gD(),x.id)).length;$('tot').textContent=n+'/'+goalsL().length;$('totl').textContent='habits done '+(gDay?'on '+shortDay(gDay):'today')}

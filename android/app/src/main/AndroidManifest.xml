@@ -42,7 +42,7 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
-        <receiver android:name=".PrayerWidget" android:exported="true" android:label="Habit Tracker">
+        <receiver android:name=".PrayerWidget" android:exported="true" android:label="Azan">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

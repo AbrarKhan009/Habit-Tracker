@@ -1,11 +1,11 @@
 {
-  "versionCode": 25,
-  "versionName": "1.12.1",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=25",
+  "versionCode": 31,
+  "versionName": "1.12.7",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=31",
   "notes": [
-    "On/off switches have their normal shape again",
-    "Light/dark button at the top of every page",
-    "Tasbih: combined SubhanAllahi dua, the long Istighfar and Ayatul Kursi (full screen)",
-    "Clearer Arabic in duas and pop-ups, and small layout fixes"
+    "The app has a new name, Azan: Prayer Times & Dua, with a new icon and opening screen",
+    "New duas with framed cards, shown at the top of the Duas section, in Indo-Pak writing",
+    "Add any dua to the Tasbih counter",
+    "Tasbih now shows today's and all-time counts for each dhikr"
   ]
 }

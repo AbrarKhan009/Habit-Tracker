@@ -33,6 +33,7 @@ function mergeState(a,b){const A=clean(a),B=clean(b),fixed=A.noAuto||B.noAuto;
   for(const k of ['days','sd','rt','hd','cl','ja','xw','why','rev','sn','qp','sx','tbd']){m[k]={...(older[k]||{}),...(newer[k]||{})}}
   if(!m.city&&older.city){m.city=older.city;m.geo=older.geo}
   m.dsv=[...new Set([...(older.dsv||[]),...(newer.dsv||[])])].slice(0,300);m.rst=Math.max(A.rst||0,B.rst||0);
+  m.tb.my=[...new Map([...(older.tb.my||[]),...(newer.tb.my||[])].map(x=>[x.id,x])).values()].slice(0,30);
   for(const p of P){m.made[p.k]=Math.max(A.made[p.k]||0,B.made[p.k]||0)}
   m.autoFrom=A.autoFrom<B.autoFrom?A.autoFrom:B.autoFrom;m.autoTo=A.autoTo>B.autoTo?A.autoTo:B.autoTo;
   m.savedAt=Math.max(A.savedAt||0,B.savedAt||0);return clean(m)}
