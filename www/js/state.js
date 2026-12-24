@@ -1,5 +1,5 @@
 /* state: see README, 'Project structure' */
-const APPV='1.15.0',APPCODE=44,UPD_BASE='https://abrarkhan009.github.io/Habit-Tracker/',UPD_URL=UPD_BASE+'version.json';
+const APPV='1.16.0',APPCODE=45,UPD_BASE='https://abrarkhan009.github.io/Habit-Tracker/',UPD_URL=UPD_BASE+'version.json';
 const P=[{k:'fajr',n:'Fajr',a:'الفجر'},{k:'dhuhr',n:'Dhuhr',a:'الظهر'},{k:'asr',n:'Asr',a:'العصر'},{k:'maghrib',n:'Maghrib',a:'المغرب'},{k:'isha',n:'Isha',a:'العشاء'},{k:'witr',n:'Witr',a:'الوتر'}];
 const LS='qaza-tracker-v1',MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DHX=[{id:'dk1',n:'Strengthen your Imaan',t:3,a:'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا',l:'Raditu billahi rabban, wa bil-islami dinan, wa bi-Muhammadin nabiyya',tr:'I am pleased with Allah as my Lord, with Islam as my religion and with Muhammad ﷺ as my Prophet.'},

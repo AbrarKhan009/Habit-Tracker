@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download-Android%20APK-0E4A44?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="https://abrarkhan009.github.io/Habit-Tracker/"><img alt="Website" src="https://img.shields.io/badge/Website-GitHub%20Pages-2563EB?style=for-the-badge"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.9.0-E0A93B?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.16.0-E0A93B?style=for-the-badge">
 </p>
 
 <p align="center">
@@ -38,6 +38,8 @@ Most habit apps only count streaks. They don't show **why** a day went wrong, or
 | 📖 **Quran** | All 114 surahs in IndoPak script with Urdu (Fateh Muhammad Jalandhari) and English (Saheeh International) translations, Arabic-only mode, bookmarks, continue reading and easy surah search |
 | 📗 **15-line IndoPak mushaf** | 610 pages laid out like the printed 15-line Qudratullah Quran, cream or dark page, swipe to turn pages |
 | 🌐 **Languages** | App screens in English, Urdu (right to left) or Roman Urdu, chosen at first launch or in Settings |
+| 🧎 **How to Pray** | Step-by-step namaz for men and for women (Hanafi), with drawings, what to recite and meanings, in English, Urdu or Roman Urdu |
+| 📚 **Tafsir** | Urdu explanation on any verse: Tafsir-e-Usmani and Mufti Taqi Usmani’s notes; browse the Quran by para or topic |
 | 🔊 **Recitation** | Verse-by-verse audio from 8 reciters with speed control (0.75×–2×); on Android it keeps playing with the screen off or in another app, with lock screen controls; a surah can be saved for offline listening; text works offline |
 | 🤲 **Duas & Dhikr** | 97 authentic duas with Arabic, transliteration, translation and reference, by category, with search and saved duas; Dua of the Day; share any dua as an image with 8 backgrounds |
 | 📿 **Tasbih & daily adhkar** | Tasbih counter with automatic targets (SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 34, the rest 3), your own number for any dhikr, auto-next, vibration switch and a full-screen mode with Close and Back at the top and bottom, 99 Names, and 63 daily adhkar you can switch on as daily dhikr goals with a tap counter |
@@ -134,6 +136,10 @@ Habit-Tracker/
 └── package.json
 ```
 
+## 🤝 Working on this project
+
+Assistants (Codex, Claude) and developers: start with [AGENTS.md](AGENTS.md), then [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md).
+
 ## 🚀 How to release
 
 ```bash
@@ -170,6 +176,7 @@ keyPassword=...
 - **Duas:** [fitrahive/dua-dhikr](https://github.com/fitrahive/dua-dhikr) (MIT licence, see `www/duas/LICENSE-dua-dhikr.txt`)
 - **IndoPak Quran text, 15-line Qudratullah layout and IndoPak Nastaleeq font:** [Quranic Universal Library (QUL) by Tarteel](https://qul.tarteel.ai)
 - **Translations:** Urdu by Fateh Muhammad Jalandhari and English by Saheeh International, via [Tanzil.net](https://tanzil.net/trans/)
+- **Tafsir:** Tafsir-e-Usmani via [api.quran.com](https://api.quran.com); Mufti Taqi Usmani’s translation and notes and the topic list from [Quran-Text-with-Translations-And-Tafsirs](https://github.com/muqeetiqbal2/Quran-Text-with-Translations-And-Tafsirs)
 - **City list:** [GeoNames](https://www.geonames.org/) (CC BY 4.0). Details in [CREDITS.md](CREDITS.md)
 - **Recitation audio:** streamed from [everyayah.com](https://everyayah.com)
 - **Fonts:** Figtree, Amiri, Amiri Quran and Noto Nastaliq Urdu (SIL Open Font License)

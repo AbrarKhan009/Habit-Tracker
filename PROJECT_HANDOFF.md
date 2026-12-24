@@ -8,6 +8,53 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 
 ---
 
+## Start here (current state, 24 Dec 2026)
+
+**This section is the truth. Everything below it is older history and may be out of date.**
+
+### Where things stand
+- Published: **1.16.0 (versionCode 45)**. The live `version.json` is in `docs/`. The next release needs code 46 or higher.
+- Branch `main`; work is committed there and GitHub Pages serves `docs/`.
+- App name "Azan: Prayer Times & Dua" (icon label "Azan"). Package id, repo name and APK file name are still the old ones on purpose, so updates keep working.
+
+### Code map
+| Path | What |
+|---|---|
+| `www/index.html` | Shell: header, tabs, scripts in load order |
+| `www/js/*.js` | Classic scripts sharing **one global scope**; order matters |
+| `www/js/state.js` | `APPV` / `APPCODE` (line 2) and saved data |
+| `www/js/app.js` | `render()`, `go(view)` |
+| `www/js/i18n.js` + `www/lang/strings.js` | English, Urdu (right to left), Roman Urdu. One `English\|Urdu\|Roman` line per screen text; `{}` stands for a number or name. **Add a line for every new text** |
+| `www/js/namaz.js` | How to Pray (men and women, Hanafi) |
+| `www/js/quran.js`, `quranbg.js`, `tafsir.js` | Reader, recitation, tafsir |
+| `www/js/sintracker.js` | Private streak screen |
+| `www/js/whatsnew.js` | What's New and welcome guide: NEW features only, never bug fixes |
+| `www/css/app.css`, `fit.css` | Styles; small screens and large fonts |
+| `android/app/src/main/java/...` | Widget, athan, recitation service, Google sign-in |
+
+### Commands
+```bash
+node scripts/check.js                       # must say OK
+npm test                                    # 29 security checks must pass
+python -m http.server 8790 -d www           # preview at http://localhost:8790/
+# build a signed APK
+npx cap sync android
+cd android && JAVA_HOME="/c/Program Files/Microsoft/jdk-21.0.13.103-hotspot" ./gradlew assembleRelease --no-daemon -q
+```
+Publish, only when the owner says "publish": bump the version in `www/js/state.js` and `android/app/build.gradle`, add a What's New entry if there is a new feature, build, check the signature (SHA-1 `edb4b154dce1a6517b9d1ee46ecfbf4a2c60f3c9`), run `python scripts/publish.py "note"`, check the staged files hold no secret, commit, `git push origin main`, then confirm the live `version.json`.
+
+The signing key and `keystore.properties` exist only on the owner's PC and are git-ignored. Never read them out, print them or commit them.
+
+### Still open
+- A scholar (alim) should check the religious text: namaz guides and their Urdu / Roman Urdu translation, tafsir, verse translations, topics, private-streak tips, typed duas.
+- Still in English inside the app: dua meanings, parts of the private streak screen, city, reciter and method names.
+- Check athan audio rights and the font licences before any Google Play release.
+- Owner's own tasks: rename the Google sign-in consent screen, turn on 2-step verification, back up the keystore off this PC.
+- Later idea: a walkthrough video (no music; only a vocals-only nasheed the owner has permission to use).
+- Deferred audit and cleanup work: see section 5 below.
+
+---
+
 ## -00000. Latest, 17 Dec 2026: restructure (overrides older sections about file layout)
 
 - On branch `restructure`, **not committed, not published**. `www/index.html` is now a shell; code is in `www/js/*.js`, styles in `www/css/`. `APPV`/`APPCODE` are in `www/js/state.js`.

@@ -1010,4 +1010,161 @@ Open the mushaf · page {} of {}|مصحف کھولیں · صفحہ {} از {}|Mu
 Athan & alerts|اذان اور اطلاعات|Azan aur alerts
 City list:|شہروں کی فہرست:|Shehron ki list:
 at {}|{} پر|{} par
+Choose whose prayer you want to learn.|آپ کس کی نماز سیکھنا چاہتے ہیں، چنیں۔|Aap kis ki namaz seekhna chahte hain, chunein.
+Men|مرد|Mard
+Women|خواتین|Khawateen
+Step by step, Hanafi (Deobandi)|قدم بہ قدم، حنفی (دیوبندی)|Step by step, Hanafi (Deobandi)
+Women’s prayer|خواتین کی نماز|Khawateen ki namaz
+Men’s prayer|مردوں کی نماز|Mardon ki namaz
+‹ Men or Women|‹ مرد یا خواتین|‹ Mard ya Khawateen
+Men or Women|مرد یا خواتین|Mard ya Khawateen
+Start from step 1|پہلے مرحلے سے شروع کریں|Pehle step se shuru karein
+Rak’ahs in each prayer|ہر نماز کی رکعتیں|Har namaz ki rakatein
+All steps|تمام مراحل|Tamam steps
+Step {} of {}|مرحلہ {} از {}|Step {} of {}
+Look:|نظر:|Nazar:
+How to hold the hands|ہاتھ باندھنے کا طریقہ|Haath bandhne ka tareeqa
+The index finger|شہادت کی انگلی|Shahadat ki ungli
+What to recite|کیا پڑھنا ہے|Kya parhna hai
+Previous|پچھلا|Pichhla
+Put the right palm over the back of the left wrist, with the fingers close together. Do not circle the wrist as men do.|دائیں ہتھیلی بائیں کلائی کی پشت پر رکھیں، انگلیاں ملی ہوئی ہوں۔ مردوں کی طرح کلائی کے گرد حلقہ نہ بنائیں۔|Daayein hatheli baayein kalai ki pusht par rakhein, ungliyan mili hui hon. Mardon ki tarah kalai ke gird halqa na banayein.
+Put the right palm on the back of the left hand. Circle the left wrist with the right thumb and little finger, and lay the other three fingers along the forearm.|دائیں ہتھیلی بائیں ہاتھ کی پشت پر رکھیں۔ دائیں انگوٹھے اور چھوٹی انگلی سے بائیں کلائی کا حلقہ بنائیں اور باقی تین انگلیاں کلائی پر سیدھی رکھیں۔|Daayein hatheli baayein haath ki pusht par rakhein. Daayein angoothe aur chhoti ungli se baayein kalai ka halqa banayein aur baaqi teen ungliyan kalai par seedhi rakhein.
+Make a ring with the thumb and middle finger, fold the ring and little fingers, and point the index finger towards the qibla as you raise it.|انگوٹھے اور درمیانی انگلی سے حلقہ بنائیں، چھوٹی اور اس کے ساتھ والی انگلی بند کریں، اور شہادت کی انگلی اٹھاتے وقت قبلے کی طرف رکھیں۔|Angoothe aur darmiyani ungli se halqa banayein, chhoti aur us ke saath wali ungli band karein, aur shahadat ki ungli uthate waqt qible ki taraf rakhein.
+Method of the Hanafi school as taught by the scholars of Deoband, following Mufti Taqi Usmani’s section on women and Mawlana Fadhlur Rahman Azmi’s answer on Askimam. Please confirm any point you are unsure of with a scholar.|علمائے دیوبند کی تعلیم کے مطابق حنفی طریقہ، خواتین کے بارے میں مفتی تقی عثمانی کے حصے اور Askimam پر مولانا فضل الرحمٰن اعظمی کے جواب کے مطابق۔ جس بات میں شک ہو، کسی عالم سے تصدیق کر لیں۔|Ulama-e-Deoband ki taleem ke mutabiq Hanafi tareeqa, khawateen ke baare mein Mufti Taqi Usmani ke hisse aur Askimam par Maulana Fazlur Rahman Azmi ke jawab ke mutabiq. Jis baat mein shak ho, kisi aalim se tasdeeq kar lein.
+Method of the Hanafi school as taught by the scholars of Deoband, following Mufti Taqi Usmani’s “Perform Salah Correctly”. Please confirm any point you are unsure of with a scholar.|علمائے دیوبند کی تعلیم کے مطابق حنفی طریقہ، مفتی تقی عثمانی کی کتاب “Perform Salah Correctly” کے مطابق۔ جس بات میں شک ہو، کسی عالم سے تصدیق کر لیں۔|Ulama-e-Deoband ki taleem ke mutabiq Hanafi tareeqa, Mufti Taqi Usmani ki kitab “Perform Salah Correctly” ke mutabiq. Jis baat mein shak ho, kisi aalim se tasdeeq kar lein.
+Get ready and make the intention|تیاری اور نیت|Tayyari aur niyyat
+At the spot where your forehead will go in sajdah|سجدے میں پیشانی رکھنے کی جگہ پر|Sajde mein peshani rakhne ki jagah par
+Have wudu, clean clothes and a clean place, and be sure the prayer time has started.|وضو کریں، کپڑے اور جگہ پاک ہوں، اور دیکھ لیں کہ نماز کا وقت شروع ہو چکا ہے۔|Wuzu karein, kapre aur jagah paak hon, aur dekh lein ke namaz ka waqt shuru ho chuka hai.
+Face the qibla. Keep the feet straight, at least four fingers apart, toes towards the qibla.|قبلہ رخ ہوں۔ پاؤں سیدھے رکھیں، کم از کم چار انگل کا فاصلہ ہو، انگلیاں قبلے کی طرف ہوں۔|Qibla rukh hon. Paaon seedhe rakhein, kam az kam chaar ungal ka fasla ho, ungliyan qible ki taraf hon.
+Keep the ankles uncovered.|ٹخنے کھلے رکھیں۔|Takhne khule rakhein.
+Niyyah is the intention in your heart: which prayer, how many rak’ahs, for Allah, facing the qibla (and “behind this imam” in congregation).|نیت دل کے ارادے کا نام ہے: کون سی نماز، کتنی رکعتیں، اللہ کے لیے، قبلہ رخ (اور جماعت میں “اس امام کے پیچھے”)۔|Niyyat dil ke iraade ka naam hai: kaun si namaz, kitni rakatein, Allah ke liye, qibla rukh (aur jamaat mein “is imam ke peechhe”).
+Saying it aloud is not required. Example in your heart: “I am praying the two fard of Fajr for Allah.”|زبان سے کہنا ضروری نہیں۔ دل میں مثال: “میں اللہ کے لیے فجر کے دو فرض پڑھتا ہوں۔”|Zaban se kehna zaroori nahi. Dil mein misaal: “Main Allah ke liye Fajr ke do farz parhta hoon.”
+Raise the hands and say Takbir|ہاتھ اٹھا کر تکبیر کہیں|Haath utha kar Takbeer kahein
+At the place of sajdah|سجدے کی جگہ پر|Sajde ki jagah par
+Raise both hands until the thumbs are level with the earlobes.|دونوں ہاتھ اتنے اٹھائیں کہ انگوٹھے کانوں کی لو کے برابر آ جائیں۔|Dono haath itne uthayein ke angoothe kaanon ki lau ke barabar aa jayein.
+Palms face the qibla; fingers stay natural.|ہتھیلیاں قبلے کی طرف ہوں؛ انگلیاں اپنی قدرتی حالت میں رہیں۔|Hatheliyan qible ki taraf hon; ungliyan apni qudrati haalat mein rahein.
+Say Allahu Akbar as you raise them. The prayer has now begun.|ہاتھ اٹھاتے ہوئے اللہ اکبر کہیں۔ نماز شروع ہو گئی۔|Haath uthate hue Allahu Akbar kahein. Namaz shuru ho gayi.
+Fold the hands below the navel|ناف کے نیچے ہاتھ باندھیں|Naaf ke neeche haath bandhein
+Bring the hands down and tie them just below the navel.|ہاتھ نیچے لا کر ناف کے ذرا نیچے باندھ لیں۔|Haath neeche la kar naaf ke zara neeche bandh lein.
+Stand straight and calm.|سیدھے اور سکون سے کھڑے رہیں۔|Seedhe aur sukoon se khare rahein.
+Sana, Ta’awwudh and Bismillah|ثنا، تعوذ اور بسم اللہ|Sana, Ta’awwuz aur Bismillah
+Recite quietly: Sana first, then Ta’awwudh, then Bismillah.|آہستہ پڑھیں: پہلے ثنا، پھر تعوذ، پھر بسم اللہ۔|Aahista parhein: pehle Sana, phir Ta’awwuz, phir Bismillah.
+Behind an imam, recite only Sana, then stay silent.|امام کے پیچھے صرف ثنا پڑھیں، پھر خاموش رہیں۔|Imam ke peechhe sirf Sana parhein, phir khamosh rahein.
+Recite so that your lips and tongue move.|اس طرح پڑھیں کہ ہونٹ اور زبان حرکت کریں۔|Is tarah parhein ke hont aur zaban harkat karein.
+Surah Al-Fatiha, then another surah|سورۂ فاتحہ، پھر کوئی سورت|Surah Fatiha, phir koi surat
+Recite Al-Fatiha, then say Ameen quietly.|سورۂ فاتحہ پڑھیں، پھر آہستہ آمین کہیں۔|Surah Fatiha parhein, phir aahista Ameen kahein.
+Add a surah, or at least three short verses or one long verse. Surah Al-Ikhlas is shown as an example.|کوئی سورت ملائیں، یا کم از کم تین چھوٹی آیتیں یا ایک لمبی آیت۔ مثال کے طور پر سورۂ اخلاص دی گئی ہے۔|Koi surat milayein, ya kam az kam teen chhoti aayatein ya ek lambi aayat. Misaal ke tor par Surah Ikhlas di gayi hai.
+Behind an imam you do not recite; listen and stay silent.|امام کے پیچھے آپ قرأت نہ کریں؛ سنیں اور خاموش رہیں۔|Imam ke peechhe aap qiraat na karein; sunein aur khamosh rahein.
+Ruku (bowing)|رکوع|Ruku
+Towards your feet|اپنے پاؤں کی طرف|Apne paaon ki taraf
+Say Allahu Akbar and bow.|اللہ اکبر کہہ کر جھکیں۔|Allahu Akbar keh kar jhukein.
+Keep the back flat, with the head level with it, neither raised nor lowered.|کمر سیدھی رکھیں اور سر کمر کے برابر ہو، نہ اونچا نہ نیچا۔|Kamar seedhi rakhein aur sar kamar ke barabar ho, na ooncha na neecha.
+Hold the knees with fingers spread. Arms and legs stay straight.|انگلیاں کھول کر گھٹنوں کو پکڑیں۔ بازو اور ٹانگیں سیدھی رہیں۔|Ungliyan khol kar ghutnon ko pakrein. Baazu aur taangein seedhi rahein.
+Say the tasbih calmly, at least three times.|سکون سے کم از کم تین بار تسبیح پڑھیں۔|Sukoon se kam az kam teen baar tasbeeh parhein.
+Stand up straight (Qawmah)|سیدھے کھڑے ہوں (قومہ)|Seedhe khare hon (Qauma)
+Rise saying Sami’allahu liman hamidah.|سمع اللہ لمن حمدہ کہتے ہوئے اٹھیں۔|Sami’allahu liman hamidah kehte hue uthein.
+Once fully upright, say Rabbana lakal-hamd. Arms stay at your sides.|پوری طرح سیدھے ہو کر ربنا لک الحمد کہیں۔ بازو پہلو میں رہیں۔|Poori tarah seedhe ho kar Rabbana lakal-hamd kahein. Baazu pehlu mein rahein.
+Do not go down before you are completely straight.|مکمل سیدھے ہونے سے پہلے نیچے نہ جائیں۔|Mukammal seedhe hone se pehle neeche na jayein.
+Behind an imam, say only Rabbana lakal-hamd.|امام کے پیچھے صرف ربنا لک الحمد کہیں۔|Imam ke peechhe sirf Rabbana lakal-hamd kahein.
+First Sajdah (prostration)|پہلا سجدہ|Pehla Sajda
+Towards the tip of the nose|ناک کی نوک کی طرف|Naak ki nok ki taraf
+Say Allahu Akbar and go down: knees first, then hands, then nose, then forehead.|اللہ اکبر کہہ کر نیچے جائیں: پہلے گھٹنے، پھر ہاتھ، پھر ناک، پھر پیشانی۔|Allahu Akbar keh kar neeche jayein: pehle ghutne, phir haath, phir naak, phir peshani.
+Keep the face between the hands, thumbs level with the earlobes, fingers together pointing to the qibla.|چہرہ دونوں ہاتھوں کے درمیان ہو، انگوٹھے کانوں کی لو کے برابر، انگلیاں ملی ہوئی اور قبلہ رخ ہوں۔|Chehra dono haathon ke darmiyan ho, angoothe kaanon ki lau ke barabar, ungliyan mili hui aur qibla rukh hon.
+Elbows off the floor and away from the sides; stomach away from the thighs.|کہنیاں زمین سے اٹھی ہوئی اور پہلوؤں سے دور ہوں؛ پیٹ رانوں سے دور رہے۔|Kohniyan zameen se uthi hui aur pehluon se door hon; pet raanon se door rahe.
+Toes stay on the floor, bent towards the qibla. Do not lift both feet.|پاؤں کی انگلیاں زمین پر قبلے کی طرف مڑی رہیں۔ دونوں پاؤں نہ اٹھائیں۔|Paaon ki ungliyan zameen par qible ki taraf muri rahein. Dono paaon na uthayein.
+Say the tasbih at least three times.|کم از کم تین بار تسبیح پڑھیں۔|Kam az kam teen baar tasbeeh parhein.
+Sit between the two Sajdahs (Jalsah)|دونوں سجدوں کے درمیان بیٹھنا (جلسہ)|Dono sajdon ke darmiyan baithna (Jalsa)
+At your lap|اپنی گود کی طرف|Apni god ki taraf
+Say Allahu Akbar and sit up fully straight.|اللہ اکبر کہہ کر بالکل سیدھے بیٹھ جائیں۔|Allahu Akbar keh kar bilkul seedhe baith jayein.
+Lay the left foot flat and sit on it; keep the right foot upright with toes towards the qibla.|بایاں پاؤں بچھا کر اس پر بیٹھیں؛ دایاں پاؤں کھڑا رکھیں، انگلیاں قبلے کی طرف۔|Baayan paaon bichha kar us par baithein; daayan paaon khara rakhein, ungliyan qible ki taraf.
+Hands rest on the thighs, fingertips near the knees.|ہاتھ رانوں پر رکھیں، انگلیوں کے سرے گھٹنوں کے قریب ہوں۔|Haath raanon par rakhein, ungliyon ke sire ghutnon ke qareeb hon.
+Stay a moment. Saying the short dua is optional.|تھوڑی دیر ٹھہریں۔ مختصر دعا پڑھنا اختیاری ہے۔|Thori der thehrein. Mukhtasar dua parhna ikhtiyari hai.
+Second Sajdah|دوسرا سجدہ|Doosra Sajda
+Say Allahu Akbar and do the second sajdah exactly like the first.|اللہ اکبر کہہ کر دوسرا سجدہ بالکل پہلے کی طرح کریں۔|Allahu Akbar keh kar doosra sajda bilkul pehle ki tarah karein.
+This completes one rak’ah.|اس سے ایک رکعت پوری ہو گئی۔|Is se ek rakat poori ho gayi.
+To rise, lift the forehead, then the nose, then the hands, then the knees, and stand up saying Allahu Akbar.|اٹھتے وقت پہلے پیشانی، پھر ناک، پھر ہاتھ، پھر گھٹنے اٹھائیں، اور اللہ اکبر کہتے ہوئے کھڑے ہو جائیں۔|Uthte waqt pehle peshani, phir naak, phir haath, phir ghutne uthayein, aur Allahu Akbar kehte hue khare ho jayein.
+Second rak’ah|دوسری رکعت|Doosri rakat
+Tie the hands again. Do not repeat Sana or Ta’awwudh.|دوبارہ ہاتھ باندھیں۔ ثنا اور تعوذ دوبارہ نہ پڑھیں۔|Dobara haath bandhein. Sana aur Ta’awwuz dobara na parhein.
+Recite Bismillah, Al-Fatiha and another surah.|بسم اللہ، سورۂ فاتحہ اور کوئی سورت پڑھیں۔|Bismillah, Surah Fatiha aur koi surat parhein.
+Then do ruku, qawmah and both sajdahs as before, and remain sitting.|پھر پہلے کی طرح رکوع، قومہ اور دونوں سجدے کریں، اور بیٹھے رہیں۔|Phir pehle ki tarah ruku, qauma aur dono sajde karein, aur baithe rahein.
+Sit and recite At-Tahiyyat|بیٹھ کر التحیات پڑھیں|Baith kar At-Tahiyyat parhein
+Sit as between the two sajdahs.|اس طرح بیٹھیں جیسے دونوں سجدوں کے درمیان بیٹھتے ہیں۔|Is tarah baithein jaise dono sajdon ke darmiyan baithte hain.
+At “Ash-hadu al-la” raise the right index finger, and lower it a little at “illallah”.|“اشہد ان لا” پر دائیں شہادت کی انگلی اٹھائیں، اور “الا اللہ” پر ذرا جھکا دیں۔|“Ash-hadu al-la” par daayein shahadat ki ungli uthayein, aur “illallah” par zara jhuka dein.
+In a prayer of 3 or 4 rak’ahs, stand up after At-Tahiyyat (see “Three and four rak’ahs”).|3 یا 4 رکعت والی نماز میں التحیات کے بعد کھڑے ہو جائیں (دیکھیں “تین اور چار رکعتیں”)۔|3 ya 4 rakat wali namaz mein At-Tahiyyat ke baad khare ho jayein (dekhein “Teen aur chaar rakatein”).
+Durood Ibrahim and Dua|درودِ ابراہیمی اور دعا|Durood-e-Ibrahimi aur Dua
+In the last sitting, after At-Tahiyyat, recite Durood Ibrahim.|آخری قعدے میں التحیات کے بعد درودِ ابراہیمی پڑھیں۔|Aakhri qa’de mein At-Tahiyyat ke baad Durood-e-Ibrahimi parhein.
+Then make a dua from the Quran or Sunnah, such as this one.|پھر قرآن یا سنت سے کوئی دعا مانگیں، جیسے یہ دعا۔|Phir Quran ya Sunnat se koi dua maangein, jaise yeh dua.
+Salam: finish the prayer|سلام: نماز مکمل کریں|Salam: namaz mukammal karein
+At your shoulder|اپنے کندھے کی طرف|Apne kandhe ki taraf
+Turn your face to the right and say the salam.|چہرہ دائیں طرف پھیر کر سلام کہیں۔|Chehra daayein taraf pher kar salam kahein.
+Then turn to the left and say it again.|پھر بائیں طرف پھیر کر دوبارہ کہیں۔|Phir baayein taraf pher kar dobara kahein.
+Intend to greet the angels and the worshippers on that side.|اس طرف کے فرشتوں اور نمازیوں کو سلام کی نیت کریں۔|Us taraf ke farishton aur namaziyon ko salam ki niyyat karein.
+Three and four rak’ahs|تین اور چار رکعتیں|Teen aur chaar rakatein
+After At-Tahiyyat in the second rak’ah, stand up saying Allahu Akbar.|دوسری رکعت میں التحیات کے بعد اللہ اکبر کہتے ہوئے کھڑے ہو جائیں۔|Doosri rakat mein At-Tahiyyat ke baad Allahu Akbar kehte hue khare ho jayein.
+Fard prayer: in the 3rd and 4th rak’ah recite only Bismillah and Al-Fatiha.|فرض نماز: تیسری اور چوتھی رکعت میں صرف بسم اللہ اور سورۂ فاتحہ پڑھیں۔|Farz namaz: teesri aur chauthi rakat mein sirf Bismillah aur Surah Fatiha parhein.
+Sunnah and nafl prayers: add a surah after Al-Fatiha in every rak’ah.|سنت اور نفل نماز: ہر رکعت میں سورۂ فاتحہ کے بعد سورت ملائیں۔|Sunnat aur nafl namaz: har rakat mein Surah Fatiha ke baad surat milayein.
+Maghrib fard has three rak’ahs: sit after the third.|مغرب کے فرض تین رکعت ہیں: تیسری کے بعد بیٹھیں۔|Maghrib ke farz teen rakat hain: teesri ke baad baithein.
+After the last sajdah sit for At-Tahiyyat, Durood, Dua and Salam.|آخری سجدے کے بعد التحیات، درود، دعا اور سلام کے لیے بیٹھیں۔|Aakhri sajde ke baad At-Tahiyyat, Durood, Dua aur Salam ke liye baithein.
+Witr and Dua Qunoot|وتر اور دعائے قنوت|Witr aur Dua-e-Qunoot
+Witr is three rak’ahs after Isha. Sit for At-Tahiyyat after the second.|وتر عشاء کے بعد تین رکعت ہیں۔ دوسری رکعت کے بعد التحیات کے لیے بیٹھیں۔|Witr Isha ke baad teen rakat hain. Doosri rakat ke baad At-Tahiyyat ke liye baithein.
+In the third rak’ah recite Al-Fatiha and a surah.|تیسری رکعت میں سورۂ فاتحہ اور کوئی سورت پڑھیں۔|Teesri rakat mein Surah Fatiha aur koi surat parhein.
+Then raise the hands to the ears saying Allahu Akbar, tie them again, and recite Dua Qunoot.|پھر اللہ اکبر کہتے ہوئے ہاتھ کانوں تک اٹھائیں، دوبارہ باندھیں، اور دعائے قنوت پڑھیں۔|Phir Allahu Akbar kehte hue haath kaanon tak uthayein, dobara bandhein, aur Dua-e-Qunoot parhein.
+Then go into ruku and finish the prayer as usual.|پھر رکوع میں جائیں اور نماز معمول کے مطابق مکمل کریں۔|Phir ruku mein jayein aur namaz mamool ke mutabiq mukammal karein.
+Cover the whole body, including the hair and wrists. Only the face, hands and feet may show.|پورا جسم ڈھانپیں، بال اور کلائیاں بھی۔ صرف چہرہ، ہاتھ اور پاؤں کھلے رہ سکتے ہیں۔|Poora jism dhaanpein, baal aur kalaiyan bhi. Sirf chehra, haath aur paaon khule reh sakte hain.
+It is better to pray at home, in the most private spot.|گھر میں سب سے پردے والی جگہ پر نماز پڑھنا بہتر ہے۔|Ghar mein sab se parde wali jagah par namaz parhna behtar hai.
+Face the qibla and keep the feet together.|قبلہ رخ ہوں اور پاؤں ملا کر رکھیں۔|Qibla rukh hon aur paaon mila kar rakhein.
+Niyyah is the intention in your heart: which prayer, how many rak’ahs, for Allah. Saying it aloud is not required.|نیت دل کے ارادے کا نام ہے: کون سی نماز، کتنی رکعتیں، اللہ کے لیے۔ زبان سے کہنا ضروری نہیں۔|Niyyat dil ke iraade ka naam hai: kaun si namaz, kitni rakatein, Allah ke liye. Zaban se kehna zaroori nahi.
+Raise both hands only to shoulder height, not to the ears.|دونوں ہاتھ صرف کندھوں تک اٹھائیں، کانوں تک نہیں۔|Dono haath sirf kandhon tak uthayein, kaanon tak nahi.
+Keep the hands inside your scarf or outer cloth.|ہاتھ دوپٹے یا چادر کے اندر رکھیں۔|Haath dupatte ya chadar ke andar rakhein.
+Say Allahu Akbar quietly as you raise them. The prayer has now begun.|ہاتھ اٹھاتے ہوئے آہستہ اللہ اکبر کہیں۔ نماز شروع ہو گئی۔|Haath uthate hue aahista Allahu Akbar kahein. Namaz shuru ho gayi.
+Place the hands on the chest|ہاتھ سینے پر رکھیں|Haath seene par rakhein
+Place the hands on the chest.|ہاتھ سینے پر رکھیں۔|Haath seene par rakhein.
+Keep the arms close to the body and stand calmly, feet together.|بازو جسم سے ملا کر رکھیں اور پاؤں ملا کر سکون سے کھڑی رہیں۔|Baazu jism se mila kar rakhein aur paaon mila kar sukoon se khari rahein.
+Women recite quietly in every prayer, never aloud.|عورتیں ہر نماز میں آہستہ پڑھیں، کبھی بلند آواز سے نہیں۔|Aurtein har namaz mein aahista parhein, kabhi buland aawaz se nahi.
+If praying behind a mahram imam, recite only Sana, then stay silent.|اگر محرم امام کے پیچھے نماز ہو تو صرف ثنا پڑھیں، پھر خاموش رہیں۔|Agar mehram imam ke peechhe namaz ho to sirf Sana parhein, phir khamosh rahein.
+Say Allahu Akbar and bow only as far as needed for the hands to reach the knees. The back is not made fully flat.|اللہ اکبر کہہ کر صرف اتنا جھکیں کہ ہاتھ گھٹنوں تک پہنچ جائیں۔ کمر پوری سیدھی نہ کریں۔|Allahu Akbar keh kar sirf itna jhukein ke haath ghutnon tak pahunch jayein. Kamar poori seedhi na karein.
+Keep the fingers together and rest them on the knees.|انگلیاں ملا کر گھٹنوں پر رکھیں۔|Ungliyan mila kar ghutnon par rakhein.
+Keep the knees slightly bent, ankles together and arms close to the sides.|گھٹنے ذرا خم رکھیں، ٹخنے ملے ہوئے اور بازو پہلوؤں کے قریب ہوں۔|Ghutne zara kham rakhein, takhne mile hue aur baazu pehluon ke qareeb hon.
+Say Allahu Akbar and go down. A woman may lower her chest from the start.|اللہ اکبر کہہ کر نیچے جائیں۔ عورت شروع ہی سے سینہ جھکا سکتی ہے۔|Allahu Akbar keh kar neeche jayein. Aurat shuru hi se seena jhuka sakti hai.
+Do not keep the feet upright: lay them out to the right, toes towards the qibla.|پاؤں کھڑے نہ رکھیں: انہیں دائیں طرف نکال دیں، انگلیاں قبلے کی طرف۔|Paaon khare na rakhein: unhein daayein taraf nikaal dein, ungliyan qible ki taraf.
+Stay low and close: stomach against the thighs, arms against the sides.|خوب سمٹ کر اور نیچی رہیں: پیٹ رانوں سے اور بازو پہلوؤں سے ملے ہوں۔|Khoob simat kar aur neechi rahein: pet raanon se aur baazu pehluon se mile hon.
+Rest the forearms and elbows on the floor. Keep the fingers together, pointing to the qibla, with the face between the hands.|بازو اور کہنیاں زمین پر بچھا دیں۔ انگلیاں ملی ہوئی قبلہ رخ ہوں اور چہرہ ہاتھوں کے درمیان۔|Baazu aur kohniyan zameen par bichha dein. Ungliyan mili hui qibla rukh hon aur chehra haathon ke darmiyan.
+Sit on the left hip with both feet out to the right, the right shin over the left.|بائیں کولہے پر بیٹھیں اور دونوں پاؤں دائیں طرف نکالیں، دائیں پنڈلی بائیں کے اوپر ہو۔|Baayein koolhe par baithein aur dono paaon daayein taraf nikaalein, daayein pindli baayein ke oopar ho.
+Rest the hands on the thighs with fingers together.|ہاتھ رانوں پر رکھیں، انگلیاں ملی ہوئی ہوں۔|Haath raanon par rakhein, ungliyan mili hui hon.
+Stand up for the next rak’ah saying Allahu Akbar, without leaning on the hands unless you need to.|اللہ اکبر کہتے ہوئے اگلی رکعت کے لیے کھڑی ہوں، بلا ضرورت ہاتھوں کا سہارا نہ لیں۔|Allahu Akbar kehte hue agli rakat ke liye khari hon, bila zaroorat haathon ka sahara na lein.
+Place the hands on the chest again. Do not repeat Sana or Ta’awwudh.|دوبارہ ہاتھ سینے پر رکھیں۔ ثنا اور تعوذ دوبارہ نہ پڑھیں۔|Dobara haath seene par rakhein. Sana aur Ta’awwuz dobara na parhein.
+Recite Bismillah, Al-Fatiha and another surah quietly.|بسم اللہ، سورۂ فاتحہ اور کوئی سورت آہستہ پڑھیں۔|Bismillah, Surah Fatiha aur koi surat aahista parhein.
+Sit on the left hip with both feet out to the right.|بائیں کولہے پر بیٹھیں اور دونوں پاؤں دائیں طرف نکالیں۔|Baayein koolhe par baithein aur dono paaon daayein taraf nikaalein.
+Then raise the hands to shoulder height saying Allahu Akbar, place them on the chest again, and recite Dua Qunoot quietly.|پھر اللہ اکبر کہتے ہوئے ہاتھ کندھوں تک اٹھائیں، دوبارہ سینے پر رکھیں، اور آہستہ دعائے قنوت پڑھیں۔|Phir Allahu Akbar kehte hue haath kandhon tak uthayein, dobara seene par rakhein, aur aahista Dua-e-Qunoot parhein.
+2 sunnah, 2 fard|2 سنت، 2 فرض|2 sunnat, 2 farz
+Zuhr|ظہر|Zuhr
+4 sunnah, 4 fard, 2 sunnah, 2 nafl|4 سنت، 4 فرض، 2 سنت، 2 نفل|4 sunnat, 4 farz, 2 sunnat, 2 nafl
+4 sunnah (optional), 4 fard|4 سنت (اختیاری)، 4 فرض|4 sunnat (ikhtiyari), 4 farz
+3 fard, 2 sunnah, 2 nafl|3 فرض، 2 سنت، 2 نفل|3 farz, 2 sunnat, 2 nafl
+4 sunnah (optional), 4 fard, 2 sunnah, 2 nafl, 3 witr, 2 nafl|4 سنت (اختیاری)، 4 فرض، 2 سنت، 2 نفل، 3 وتر، 2 نفل|4 sunnat (ikhtiyari), 4 farz, 2 sunnat, 2 nafl, 3 witr, 2 nafl
+quietly|آہستہ|aahista
+3 times|3 بار|3 baar
+while rising|اٹھتے ہوئے|uthte hue
+once upright|سیدھے ہو کر|seedhe ho kar
+optional|اختیاری|ikhtiyari
+right, then left|دائیں، پھر بائیں|daayein, phir baayein
+Allah is the Greatest.|اللہ سب سے بڑا ہے۔|Allah sab se bara hai.
+Glory be to You, O Allah, and praise. Blessed is Your name, exalted is Your majesty, and there is no god but You.|اے اللہ! تو پاک ہے اور تیری ہی تعریف ہے، تیرا نام برکت والا ہے، تیری شان بلند ہے، اور تیرے سوا کوئی معبود نہیں۔|Aye Allah! Tu paak hai aur teri hi tareef hai, tera naam barkat wala hai, teri shaan buland hai, aur tere siwa koi mabood nahi.
+I seek refuge in Allah from the rejected Shaitan.|میں شیطان مردود سے اللہ کی پناہ مانگتا ہوں۔|Main shaitan mardood se Allah ki panah maangta hoon.
+In the name of Allah, the Most Merciful, the Especially Merciful.|اللہ کے نام سے جو بڑا مہربان، نہایت رحم والا ہے۔|Allah ke naam se jo bara meharban, nihayat rahm wala hai.
+All praise is for Allah, Lord of all worlds, the Most Merciful, the Especially Merciful, Master of the Day of Judgment. You alone we worship and You alone we ask for help. Guide us on the straight path, the path of those You have blessed, not of those who earned anger, nor of those who went astray.|سب تعریفیں اللہ کے لیے ہیں جو تمام جہانوں کا رب ہے۔ بڑا مہربان، نہایت رحم والا۔ بدلے کے دن کا مالک۔ ہم تیری ہی عبادت کرتے ہیں اور تجھ ہی سے مدد مانگتے ہیں۔ ہمیں سیدھا راستہ دکھا۔ ان لوگوں کا راستہ جن پر تو نے انعام کیا، نہ ان کا جن پر غضب ہوا اور نہ گمراہوں کا۔|Sab tareefein Allah ke liye hain jo tamam jahanon ka Rab hai. Bara meharban, nihayat rahm wala. Badle ke din ka maalik. Hum teri hi ibadat karte hain aur tujh hi se madad maangte hain. Humein seedha raasta dikha. Un logon ka raasta jin par tu ne in’am kiya, na un ka jin par ghazab hua aur na gumrahon ka.
+O Allah, accept.|اے اللہ! قبول فرما۔|Aye Allah! Qubool farma.
+Say: He is Allah, the One. Allah, on whom all depend. He has no child, nor was He born. And there is none equal to Him.|کہہ دو: وہ اللہ ایک ہے۔ اللہ بے نیاز ہے۔ نہ اس کی کوئی اولاد ہے اور نہ وہ کسی کی اولاد ہے۔ اور کوئی اس کے برابر نہیں۔|Keh do: woh Allah ek hai. Allah be-niyaz hai. Na us ki koi aulad hai aur na woh kisi ki aulad hai. Aur koi us ke barabar nahi.
+Glory be to my Lord, the Most Great.|پاک ہے میرا رب جو عظمت والا ہے۔|Paak hai mera Rab jo azmat wala hai.
+Allah hears the one who praises Him.|اللہ نے اس کی سن لی جس نے اس کی تعریف کی۔|Allah ne us ki sun li jis ne us ki tareef ki.
+Our Lord, all praise is Yours.|اے ہمارے رب! تمام تعریف تیرے ہی لیے ہے۔|Aye hamare Rab! Tamam tareef tere hi liye hai.
+Glory be to my Lord, the Most High.|پاک ہے میرا رب جو سب سے بلند ہے۔|Paak hai mera Rab jo sab se buland hai.
+O Allah, forgive me.|اے اللہ! مجھے بخش دے۔|Aye Allah! Mujhe bakhsh de.
+All worship by word, body and wealth is for Allah. Peace be upon you, O Prophet, and Allah’s mercy and blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no god but Allah, and I bear witness that Muhammad is His servant and Messenger.|تمام زبانی، بدنی اور مالی عبادتیں اللہ کے لیے ہیں۔ اے نبی! آپ پر سلام ہو اور اللہ کی رحمت اور برکتیں۔ ہم پر اور اللہ کے نیک بندوں پر سلام ہو۔ میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں، اور گواہی دیتا ہوں کہ محمد (صلی اللہ علیہ وسلم) اس کے بندے اور رسول ہیں۔|Tamam zabani, badani aur maali ibadatein Allah ke liye hain. Aye Nabi! Aap par salam ho aur Allah ki rehmat aur barkatein. Hum par aur Allah ke nek bandon par salam ho. Main gawahi deta hoon ke Allah ke siwa koi mabood nahi, aur gawahi deta hoon ke Muhammad (sallallahu alaihi wasallam) us ke bande aur Rasool hain.
+O Allah, send mercy on Muhammad and his family as You did on Ibrahim and his family; You are Praiseworthy, Glorious. O Allah, bless Muhammad and his family as You blessed Ibrahim and his family; You are Praiseworthy, Glorious.|اے اللہ! محمد اور ان کی آل پر رحمت نازل فرما جیسے تو نے ابراہیم اور ان کی آل پر نازل فرمائی، بے شک تو تعریف والا، بزرگی والا ہے۔ اے اللہ! محمد اور ان کی آل پر برکت نازل فرما جیسے تو نے ابراہیم اور ان کی آل پر برکت نازل فرمائی، بے شک تو تعریف والا، بزرگی والا ہے۔|Aye Allah! Muhammad aur un ki aal par rehmat nazil farma jaise tu ne Ibrahim aur un ki aal par nazil farmayi, beshak tu tareef wala, buzurgi wala hai. Aye Allah! Muhammad aur un ki aal par barkat nazil farma jaise tu ne Ibrahim aur un ki aal par barkat nazil farmayi, beshak tu tareef wala, buzurgi wala hai.
+O Allah, I have wronged myself greatly, and no one forgives sins but You. So forgive me with forgiveness from You and have mercy on me. You are the Forgiving, the Merciful.|اے اللہ! میں نے اپنی جان پر بہت ظلم کیا، اور تیرے سوا کوئی گناہ معاف نہیں کر سکتا، پس اپنی طرف سے مجھے بخش دے اور مجھ پر رحم فرما، بے شک تو ہی بخشنے والا، رحم کرنے والا ہے۔|Aye Allah! Main ne apni jaan par bohat zulm kiya, aur tere siwa koi gunah maaf nahi kar sakta, pas apni taraf se mujhe bakhsh de aur mujh par rahm farma, beshak tu hi bakhshne wala, rahm karne wala hai.
+Peace and the mercy of Allah be upon you.|تم پر سلامتی اور اللہ کی رحمت ہو۔|Tum par salamti aur Allah ki rehmat ho.
+O Allah, we seek Your help and forgiveness, we believe in You, rely on You and praise You with all good. We thank You and are not ungrateful, and we leave whoever disobeys You. O Allah, You alone we worship; for You we pray and prostrate; to You we hasten. We hope for Your mercy and fear Your punishment, which surely reaches those who deny.|اے اللہ! ہم تجھ سے مدد اور بخشش مانگتے ہیں، تجھ پر ایمان لاتے اور بھروسا کرتے ہیں، تیری اچھی تعریف کرتے ہیں، تیرا شکر کرتے ہیں، ناشکری نہیں کرتے، اور جو تیری نافرمانی کرے اسے چھوڑتے ہیں۔ اے اللہ! ہم تیری ہی عبادت کرتے ہیں، تیرے ہی لیے نماز پڑھتے اور سجدہ کرتے ہیں، تیری ہی طرف دوڑتے ہیں، تیری رحمت کی امید رکھتے اور تیرے عذاب سے ڈرتے ہیں، بے شک تیرا عذاب کافروں کو پہنچنے والا ہے۔|Aye Allah! Hum tujh se madad aur bakhshish maangte hain, tujh par iman laate aur bharosa karte hain, teri achhi tareef karte hain, tera shukr karte hain, nashukri nahi karte, aur jo teri nafarmani kare use chhorte hain. Aye Allah! Hum teri hi ibadat karte hain, tere hi liye namaz parhte aur sajda karte hain, teri hi taraf daurte hain, teri rehmat ki umeed rakhte aur tere azab se darte hain, beshak tera azab kafiron ko pahunchne wala hai.
+How to Pray in your language|نماز کا طریقہ آپ کی زبان میں|Namaz ka tareeqa aap ki zaban mein
+The men’s and women’s prayer guides are now in Urdu and Roman Urdu too.|مردوں اور عورتوں کی نماز کا طریقہ اب اردو اور رومن اردو میں بھی ہے۔|Mardon aur aurton ki namaz ka tareeqa ab Urdu aur Roman Urdu mein bhi hai.
 `;

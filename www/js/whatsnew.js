@@ -10,7 +10,8 @@ const WN=[
   {v:38,i:'🛡',t:'Sin Tracker',d:'Clean Streak is now Sin Tracker: a separate count for each sin, with tips, reasons and a PIN lock.',go:'sin'},
   {v:40,i:'🔖',t:'Continue reading',d:'Open the Quran again and the app asks if you want to continue from your last verse or mushaf page.',go:'quran'},
   {v:42,i:'⬇',t:'Offline recitation',d:'Open a surah and tap Offline to save its recitation and listen without internet.',go:'reciter'},
-  {v:44,i:'🌐',t:'App language',d:'Now choose the app’s language in Settings: English, Urdu or Roman Urdu.',go:'settings'}
+  {v:44,i:'🌐',t:'App language',d:'Now choose the app’s language in Settings: English, Urdu or Roman Urdu.',go:'settings'},
+  {v:45,i:'🕌',t:'How to Pray in your language',d:'The men’s and women’s prayer guides are now in Urdu and Roman Urdu too.',go:'namaz'}
 ];
 const WG=[
   {i:'📖',t:'Read the Quran',d:'Read verse by verse with translation, or open the 15-line mushaf.',go:'quran'},

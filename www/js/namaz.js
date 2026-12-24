@@ -150,7 +150,8 @@ const NZ_W=NZ_M.map((x,i)=>({...x,...NZ_WD[i]}));
 const NZ_RAK=[['Fajr','2 sunnah, 2 fard'],['Zuhr','4 sunnah, 4 fard, 2 sunnah, 2 nafl'],['Asr','4 sunnah (optional), 4 fard'],['Maghrib','3 fard, 2 sunnah, 2 nafl'],['Isha','4 sunnah (optional), 4 fard, 2 sunnah, 2 nafl, 3 witr, 2 nafl']];
 
 /* ----- screens ----- */
-function nzSay(k){const x=NZ_R[k];return `<div class="nzr"><p class="dua-ar" lang="ar" dir="rtl">${x.a}</p><p class="dua-l">${x.l}</p><p>${x.e}</p><p class="dua-u" lang="ur" dir="rtl">${x.u}</p></div>`}
+/* the meaning follows the app language: English shows English and Urdu; Urdu and Roman Urdu show only their own */
+function nzSay(k){const x=NZ_R[k],say=x.l.replace(/\((.*?)\)/,(m,w)=>'('+T(w)+')');return `<div class="nzr"><p class="dua-ar" lang="ar" dir="rtl">${x.a}</p><p class="dua-l" dir="ltr">${say}</p>${LANG==='ur'?'':`<p>${x.e}</p>`}${LANG==='rom'?'':`<p class="dua-u" lang="ur" dir="rtl">${x.u}</p>`}</div>`}
 const nzSet=()=>nzG==='f'?[NZ_W,NZ_FW]:[NZ_M,NZ_FIG];
 function nzPick(){return `<p class="sub">Choose whose prayer you want to learn.</p><div class="nzg">
   <button class="card nzc" data-nzg="m">${NZ_FIG.tied()}<b>Men</b><small>Step by step, Hanafi (Deobandi)</small></button>
