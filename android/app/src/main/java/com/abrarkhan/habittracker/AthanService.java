@@ -5,23 +5,33 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.res.AssetFileDescriptor;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
+import android.media.VolumeProvider;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
 import android.os.Build;
 import android.os.IBinder;
 import android.os.PowerManager;
+import android.os.SystemClock;
 import androidx.core.app.NotificationCompat;
 
-/** Plays the full athan with a notification that has a Stop button. */
+/** Plays the full athan. The Stop button, the volume buttons and the power button all stop it. */
 public class AthanService extends Service {
 
     private static final String STOP = "stop";
     private static final int ID = 7001;
     private MediaPlayer player;
+    private MediaSession session;
+    private BroadcastReceiver screen;
+    private PowerManager.WakeLock screenLock;
+    private long startedAt;
     private String title = "", body = "";
     private final AudioManager.OnAudioFocusChangeListener focus = change -> { };
 
@@ -61,11 +71,49 @@ public class AthanService extends Service {
             player.setOnCompletionListener(p -> finish());
             player.prepare();
             player.start();
+            watchButtons();
         } catch (Exception e) {
             android.util.Log.e("Athan", "cannot play", e);
             finish();
         }
         return START_NOT_STICKY;
+    }
+
+    /** Lets the phone's own buttons stop the athan. */
+    private void watchButtons() {
+        // volume buttons: Android sends them to the playing media session, also on the lock screen
+        session = new MediaSession(this, "athan");
+        session.setCallback(new MediaSession.Callback() {
+            @Override public void onPause() { finish(); }
+            @Override public void onStop() { finish(); }
+        });
+        session.setPlaybackToRemote(new VolumeProvider(VolumeProvider.VOLUME_CONTROL_RELATIVE, 100, 50) {
+            @Override public void onAdjustVolume(int direction) {
+                if (direction != 0) finish(); // 0 is the button being let go
+            }
+        });
+        session.setPlaybackState(new PlaybackState.Builder()
+            .setActions(PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_STOP)
+            .setState(PlaybackState.STATE_PLAYING, 0, 1f).build());
+        session.setActive(true);
+
+        // power button: apps only hear that the screen went on or off
+        startedAt = SystemClock.elapsedRealtime();
+        screen = new BroadcastReceiver() {
+            @Override public void onReceive(Context c, Intent i) {
+                // the athan notification itself may light up the screen in the first moments
+                if (Intent.ACTION_SCREEN_ON.equals(i.getAction()) && SystemClock.elapsedRealtime() - startedAt < 3000) return;
+                finish();
+            }
+        };
+        IntentFilter f = new IntentFilter(Intent.ACTION_SCREEN_OFF);
+        f.addAction(Intent.ACTION_SCREEN_ON);
+        registerReceiver(screen, f);
+        // stops the screen timing out during the athan, so "screen off" means the button was pressed.
+        // It does not switch on a screen that is off.
+        screenLock = ((PowerManager) getSystemService(POWER_SERVICE))
+            .newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK, "azan:screen");
+        screenLock.acquire(10 * 60 * 1000L);
     }
 
     private Notification note(boolean playing) {
@@ -109,6 +157,18 @@ public class AthanService extends Service {
         if (player != null) {
             player.release();
             player = null;
+        }
+        if (session != null) {
+            session.release();
+            session = null;
+        }
+        if (screen != null) {
+            unregisterReceiver(screen);
+            screen = null;
+        }
+        if (screenLock != null) {
+            if (screenLock.isHeld()) screenLock.release();
+            screenLock = null;
         }
     }
 

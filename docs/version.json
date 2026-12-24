@@ -1,8 +1,8 @@
 {
-  "versionCode": 45,
-  "versionName": "1.16.0",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=45",
+  "versionCode": 46,
+  "versionName": "1.16.1",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=46",
   "notes": [
-    "New: How to Pray guides for men and women in Urdu and Roman Urdu"
+    "New: while the athan is playing, press a volume button or the power button to stop it."
   ]
 }

@@ -11,7 +11,8 @@ const WN=[
   {v:40,i:'🔖',t:'Continue reading',d:'Open the Quran again and the app asks if you want to continue from your last verse or mushaf page.',go:'quran'},
   {v:42,i:'⬇',t:'Offline recitation',d:'Open a surah and tap Offline to save its recitation and listen without internet.',go:'reciter'},
   {v:44,i:'🌐',t:'App language',d:'Now choose the app’s language in Settings: English, Urdu or Roman Urdu.',go:'settings'},
-  {v:45,i:'🕌',t:'How to Pray in your language',d:'The men’s and women’s prayer guides are now in Urdu and Roman Urdu too.',go:'namaz'}
+  {v:45,i:'🕌',t:'How to Pray in your language',d:'The men’s and women’s prayer guides are now in Urdu and Roman Urdu too.',go:'namaz'},
+  {v:46,i:'🔇',t:'Stop the athan with a button',d:'While the athan is playing, press a volume button or the power button to stop it.',go:'settings'}
 ];
 const WG=[
   {i:'📖',t:'Read the Quran',d:'Read verse by verse with translation, or open the 15-line mushaf.',go:'quran'},

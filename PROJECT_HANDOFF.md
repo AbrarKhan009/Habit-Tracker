@@ -13,7 +13,8 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 **This section is the truth. Everything below it is older history and may be out of date.**
 
 ### Where things stand
-- Published: **1.16.0 (versionCode 45)**. The live `version.json` is in `docs/`. The next release needs code 46 or higher.
+- Published: **1.16.1 (versionCode 46)**. The live `version.json` is in `docs/`. The next release needs code 47 or higher.
+- 1.16.1: volume and power buttons stop the athan (`AthanService.watchButtons`). Button behaviour on a phone has not been confirmed here.
 - Branch `main`; work is committed there and GitHub Pages serves `docs/`.
 - App name "Azan: Prayer Times & Dua" (icon label "Azan"). Package id, repo name and APK file name are still the old ones on purpose, so updates keep working.
 
