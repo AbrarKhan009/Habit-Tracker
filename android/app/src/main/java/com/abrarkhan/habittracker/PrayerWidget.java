@@ -43,9 +43,9 @@ public class PrayerWidget extends AppWidgetProvider {
                     long s = p.getLong("s"), e = p.getLong("e");
                     if (now >= s && now < e) {
                         found = true;
-                        l1 = p.getString("n") + " time now";
-                        if (p.optBoolean("d")) { l2 = "Prayed ✓  ·  ends " + p.getString("eh"); }
-                        else { l2 = "Becomes qaza at " + p.getString("eh"); urgent = e - now < 30 * 60000L; }
+                        l1 = text(o, "now", "{} time now", p.getString("n"));
+                        if (p.optBoolean("d")) { l2 = text(o, "prayed", "Prayed ✓  ·  ends {}", p.getString("eh")); }
+                        else { l2 = text(o, "qaza", "Becomes qaza at {}", p.getString("eh")); urgent = e - now < 30 * 60000L; }
                         next = e;
                         break;
                     }
@@ -54,11 +54,11 @@ public class PrayerWidget extends AppWidgetProvider {
                     for (int i = 0; i < w.length(); i++) {
                         JSONObject p = w.getJSONObject(i);
                         long s = p.getLong("s");
-                        if (s > now) { l1 = "Next: " + p.getString("n") + " at " + p.getString("sh"); l2 = "No prayer time right now"; next = s; found = true; break; }
+                        if (s > now) { l1 = text(o, "next", "Next: {} at {}", p.getString("n"), p.getString("sh")); l2 = text(o, "none", "No prayer time right now"); next = s; found = true; break; }
                     }
                 }
-                if (!found) { l1 = "Open Azan"; l2 = "to refresh prayer times"; }
-                l3 = "Qaza " + o.optInt("q") + "   ·   Goals " + o.optString("g") + "   ·   Exercise " + o.optString("x");
+                if (!found) { l1 = text(o, "open", "Open Azan"); l2 = text(o, "refresh", "to refresh prayer times"); }
+                l3 = text(o, "q", "Qaza") + " " + o.optInt("q") + "   ·   " + text(o, "g", "Goals") + " " + o.optString("g") + "   ·   " + text(o, "x", "Exercise") + " " + o.optString("x");
             }
         } catch (Exception ignored) { }
 
@@ -84,5 +84,13 @@ public class PrayerWidget extends AppWidgetProvider {
                 else am.setExactAndAllowWhileIdle(AlarmManager.RTC, at, pi);
             } catch (SecurityException se) { am.set(AlarmManager.RTC, at, pi); }
         }
+    }
+
+    /** A widget line in the app's language (sent by the app), with {} filled in order. */
+    private static String text(JSONObject o, String key, String fallback, String... values) {
+        JSONObject l = o.optJSONObject("L");
+        String s = l == null ? fallback : l.optString(key, fallback);
+        for (String v : values) s = s.replaceFirst("\\{\\}", java.util.regex.Matcher.quoteReplacement(v));
+        return s;
     }
 }

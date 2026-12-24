@@ -31,12 +31,13 @@ async function schedOnce(){try{
     if(R.ex&&!xDay(k)){const at=atTime(k,R.ex);add(b+60,at,'Exercise time','Warm-up, push-ups, squats, plank — 4 exercises count the day.','ex');if(R.nudge)add(b+61,at+2*36e5,'Exercise still not done','Even one set of 10 push-ups counts. Go!','ex')}
     if(R.ev)add(b+70,atTime(k,R.ev),'Evening check-in','Mark today’s prayers, streak, goals and exercise.','today');
     if(parse(k).getDay()===0&&!(S.rev[wkStart(k)]||{}).at)add(b+80,atTime(k,'20:00'),'Weekly review (2 min)','What went well, what you delayed, and one focus for next week.','goals')}
+  for(const n of [...L,...AL]){n.title=T(n.title);n.body=T(n.body)}
   if(ATP)await ATP.schedule({items:AL});
   if(L.length)await LN.schedule({notifications:L});
 }catch(e){console.error('schedule',e)}}
 async function testNotif(){if(!LN){toast('Notifications work only in the Android app');return}
   try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();if(p.display!=='granted'){toast('Notifications are blocked — allow them in phone settings');return}
-  await LN.schedule({notifications:[{id:999,title:'Test reminder ✓',body:'Reminders are working, InshaAllah.',schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},channelId:'reminders',smallIcon:'ic_stat_notify',iconColor:'#d9a441'}]});toast('Test reminder in 5 seconds')}catch(e){toast('Could not schedule: '+e.message)}}
+  await LN.schedule({notifications:[{id:999,title:T('Test reminder ✓'),body:T('Reminders are working, InshaAllah.'),schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},channelId:'reminders',smallIcon:'ic_stat_notify',iconColor:'#d9a441'}]});toast('Test reminder in 5 seconds')}catch(e){toast('Could not schedule: '+e.message)}}
 if(CAP){(async()=>{try{
   await LN.createChannel({id:'reminders',name:'Reminders',description:'Prayer and habit reminders',importance:5,visibility:1,vibration:true});
   await LN.createChannel({id:'beep',name:'Beep prayer alerts',description:'Prayer alerts with a short beep',importance:5,visibility:1,vibration:true,sound:'beep.wav'});

@@ -612,3 +612,5 @@ Send the APK to the phone (Drive, WhatsApp to self, USB) and tap Install. Or use
 - Sin Tracker (was Clean Streak), 1.14.0: www/js/sintracker.js. First tracker keeps S.sd/rt/sx/sn; extras in S.tr; PIN hash in localStorage 'sinpin' (per phone). Show nothing about it outside its own screen; public wording stays as in the rules. Alim to check tips, verses, duas.
 - 1.14.4: surah recitation can be saved for offline use (Recitations.java + QuranPlugin, files/recitation/<reciter>/SSSAAA.mp3); QuranService plays the saved file when present. Verse play now continues to the end of the surah.
 - 1.14.5 / 43 PUBLISHED on 2026-12-24 (includes everything from 1.12.8 to 1.14.5; the 'preview only' and 'not published' notes above are history). Alim check of the namaz, tafsir, translation, topics and tracker texts is still pending.
+- 1.15.0 (test): app language English/Urdu/Roman Urdu (www/js/i18n.js translates on-screen text using www/lang/strings.js, one `English|Urdu|Roman` line per text; add a line for every new UI text). Long guides (How to Pray), Sin Tracker steps/quotes partly, dua meanings stay English.
+- 1.15.0 / 44 PUBLISHED on 2026-12-24.

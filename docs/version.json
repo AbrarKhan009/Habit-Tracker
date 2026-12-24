@@ -1,13 +1,9 @@
 {
-  "versionCode": 43,
-  "versionName": "1.14.5",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=43",
+  "versionCode": 44,
+  "versionName": "1.15.0",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=44",
   "notes": [
-    "New: How to Pray guides for men and women",
-    "New: Urdu tafsir, Mufti Taqi Usmani's translation as a choice, Paras and Topics",
-    "New: save a surah's recitation and listen offline; continue reading where you left off",
-    "The private clean streak for quitting a habit has its own screen, with an optional lock",
-    "New colours, a What's New list and a welcome guide",
-    "Fixed: recitation continues verse by verse with the playing verse in view, plus layout and phone button fixes"
+    "New: use the app in English, Urdu or Roman Urdu (Settings \u2192 Language)",
+    "Missed prayers now read \u201cQaza ho gayi\u201d in Roman Urdu and \u00ab\u0642\u0636\u0627 \u06c1\u0648 \u06af\u0626\u06cc\u00bb in Urdu"
   ]
 }

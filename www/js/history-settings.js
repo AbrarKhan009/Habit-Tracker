@@ -15,6 +15,7 @@ function vHistory(){
 function vSettings(){
   return `<p class="sub">Account, prayer times, reminders and backups.</p>
   ${accCard()}
+  <div class="card"><h3>Language</h3>${langSeg()}</div>
   <div class="card"><h3>Theme</h3><div class="seg thm">${[['light','☀️ Light'],['dark','🌙 Dark'],['auto','📱 Phone']].map(([k,l])=>`<button class="${(S.theme||'light')===k?'on':''}" data-theme="${k}" aria-pressed="${(S.theme||'light')===k}">${l}</button>`).join('')}</div></div>
   <div class="card"><h3>Prayer times</h3><p>Times are calculated on the phone from your location.</p>${citySel()}<button class="btn ghost" style="width:100%;margin-top:8px" data-geo>📍 Use my location (GPS)</button>
   

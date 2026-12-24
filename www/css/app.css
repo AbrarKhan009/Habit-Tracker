@@ -382,3 +382,12 @@ table.wk{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}.wk t
 .qrcl>*{flex:none}body:has(.modal) .wnp{display:none}
 /* another screen also has a .qt class: keep the surah, para and topic rows left-aligned and compact */
 .qrow .qt{text-align:left;font-size:16px;font-weight:400;margin:0;line-height:1.4}
+/* app language */
+.lng{margin:10px 0}
+html[dir=rtl] body{font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',system-ui,sans-serif;line-height:1.7}
+html[dir=rtl] .qrow,html[dir=rtl] .tbi,html[dir=rtl] .qrow .qt,html[dir=rtl] .qrcl button{text-align:right}
+html[dir=rtl] [lang=ar],html[dir=rtl] .ar,html[dir=rtl] .dua-ar{direction:rtl}
+html[dir=rtl] .qtr:not(.ur),html[dir=rtl] .dua-l,html[dir=rtl] .en{direction:ltr;text-align:left}
+html[dir=rtl] .ticker{direction:ltr}
+/* the longer Urdu and Roman Urdu buttons still fit beside Maghrib */
+html:not([lang=en]) .row.cmp button{font-size:13px;padding-left:7px;padding-right:7px;gap:3px}

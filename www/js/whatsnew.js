@@ -9,7 +9,8 @@ const WN=[
   {v:36,i:'🗂',t:'Paras and Topics',d:'Jump to any of the 30 paras, or search the Quran by topic.',go:'quran'},
   {v:38,i:'🛡',t:'Sin Tracker',d:'Clean Streak is now Sin Tracker: a separate count for each sin, with tips, reasons and a PIN lock.',go:'sin'},
   {v:40,i:'🔖',t:'Continue reading',d:'Open the Quran again and the app asks if you want to continue from your last verse or mushaf page.',go:'quran'},
-  {v:42,i:'⬇',t:'Offline recitation',d:'Open a surah and tap Offline to save its recitation and listen without internet.',go:'reciter'}
+  {v:42,i:'⬇',t:'Offline recitation',d:'Open a surah and tap Offline to save its recitation and listen without internet.',go:'reciter'},
+  {v:44,i:'🌐',t:'App language',d:'Now choose the app’s language in Settings: English, Urdu or Roman Urdu.',go:'settings'}
 ];
 const WG=[
   {i:'📖',t:'Read the Quran',d:'Read verse by verse with translation, or open the 15-line mushaf.',go:'quran'},
@@ -43,7 +44,7 @@ function wnBack(){if(!wnRet)return false;const g=wnRet==='guide';wnForget();if(g
 /* choosing a tab at the bottom means the user has moved on */
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tabs button'))wnForget()},true);
 function wnGo(k){
-  if(k==='namaz'||k==='duas'||k==='sin')go(k);
+  if(k==='namaz'||k==='duas'||k==='sin'||k==='settings')go(k);
   else if(k==='period'){go('settings');const e=document.querySelector('[data-mnshow]');e&&e.scrollIntoView({block:'center'})}
   else if(k==='quran')go('quran');
   else{S.qn.s.mv=false;go('quran');qOpen('1:1');toast(k==='tafsir'?'Tap “Tafsir” on a verse':'Tap 🎙 to choose a reciter')}}

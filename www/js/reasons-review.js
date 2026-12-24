@@ -39,6 +39,6 @@ function vReview(){const ws=wkStart(today()),s=weekStats(ws),r=S.rev[ws]||{},end
 const WB=CAP?capacitorExports.registerPlugin('WidgetBridge'):null;
 /* ---------- home-screen widget data ---------- */
 let wT;function widgetPush(){if(!WB||!window.__pref||!hasLoc())return;clearTimeout(wT);wT=setTimeout(async()=>{try{
-  const t=today(),win=[];[t,addDays(t,1)].forEach(k=>{const W=windows(k);P.filter(p=>p.k!=='witr').forEach(p=>{const w=W[p.k];win.push({n:p.n,s:Math.round(w[0]),e:Math.round(w[1]),sh:fmtH(w[2]),eh:fmtH(w[3]),d:st(k,p.i)==='p'})})});
+  const t=today(),win=[];[t,addDays(t,1)].forEach(k=>{const W=windows(k);P.filter(p=>p.k!=='witr').forEach(p=>{const w=W[p.k];win.push({n:T(p.n),s:Math.round(w[0]),e:Math.round(w[1]),sh:fmtH(w[2]),eh:fmtH(w[3]),d:st(k,p.i)==='p'})})});
   win.sort((a,b)=>a.s-b.s);
-  await window.__pref.set({key:'widget',value:JSON.stringify({q:totalPending(),g:`${S.hab.filter(h=>isDone(t,h.id)).length}/${S.hab.length}`,x:`${xDone(t)}/${NX}`,win})});await WB.refresh()}catch(e){console.error('widget',e)}},600)}
+  await window.__pref.set({key:'widget',value:JSON.stringify({q:totalPending(),g:`${S.hab.filter(h=>isDone(t,h.id)).length}/${S.hab.length}`,x:`${xDone(t)}/${NX}`,win,L:Object.fromEntries(Object.entries({now:'{} time now',prayed:'Prayed ✓ · ends {}',qaza:'Becomes qaza at {}',next:'Next: {} at {}',none:'No prayer time right now',q:'Qaza',g:'Goals',x:'Exercise',open:'Open Azan',refresh:'to refresh prayer times'}).map(([k,v])=>[k,T(v)]))})});await WB.refresh()}catch(e){console.error('widget',e)}},600)}
