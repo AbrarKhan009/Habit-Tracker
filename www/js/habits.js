@@ -13,37 +13,38 @@ const Q=[
  ['Whoever cannot marry yet should fast, for fasting is a shield for him.','Hadith, Bukhari & Muslim (meaning)']];
 const GOALS=[1,3,7,14,21,30,40,60,90,180,365];
 const dd=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
-const rels=()=>Object.keys(S.sd).filter(k=>S.sd[k]==='r').sort();
-function streakStart(){const r=rels();if(!r.length)return null;const l=r[r.length-1];return S.rt[l]||parse(addDays(l,1)).getTime()}
+const rels=()=>{const sd=K().sd;return Object.keys(sd).filter(k=>sd[k]==='r').sort()};
+function streakStart(){const r=rels();if(!r.length)return null;const l=r[r.length-1];return K().rt[l]||parse(addDays(l,1)).getTime()}
 function elapsed(){const s=streakStart();return s===null?null:Math.max(0,Date.now()-s)}
 function longest(){const r=rels();let best=0;for(let i=1;i<r.length;i++)best=Math.max(best,dd(r[i-1],r[i])-1);const e=elapsed();return Math.max(best,e===null?0:Math.floor(e/864e5))}
 function clockTxt(){const e=elapsed();if(e===null)return 'No slip recorded yet';const h=Math.floor(e/36e5)%24,m=Math.floor(e/6e4)%60,s=Math.floor(e/1e3)%60;return `${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s on top`}
 function cheer(d){if(d===0)return 'Today is day one. One day at a time — just win today.';if(d<3)return 'Great start. The first days are the hardest; keep going.';if(d<7)return 'Your nafs is getting weaker every day you say no.';if(d<14)return 'Over a week! Your mind is starting to reset. Don’t trade this for a moment.';if(d<30)return 'Strong. Guard your eyes and your phone — that is where most slips start.';if(d<90)return 'MashaAllah, real discipline. Keep thanking Allah for this strength.';return 'MashaAllah! This is who you are now. Stay humble and keep making dua.'}
 let urge=false,slipped=false;
-function slipCard(){const c={};let n=0,last=null;Object.keys(S.why).sort().forEach(k=>{const v=(S.why[k]||{})['s:clean'];if(v){n++;last=k;v.split(',').forEach(r=>c[r]=(c[r]||0)+1)}});
+function slipCard(){const c={};let n=0,last=null;Object.keys(S.why).sort().forEach(k=>{const v=(S.why[k]||{})[K().key];if(v){n++;last=k;v.split(',').forEach(r=>c[r]=(c[r]||0)+1)}});
   const rs=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(!n)return '';const mx=rs[0][1];
   return `<div class="card"><h3>What leads to your slips</h3><p>${n} ${n===1?'slip':'slips'} with reasons. Biggest trigger: <b>${WHYL[rs[0][0]]}</b>.</p>
   ${rs.slice(0,6).map(([r,v])=>`<div class="wb"><span>${WHYL[r]}</span><div class="bar"><i style="width:${Math.round(v*100/mx)}%"></i></div><b>${v}</b></div>`).join('')}
-  ${last?`<p style="margin:10px 0 0">Last slip: <b>${shortDay(last)}</b> — ${esc(whyLabel(S.why[last]['s:clean']))}${S.sn[last]?`<br><i>“${esc(S.sn[last])}”</i>`:''}</p>`:''}</div>`}
-function vSin(){
-  const e=elapsed(),days=e===null?0:Math.floor(e/864e5),t=today(),s=S.sd[t];
+  ${last?`<p style="margin:10px 0 0">Last slip: <b>${shortDay(last)}</b> — ${esc(whyLabel(S.why[last][K().key]))}${K().sn[last]?`<br><i>“${esc(K().sn[last])}”</i>`:''}</p>`:''}</div>`}
+function vSinOne(){
+  const{sd,sx,sn,key}=K(),info=sinInfo();
+  const e=elapsed(),days=e===null?0:Math.floor(e/864e5),t=today(),s=sd[t];
   const next=GOALS.find(g=>g>days)||days+1,prev=[0,...GOALS].filter(g=>g<=days).pop()||0,pct=Math.round((days-prev)*100/Math.max(1,next-prev));
-  const q=Q[(Math.floor(Date.now()/864e5)+days)%Q.length];
-  const month=t.slice(0,7),relM=rels().filter(k=>k.startsWith(month)).reduce((n,k)=>n+(S.sx[k]||1),0);
-  let strip='';for(let i=13;i>=0;i--){const k=addDays(t,-i),v=S.sd[k]||'',dt=parse(k);strip+=`<button class="${v}" data-sd="${k}" aria-label="${fmtDay(k)}${v==='c'?', clean':v==='r'?', slipped':''}"><span>${['Su','Mo','Tu','We','Th','Fr','Sa'][dt.getDay()]}</span><b>${dt.getDate()}</b></button>`}
+  const all=[info.q,...Q.filter((x,i)=>![5,9,10].includes(i))],q=all[(Math.floor(Date.now()/864e5)+days)%all.length];
+  const month=t.slice(0,7),relM=rels().filter(k=>k.startsWith(month)).reduce((n,k)=>n+(sx[k]||1),0);
+  let strip='';for(let i=13;i>=0;i--){const k=addDays(t,-i),v=sd[k]||'',dt=parse(k);strip+=`<button class="${v}" data-sd="${k}" aria-label="${fmtDay(k)}${v==='c'?', clean':v==='r'?', slipped':''}"><span>${['Su','Mo','Tu','We','Th','Fr','Sa'][dt.getDay()]}</span><b>${dt.getDate()}</b></button>`}
   return `<div class="streak"><div class="dn" id="sdays">${days}</div><div class="dl">${days===1?'day':'days'} clean</div><div class="clock" id="sclock">${clockTxt()}</div>
    <div class="bar"><i style="width:${pct}%"></i></div><div class="goal">Next goal: ${next} ${next===1?'day':'days'} · ${next-days} to go</div></div>
-  ${slipped?`<div class="card"><h3>A slip is not the end</h3><p style="margin:0">Make sincere tauba, do ghusl, pray, and start again right now. Allah loves those who keep coming back to Him. Your best streak of ${longest()} days still counts — you can beat it.</p></div>`:`<div class="quote"><p>${cheer(days)}</p></div>`}
-  <div class="ask"><h3>Did you stay clean today?</h3><div class="seg"><button class="p ${s==='c'?'on':''}" data-clean="c">✓ Yes, stayed clean</button><button class="m ${s==='r'?'on':''}" data-clean="r">✗ No, I slipped</button></div>${s==='r'?`<div class="cnt" style="margin-top:12px">Slips today <button class="ib" data-sx="-1" aria-label="One less slip">−</button><b>${S.sx[t]||1}</b><button class="ib" data-sx="1" aria-label="One more slip">+</button></div>`:''}</div>
+  ${slipped?`<div class="card"><h3>A slip is not the end</h3><p style="margin:0">Make sincere tawbah, pray, and start again right now.${trNow().t==='gheebah'?' If you hurt someone with your words, make du‘a for them and seek their forgiveness where you can.':''} Allah loves those who keep coming back to Him. Your best streak of ${longest()} days still counts — you can beat it.</p></div>`:`<div class="quote"><p>${cheer(days)}</p></div>`}
+  <div class="ask"><h3>Did you stay clean today?</h3><div class="seg"><button class="p ${s==='c'?'on':''}" data-clean="c">✓ Yes, stayed clean</button><button class="m ${s==='r'?'on':''}" data-clean="r">✗ No, I slipped</button></div>${s==='r'?`<div class="cnt" style="margin-top:12px">Slips today <button class="ib" data-sx="-1" aria-label="One less slip">−</button><b>${sx[t]||1}</b><button class="ib" data-sx="1" aria-label="One more slip">+</button></div>`:''}</div>
   <button class="btn ${urge?'warn':''}" style="width:100%;margin-bottom:12px" data-urge>${urge?'Close':'I’m feeling an urge right now'}</button>
-  ${urge?`<div class="card urge"><h3>Do this now — the urge passes in 10–15 minutes</h3><ol><li>Get up and leave the room. Go where other people are.</li><li>Put your phone in another room or close the app/browser.</li><li>Say: A‘ūdhu billāhi min ash-shayṭān ir-rajīm.</li><li>Make wudu with cold water and pray 2 rakat.</li><li>Do 20 push-ups or go for a fast 10-minute walk.</li><li>Remember: ${days} ${days===1?'day':'days'} of effort. Is one moment worth losing them?</li></ol></div>`:''}
+  ${urge?`<div class="card urge"><h3>Do this now — the urge passes in 10–15 minutes</h3><ol>${info.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="qar" lang="ar" dir="rtl">${info.dua}</p></div>`:''}
   <div class="quote"><p>${q[0]}</p><small>${q[1]}</small></div>
-  ${(()=>{const t=today(),k=S.sd[t]==='r'?t:Object.keys(S.sd).filter(x=>S.sd[x]==='r'&&x>=addDays(t,-6)&&!whyGet(x,'s:clean')).sort().pop();return k&&!whyGet(k,'s:clean')?`<button class="btn ghost" style="width:100%;margin-bottom:12px" data-slipwhy="${k}">Add what led to the slip${k===t?'':' on '+shortDay(k)}</button>`:''})()}
+  ${(()=>{const t=today(),k=sd[t]==='r'?t:Object.keys(sd).filter(x=>sd[x]==='r'&&x>=addDays(t,-6)&&!whyGet(x,key)).sort().pop();return k&&!whyGet(k,key)?`<button class="btn ghost" style="width:100%;margin-bottom:12px" data-slipwhy="${k}">Add what led to the slip${k===t?'':' on '+shortDay(k)}</button>`:''})()}
   ${slipCard()}
-  <div class="card">${mcal(sY,sM,'smon','Tap a day to set or change it',(k,d,fut)=>`<button class="${S.sd[k]||''} ${k===t?'today':''}" data-sd="${k}" ${fut?'disabled':''} aria-label="${fmtDay(k)}${S.sd[k]==='c'?', clean':S.sd[k]==='r'?', slipped':''}${S.sx[k]?', '+S.sx[k]+' slips':''}"><span class="d">${d}</span>${S.sx[k]?`<small class="sxn">×${S.sx[k]}</small>`:''}</button>`)}
-  ${(()=>{const pre=ymd(new Date(sY,sM,1)).slice(0,8),ks=Object.keys(S.sd).filter(k=>k.startsWith(pre));return `<p style="margin:10px 0 0">${MON[sM]}: <b class="okt">${ks.filter(k=>S.sd[k]==='c').length}</b> clean days marked · <b class="badt">${ks.filter(k=>S.sd[k]==='r').reduce((n,k)=>n+(S.sx[k]||1),0)}</b> slips</p>`})()}
+  <div class="card">${mcal(sY,sM,'smon','Tap a day to set or change it',(k,d,fut)=>`<button class="${sd[k]||''} ${k===t?'today':''}" data-sd="${k}" ${fut?'disabled':''} aria-label="${fmtDay(k)}${sd[k]==='c'?', clean':sd[k]==='r'?', slipped':''}${sx[k]?', '+sx[k]+' slips':''}"><span class="d">${d}</span>${sx[k]?`<small class="sxn">×${sx[k]}</small>`:''}</button>`)}
+  ${(()=>{const pre=ymd(new Date(sY,sM,1)).slice(0,8),ks=Object.keys(sd).filter(k=>k.startsWith(pre));return `<p style="margin:10px 0 0">${MON[sM]}: <b class="okt">${ks.filter(k=>sd[k]==='c').length}</b> clean days marked · <b class="badt">${ks.filter(k=>sd[k]==='r').reduce((n,k)=>n+(sx[k]||1),0)}</b> slips</p>`})()}
   <div class="legend"><span><i style="background:var(--okbg);border:1px solid var(--ok)"></i>Clean</span><span><i style="background:var(--missbg);border:1px solid var(--miss)"></i>Slipped</span></div></div>
-  <div class="stats"><div><b>${longest()}</b><small>Best streak</small></div><div><b>${Object.values(S.sd).filter(v=>v==='c').length}</b><small>Clean check-ins</small></div><div><b>${relM}</b><small>Slips this month</small></div></div>
+  <div class="stats"><div><b>${longest()}</b><small>Best streak</small></div><div><b>${Object.values(sd).filter(v=>v==='c').length}</b><small>Clean check-ins</small></div><div><b>${relM}</b><small>Slips this month</small></div></div>
   <p class="note">Only you can see this. It counts full days since your last slip.</p>`}
 function sinDays(){const e=elapsed();return e===null?0:Math.floor(e/864e5)}
 setInterval(()=>{if(view!=='sin')return;const c=$('sclock'),d=$('sdays');if(c)c.textContent=clockTxt();if(d&&+d.textContent!==sinDays())render()},1000);
@@ -127,18 +128,17 @@ function tickTM(){if(!TM)return;const left=TM.end-Date.now();
   if(left<=0){const h=S.hab.find(x=>x.id===TM.id);setDone(/^\d{4}-\d{2}-\d{2}$/.test(TM.day||'')&&TM.day<=today()?TM.day:today(),TM.id,true);TM=null;saveTM();save();if(view==='goals')render();toast((h?h.n:'Habit')+' done — well done!');try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}return}
   const b=$('tm-'+TM.id);if(b)b.textContent='Stop · '+mmss(left)}
 setInterval(tickTM,1000);
-function setSd(k,v){if(v!=='r')delete S.sx[k];if(!v){delete S.sd[k];delete S.rt[k]}else{S.sd[k]=v;if(v==='r'){if(k===today())S.rt[k]=Date.now()}else delete S.rt[k]}}
+function setSd(k,v){const{sd,rt,sx}=K();if(v!=='r')delete sx[k];if(!v){delete sd[k];delete rt[k]}else{sd[k]=v;if(v==='r'){if(k===today())rt[k]=Date.now()}else delete rt[k]}}
 /* a slip's count, reason and note are only erased after the user agrees */
-function sdChange(k,v){const c=S.sd[k]||'';if(v===c)return true;
-  if(c==='r'&&(S.sx[k]>1||S.sn[k]||whyGet(k,'s:clean'))&&!confirm('Erase the slip count, reason and note for '+fmtDay(k)+'?'))return false;
-  setSd(k,v);if(v!=='r'){whySet(k,'s:clean',null);delete S.sn[k]}slipped=v==='r';save();render();return true}
-function sdSheet(k){const c=S.sd[k]||'',b=(v,t)=>`<button data-sdk="${k}" data-sdv="${v}">${t}${c===v?' ✓':''}</button>`;
+function sdChange(k,v){const{sd,sx,sn,key}=K(),c=sd[k]||'';if(v===c)return true;
+  if(c==='r'&&(sx[k]>1||sn[k]||whyGet(k,key))&&!confirm('Erase the slip count, reason and note for '+fmtDay(k)+'?'))return false;
+  setSd(k,v);if(v!=='r'){whySet(k,key,null);delete sn[k]}slipped=v==='r';save();render();return true}
+function sdSheet(k){const c=K().sd[k]||'',b=(v,t)=>`<button data-sdk="${k}" data-sdv="${v}">${t}${c===v?' ✓':''}</button>`;
   shOpen(`<h3>${fmtDay(k)}</h3><div class="shl">${b('c','Stayed clean')}${b('r','Slipped')}${c?b('','Clear this day'):''}<button data-shx>Cancel</button></div>`)}
 let tkLast='';
 function tickerItems(){const it=[];try{const n=nowLine();if(n.t)it.push(n.t)}catch(e){}
   const q=totalPending();it.push(q?`Qaza pending: ${q}`:'No qaza pending — Alhamdulillah');
   {const n=xDone(today());it.push(n>=NX?'Exercise done today ✓':`Exercise: ${n} of ${NX} done today`)}
-  it.push(`Clean streak: ${sinDays()} ${sinDays()===1?'day':'days'}`);
   if(S.hab.length){const t=today(),dn=S.hab.filter(x=>isDone(t,x.id)).length;it.push(`Goals today: ${dn} of ${S.hab.length} done`);
     const w=S.hab.filter(x=>!isDone(t,x.id)).map(x=>({x,s:hStats(x)})).filter(o=>o.s.delay>=2).sort((a,b)=>b.s.delay-a.s.delay)[0];
     if(w)it.push(`${w.x.n}: ${w.s.never?'not started for':'delayed'} ${w.s.delay} days — start 5 minutes today`)}

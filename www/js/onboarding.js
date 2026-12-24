@@ -1,7 +1,7 @@
 /* onboarding: see README, 'Project structure' */
 let onbS=0,onbMsg='',onbGate=false,onbLast=-1;const ONBN=6;
 function onbOpen(){onbS=0;onbDraw()}
-function onbDone(){if(!hasLoc()){onbS=1;onbDraw();return}pvStop();onbGate=false;onbLast=-1;localStorage.setItem('onb2','1');const o=$('onb');o&&o.remove();render();try{scheduleAll()}catch(e){}}
+function onbDone(){if(!hasLoc()){onbS=1;onbDraw();return}pvStop();onbGate=false;onbLast=-1;const first=!localStorage.getItem('onb2');localStorage.setItem('onb2','1');const o=$('onb');o&&o.remove();render();try{scheduleAll()}catch(e){}if(first)wnFirstRun()}
 function onbDraw(){let o=$('onb');if(!o){o=document.createElement('div');o.id='onb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}
   const P5=P.filter(p=>p.k!=='witr'),W=windows(today());let h='';
   if(onbS===0)h=`<div class="obi"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--card)"/><path d="M60 22c-14 10-24 20-24 36v34h48V58c0-16-10-26-24-36z" fill="none" stroke="var(--gold)" stroke-width="4"/><path d="M50 92V72a10 10 0 0 1 20 0v20" fill="none" stroke="var(--gold)" stroke-width="4"/><path d="M84 30a10 10 0 1 0 8 16 12 12 0 1 1-8-16z" fill="var(--gold)"/></svg></div><h1>Assalamu alaikum</h1><p class="obt">Keep your prayers on time, make up qaza, read the Quran, remember duas and build good daily habits — all in one place.</p><p class="obs">Setting up takes about one minute.</p><button class="btn obb" data-onbn>Get started ›</button>`;

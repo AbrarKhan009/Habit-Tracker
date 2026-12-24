@@ -80,6 +80,11 @@ test('sign-out and account switching protect data; account deletion exists', () 
   const a = read('www/js/account.js');
   ok(/function acOwner\(/.test(a) && /acOwner\(\)/.test(a) && /accounts:delete/.test(a) && /method:'DELETE'/.test(a));
 });
+test('username accounts use an address only this Firebase project controls, and old ones are moved safely', () => {
+  const a = read('www/js/account.js');
+  ok(/userDomain:'users\.habit-tracker-77f78\.firebaseapp\.com'/.test(a));
+  ok(a.indexOf("fbDoc(n,'PATCH',a.fields)") > 0 && a.indexOf("fbDoc(n,'PATCH',a.fields)") < a.indexOf("fbDoc(old,'DELETE')"), 'copy before delete');
+});
 test('Google sign-in nonce is checked when Google returns one', () => {
   ok(/c\.nonce&&c\.nonce!==nonce/.test(read('www/js/account.js')));
 });
@@ -93,6 +98,32 @@ test('manifest: backups off, no plain http, network config present', () => {
 test('manifest: only the main screen and the widget are exported', () => {
   const ex = [...manifest.matchAll(/<(activity|receiver|service|provider)\b[^>]*?android:name="([^"]+)"[^>]*?android:exported="true"/g)].map(m => m[2]).sort();
   ok(ex.join() === '.PrayerWidget' || ex.join() === '.PrayerWidget,.MainActivity' || ex.join() === '.MainActivity,.PrayerWidget', 'exported: ' + ex.join());
+});
+test('tafsir pages: every listed page is in the app', () => {
+  for (const r of JSON.parse(read('www/tafsir/pages.json'))) for (let n = r[4]; n <= r[5]; n++) ok(fs.existsSync(path.join(root, 'www/tafsir/pages/' + n + '.webp')), 'page ' + n);
+});
+test('Quran text from outside: plain text only, one entry per verse, topics in range', () => {
+  const M = JSON.parse(read('www/quran/meta.json')), T = JSON.parse(read('www/quran/urtq.json'));
+  ok(T.length === 114 && T.every((s, i) => s.length === M[i][4] && s.every(x => x && !x.includes('<'))), 'translation');
+  M.forEach((m, i) => { const n = JSON.parse(read('www/tafsir/tq' + (i + 1) + '.json')); ok(n.notes.length === m[4] && !JSON.stringify(n).includes('<'), 'notes ' + (i + 1)); });
+  for (const [s, f, t] of JSON.parse(read('www/quran/topics.json'))) ok(f >= 1 && f <= t && t <= M[s - 1][4], 'topic ' + s + ':' + f);
+});
+test('Sin Tracker: trackers are cleaned and merged, erased history stays erased', () => {
+  ok(/sinWipe\(\)/.test(read('www/js/sintracker.js')) && /sinx/.test(read('www/js/account.js')) && /ID\.test\(x\.id\)/.test(read('www/js/state.js')));
+  ok(!/Clean streak:/.test(read('www/js/habits.js')), 'streak must not show outside its own section');
+});
+test('offline recitation: one fixed https source, checked names, private storage', () => {
+  const j = read('android/app/src/main/java/com/abrarkhan/habittracker/Recitations.java');
+  ok(/BASE = "https:\/\/everyayah\.com\/data\/"/.test(j) && /getFilesDir\(\)/.test(j));
+  ok(j.includes('matches("[A-Za-z0-9_-]{1,60}")') && j.includes('matches("[0-9]{6}")'));
+  ok(!/getString\("url"\)/.test(read('android/app/src/main/java/com/abrarkhan/habittracker/QuranPlugin.java')));
+});
+test("What's New: lists only releases the phone has not seen, never in the future", () => {
+  const w = {}; vm.createContext(w);
+  vm.runInContext(read('www/js/whatsnew.js').split('function wnModal')[0], w);
+  const n = c => vm.runInContext(c, w);
+  ok(n('wnSince(31,34).length') === 2 && n('wnSince(34,34).length') === 0 && n('wnSince(31,33).length') === 0);
+  ok(n('WN.every(x => x.v <= ' + read('www/js/state.js').match(/APPCODE=(\d+)/)[1] + ')'), 'entry newer than this build');
 });
 test('file sharing covers only the cache folder', () => {
   ok(!/external-path|files-path|root-path/.test(read('android/app/src/main/res/xml/file_paths.xml')));

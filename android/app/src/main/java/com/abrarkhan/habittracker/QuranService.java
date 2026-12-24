@@ -162,7 +162,8 @@ public class QuranService extends Service {
             .setUsage(AudioAttributes.USAGE_MEDIA)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
         p.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK);
-        p.setDataSource(item(i).getString("url"));
+        String url = item(i).getString("url"), saved = Recitations.local(this, url);
+        p.setDataSource(saved != null ? saved : url);
         return p;
     }
 

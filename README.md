@@ -37,7 +37,7 @@ Most habit apps only count streaks. They don't show **why** a day went wrong, or
 | 📿 **Qaza Namaz History** | Only you mark a prayer missed; nothing is marked automatically. Unmarked days stay neutral and you get a reminder. Older qaza can be entered and every made-up prayer is counted |
 | 📖 **Quran** | All 114 surahs in IndoPak script with Urdu (Fateh Muhammad Jalandhari) and English (Saheeh International) translations, Arabic-only mode, bookmarks, continue reading and easy surah search |
 | 📗 **15-line IndoPak mushaf** | 610 pages laid out like the printed 15-line Qudratullah Quran, cream or dark page, swipe to turn pages |
-| 🔊 **Recitation** | Verse-by-verse audio from 8 reciters with speed control (0.75×–2×); on Android it keeps playing with the screen off or in another app, with lock screen controls; text works offline |
+| 🔊 **Recitation** | Verse-by-verse audio from 8 reciters with speed control (0.75×–2×); on Android it keeps playing with the screen off or in another app, with lock screen controls; a surah can be saved for offline listening; text works offline |
 | 🤲 **Duas & Dhikr** | 97 authentic duas with Arabic, transliteration, translation and reference, by category, with search and saved duas; Dua of the Day; share any dua as an image with 8 backgrounds |
 | 📿 **Tasbih & daily adhkar** | Tasbih counter with automatic targets (SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 34, the rest 3), your own number for any dhikr, auto-next, vibration switch and a full-screen mode with Close and Back at the top and bottom, 99 Names, and 63 daily adhkar you can switch on as daily dhikr goals with a tap counter |
 | 🏅 **Rewards** | Badges for prayers offered (5 up to 10,000) and prayer streaks (7/30/100 days), a profile page with today's progress and recent days |
@@ -73,7 +73,7 @@ flowchart LR
 ## ☁️ Account and online saving
 
 - **Firebase Auth + Firestore over REST** straight from the app — no Firebase SDK.
-- Sign in with **Google** (Chrome Custom Tab → `docs/auth/` page → `habittracker://auth` back into the app), **email**, or a **username** (stored as a hidden `name@users.habittracker.app` address).
+- Sign in with **Google** (Chrome Custom Tab → `docs/auth/` page → `habittracker://auth` back into the app), **email**, or a **username** (stored as a hidden `name@users.habit-tracker-77f78.firebaseapp.com` address that only this Firebase project controls).
 - Saving is **automatic**: a few seconds after each change and when the app opens. On a new phone, online and local data are **merged** day by day.
 - One document per user at `users/{uid}` (full data as JSON). Security rules: **each user can only read and write their own document** — there is no admin or progress page.
 
@@ -108,7 +108,7 @@ Habit-Tracker/
 │   ├── js/                        # one file per area, sharing one global scope:
 │   │   ├── state.js               #   version, saved data    · prayer-times.js
 │   │   ├── today.js, home.js      #   Today screen           · track.js (unmarked days, 7-day table)
-│   │   ├── quran.js, quranbg.js   #   reader and recitation  · duas.js, adhkar-badges-more.js, tasbih.js
+│   │   ├── quran.js, quranbg.js   #   reader and recitation  · duas.js, adhkar-badges-more.js, tasbih.js, namaz.js (How to Pray), tafsir.js, sintracker.js, whatsnew.js
 │   │   ├── habits.js              #   goals, exercise        · history-settings.js
 │   │   ├── android.js             #   reminders, qibla       · athan.js, places.js
 │   │   ├── account.js, update.js  #   online saving, updates

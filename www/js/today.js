@@ -31,14 +31,14 @@ const tag=(ok,txt,pend)=>`<span class="rp ${ok===true?'ok':ok===false?(pend?'pd'
 function dayItems(k){const ps=act(),t=today(),pend=k===t;
   const nP=ps.filter(p=>st(k,p.i)==='p').length,nM=ps.filter(p=>st(k,p.i)==='m').length;
   const it=[{n:'Namaz',ok:nP===ps.length?true:nM?false:null,txt:`${nP}/${ps.length}`}];
-  it.push({n:'Clean',ok:S.sd[k]==='c'?true:S.sd[k]==='r'?false:null,txt:S.sd[k]==='c'?'✓':S.sd[k]==='r'?'✗':'–'});
+  if(!sinPin())it.push({n:'Private',ok:S.sd[k]==='c'?true:S.sd[k]==='r'?false:null,txt:S.sd[k]==='c'?'✓':S.sd[k]==='r'?'✗':'–'});
   S.hab.forEach(h=>{const d=isDone(k,h.id);it.push({n:h.n,ok:d?true:false,txt:d?'✓':pend?'…':'✗'})});
   const xd=xDone(k);it.push({n:'Exercise',ok:xDay(k)?true:false,txt:xDay(k)?'✓':xd?xd+'/'+NX:pend?'…':'✗'});
   return it}
 function dayScore(k){const it=dayItems(k);return it.filter(x=>x.ok===true).length/it.length}
 function dayReport(k){const ps=act(),t=today(),pend=k===t;
   const pr=ps.map(p=>{const s=st(k,p.i);const w=whyGet(k,'p:'+p.k);return tag(s==='p'?true:s==='m'?false:null,`${p.n} ${s==='p'?'✓':s==='m'?'✗ missed'+(w?' · '+whyLabel(w,k,'p:'+p.k):''):'– not marked'}`)}).join('');
-  const sd=S.sd[k],clean=sd==='c'?tag(true,'Stayed clean ✓'):sd==='r'?tag(false,'Slipped ✗'):tag(null,'Not checked in');
+  const sd=sinPin()?'':S.sd[k],clean=sd==='c'?tag(true,'Stayed clean ✓'):sd==='r'?tag(false,'Slipped ✗'):tag(null,'Not checked in');
   const lab=Object.fromEntries(CHIPS);
   const habs=S.hab.map(h=>{const d=isDone(k,h.id);let ex=''
     return `<div class="rl"><b>${esc(h.n)}</b>${tag(d?true:false,d?'Done ✓':whyGet(k,'g:'+h.id)?'Skipped · '+whyLabel(whyGet(k,'g:'+h.id),k,'g:'+h.id):pend?'Not yet':'Not done ✗',pend&&!whyGet(k,'g:'+h.id))}${ex}</div>`}).join('');

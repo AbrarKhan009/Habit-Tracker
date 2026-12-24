@@ -46,7 +46,7 @@ public class GoogleLoginPlugin extends Plugin {
         Bundle extras = new Bundle();
         extras.putBinder("android.support.customtabs.extra.SESSION", null); // = open as Custom Tab
         i.putExtras(extras);
-        i.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", 0xFF0E4A47);
+        i.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", 0xFF4A1F45);
         try {
             getContext().getPackageManager().getPackageInfo("com.android.chrome", 0);
             i.setPackage("com.android.chrome");

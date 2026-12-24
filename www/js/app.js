@@ -1,34 +1,36 @@
 /* app: see README, 'Project structure' */
 const isDark=()=>{const t=S.theme||'light';return t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)};
 function thbSync(){const b=$('thb');if(b){b.textContent=isDark()?'☀':'☾';b.setAttribute('aria-label',isDark()?'Switch to light theme':'Switch to dark theme')}}
-function thApply(){const t=S.theme||'light';if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t}
-function render(){thApply();thbSync();if($('onb')&&(onbS===1||onbS===5))setTimeout(onbDraw,0);
-  $('ttl').textContent={today:'Today’s Namaz',qaza:'Qaza Namaz History',history:'Profile',more:'Features',duas:'Duas & Dhikr',dotd:'Dua of the day',period:'Period calendar',adhkar:'Daily Adhkar',sin:'Clean Streak',goals:'Daily Goals',ex:'Exercise',qibla:'Qibla',quran:'Quran',tasbih:'Tasbih',settings:'Settings'}[view]||'Azan';
+function thApply(){const t=S.theme||'light';if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
+  /* dark phone buttons on the light theme, white ones on dark; the status bar stays white over the purple header */
+  if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&window.capacitorExports&&capacitorExports.SystemBars)capacitorExports.SystemBars.setStyle({style:isDark()?'DARK':'LIGHT',bar:'NavigationBar'}).catch(()=>{})}
+function render(){if(view!=='sin'){sinOpen=false;sinPage=''}thApply();thbSync();if($('onb')&&(onbS===1||onbS===5))setTimeout(onbDraw,0);
+  $('ttl').textContent={today:'Today’s Namaz',qaza:'Qaza Namaz History',history:'Profile',more:'Features',duas:'Duas & Dhikr',dotd:'Dua of the day',period:'Period calendar',adhkar:'Daily Adhkar',sin:'Sin Tracker',goals:'Daily Goals',ex:'Exercise',qibla:'Qibla',quran:'Quran',tasbih:'Tasbih',namaz:'How to Pray',settings:'Settings'}[view]||'Azan';
   if(view==='qibla'){const L=getLoc();$('tot').textContent=Math.round(qiblaBearing(L.lat,L.lng))+'°';$('totl').textContent='qibla from North · '+L.n}
   else if(view==='ex'){$('tot').textContent=xDone(xD())+'/'+NX;$('totl').textContent='exercises done '+(xK?'on '+shortDay(xK):'today')}
   else if(view==='goals'){const n=goalsL().filter(x=>isDone(gD(),x.id)).length;$('tot').textContent=n+'/'+goalsL().length;$('totl').textContent='habits done '+(gDay?'on '+shortDay(gDay):'today')}
-  else if(view==='sin'){const d=sinDays();$('tot').textContent=d;$('totl').textContent=d===1?'day clean':'days clean'}
+  else if(view==='sin'){const d=sinDays(),h=sinHidden();$('tot').textContent=h?'🛡':d;$('totl').textContent=h?'private':d===1?'day clean':'days clean'}
   else if(view==='history'){const t=today(),m=t.slice(0,8);let a=0,n=0;for(let k=m+'01';k<=t;k=addDays(k,1)){n++;if(dayScore(k)>=.99)a++}$('tot').textContent=a+'/'+n;$('totl').textContent='days fully done this month'}
   else if(view==='quran'){$('tot').textContent=qToday();$('totl').textContent=`of ${S.qn.g} ${S.qn.g===1?'page':'pages'} read today`}
   else if(view==='tasbih'){tbDay();$('tot').textContent=S.tb.dn;$('totl').textContent='dhikr counted today'}
   else if(view==='qaza'){$('tot').textContent=totalPending();$('totl').textContent=totalPending()===1?'qaza prayer pending':'qaza prayers pending'}
-  const isDay=view==='today';document.querySelector('.hero').classList.toggle('day',isDay);$('nxt').hidden=!isDay;$('bigw').hidden=isDay||view==='settings'||view==='more'||view==='duas'||view==='dotd'||view==='period'||view==='adhkar'||(view==='quran'&&!!qSur);if(isDay)ringUpd();
+  const isDay=view==='today';document.querySelector('.hero').classList.toggle('day',isDay);$('nxt').hidden=!isDay;$('bigw').hidden=isDay||view==='settings'||view==='more'||view==='duas'||view==='dotd'||view==='period'||view==='adhkar'||view==='namaz'||(view==='quran'&&!!qSur);if(isDay)ringUpd();
   const qa=view==='quran'&&qSur&&QD?qTopA():null;
-  $('view').innerHTML=view==='today'?vToday():view==='qaza'?`<button class="btn ghost dback" data-tab="today">‹ Back</button>`+vQaza()+`<h3 class="dgh">Namaz history</h3>`+vHistory():view==='history'?vProfile():view==='more'?vMore():view==='duas'?vDuas():view==='dotd'?vDotd():view==='period'?vPeriod():view==='adhkar'?vAdhkar():view==='sin'?vSin():view==='goals'?vGoals():view==='ex'?vEx():view==='qibla'?vQibla():view==='quran'?vQuran():view==='tasbih'?vTasbih():vSettings();
+  $('view').innerHTML=view==='today'?vToday():view==='qaza'?`<button class="btn ghost dback" data-tab="today">‹ Back</button>`+vQaza()+`<h3 class="dgh">Namaz history</h3>`+vHistory():view==='history'?vProfile():view==='more'?vMore():view==='duas'?vDuas():view==='dotd'?vDotd():view==='period'?vPeriod():view==='adhkar'?vAdhkar():view==='sin'?vSin():view==='goals'?vGoals():view==='ex'?vEx():view==='qibla'?vQibla():view==='quran'?vQuran():view==='tasbih'?vTasbih():view==='namaz'?vNamaz():vSettings();
   if(qa){const e=$('ay-'+qa);e&&e.scrollIntoView({block:'start'})}if(view==='quran'){qObserve();qMark();if(qPg)qFit()}
   updTicker();setTimeout(bdgCheck,0);setTimeout(pvMark,0);
   if(!hasLoc()&&!$('onb')&&localStorage.getItem('onb2')){onbGate=true;onbS=1;onbDraw()}
-  const MG=['sin','goals','ex','qibla','history','settings','more','dotd','period'],tv=MG.includes(view)?'more':view==='qaza'||view==='adhkar'?'today':view;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tv))}
-function go(v){pvStop();qLeave();duStop();shClose();duSel=null;const dm=$('dsm');dm&&dm.remove();qSur=null;qPg=null;tbFullShow(false);view=v;revOpen=false;confirmRestore=confirmReset=false;urge=slipped=editH=false;gSel=null;xSel=null;hSel=null;gDay=xK=null;render();window.scrollTo(0,0)}
+  const MG=['sin','goals','ex','qibla','history','settings','more','dotd','period','namaz'],tv=MG.includes(view)?'more':view==='qaza'||view==='adhkar'?'today':view;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tv))}
+function go(v){pvStop();qLeave();duStop();shClose();duSel=null;nzG=null;nzI=-1;tfClose();const dm=$('dsm');dm&&dm.remove();qSur=null;qPg=null;tbFullShow(false);view=v;revOpen=false;confirmRestore=confirmReset=false;urge=slipped=editH=false;gSel=null;xSel=null;hSel=null;gDay=xK=null;render();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button,tr[data-pick]');if(!b||b.disabled)return;const d=b.dataset;if(e.target.closest('[data-tbfx]')){tbFullShow(false);return}if(d.thb!==undefined){S.theme=isDark()?'light':'dark';save();render();if($('tbfs'))tbFullShow(true);return}if(qClick(d)||tbClick(d)||duClick(d))return;
+  const b=e.target.closest('button,tr[data-pick]');if(!b||b.disabled)return;const d=b.dataset;if(e.target.closest('[data-tbfx]')){tbFullShow(false);return}if(d.thb!==undefined){S.theme=isDark()?'light':'dark';save();render();if($('tbfs'))tbFullShow(true);return}if(qClick(d)||tbClick(d)||duClick(d)||nzClick(d)||tfClick(d,b)||wnClick(d)||sinClick(d))return;
   if(d.tab){if(d.tab==='today')cur=today();go(d.tab);return}
   if(d.set!==undefined){const i=+d.set;if(lockedP(cur,i))return;const nv=st(cur,i)===d.v?'-':d.v;setSt(cur,i,nv);if(nv==='p')notifDone(cur,i);if(nv!=='m')whySet(cur,'p:'+P[i].k,null);save();render();if(nv==='m')whyAsk(cur,'p:'+P[i].k,P[i].n+' missed');return}
-  if(d.whyt){const wo=$('whyother');if(wo&&askWhy)askWhy.ot=wo.value;const sn=$('slipnote');if(sn&&askWhy)S.sn[askWhy.k]=sn.value.slice(0,400);if(askWhy){const s=askWhy.sel,i=s.indexOf(d.whyt);if(i>=0)s.splice(i,1);else s.push(d.whyt);renderWhy()}return}
+  if(d.whyt){const wo=$('whyother');if(wo&&askWhy)askWhy.ot=wo.value;const sn=$('slipnote');if(sn&&askWhy)K().sn[askWhy.k]=sn.value.slice(0,400);if(askWhy){const s=askWhy.sel,i=s.indexOf(d.whyt);if(i>=0)s.splice(i,1);else s.push(d.whyt);renderWhy()}return}
   if(d.why!==undefined){if(askWhy&&d.why&&askWhy.sel.length){const k=askWhy.k,rv=askWhy.sel.join(','),wo=$('whyother'),ot=(wo?wo.value:askWhy.ot||'').trim().slice(0,200),setO=key=>{const o={...(S.wo[k]||{})};if(ot&&rv.split(',').includes('other'))o[key]=ot;else delete o[key];if(Object.keys(o).length)S.wo[k]=o;else delete S.wo[k]};
       if(askWhy.key==='G:all'){goalsL().forEach(x=>{if(!isDone(k,x.id)){whySet(k,'g:'+x.id,rv);setO('g:'+x.id)}});toast('Goals marked skipped for this day')}
       else if(askWhy.key==='X:all'){EX.forEach(e=>{if(!xIsDone(xget(k,e.id))){xset(k,e.id,'s');whySet(k,'x:'+e.id,rv)}});toast('Exercise marked skipped for this day')}
-      else{whySet(k,askWhy.key,rv);setO(askWhy.key);if(askWhy.key==='s:clean'){const n=$('slipnote');if(n&&n.value.trim())S.sn[k]=n.value.trim().slice(0,400);else delete S.sn[k]}}save();render()}askWhy=null;renderWhy();return}
+      else{whySet(k,askWhy.key,rv);setO(askWhy.key);if(askWhy.key.startsWith('s:')){const n=$('slipnote'),sn=K().sn;if(n&&n.value.trim())sn[k]=n.value.trim().slice(0,400);else delete sn[k]}}save();render()}askWhy=null;renderWhy();return}
   if(d.gall!==undefined){whyAsk(gD(),'G:all','all goals skipped');return}
   if(d.xall2!==undefined){whyAsk(xD(),'X:all','no exercise');return}
   if(d.all){if(!allOpen(cur))return;act().forEach(p=>{if(st(cur,p.i)==='-'){setSt(cur,p.i,'p');notifDone(cur,p.i)}});save();render();toast('Unmarked prayers set to prayed');return}
@@ -39,9 +41,9 @@ document.addEventListener('click',e=>{
   if(d.mon){calM+=+d.mon;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}render();return}
   if(d.pick){hSel=hSel===d.pick?null:d.pick;render();if(hSel){const r=document.querySelector('.rep');r&&r.scrollIntoView({behavior:'smooth',block:'start'})}return}
   if(d.editday){cur=d.editday;go('today');return}
-  if(d.slipwhy){whyAsk(d.slipwhy,'s:clean','slip');return}
-  if(d.clean){const t=today(),v=S.sd[t]===d.clean?'':d.clean;if(!sdChange(t,v))return;if(v==='r')whyAsk(t,'s:clean','slip');if(v==='c')toast('MashaAllah! Another day won');return}
-  if(d.sx){const t=today();if(S.sd[t]==='r'){const n=Math.max(1,Math.min(20,(S.sx[t]||1)+ +d.sx));if(n>1)S.sx[t]=n;else delete S.sx[t];save();render()}return}
+  if(d.slipwhy){whyAsk(d.slipwhy,K().key,'slip');return}
+  if(d.clean){const t=today(),v=K().sd[t]===d.clean?'':d.clean;if(!sdChange(t,v))return;if(v==='r')whyAsk(t,K().key,'slip');if(v==='c')toast('MashaAllah! Another day won');return}
+  if(d.sx){const t=today(),{sd,sx}=K();if(sd[t]==='r'){const n=Math.max(1,Math.min(20,(sx[t]||1)+ +d.sx));if(n>1)sx[t]=n;else delete sx[t];save();render()}return}
   if(d.sd){sdSheet(d.sd);return}
   if(d.sdk){if(sdChange(d.sdk,d.sdv||''))shClose();return}
   if(d.hsk){const t=gD(),key='g:'+d.hsk,hh=S.hab.find(x=>x.id===d.hsk);if(whyGet(t,key)){whySet(t,key,null);save();render()}else whyAsk(t,key,(hh?hh.n:'Goal')+' skipped');return}
@@ -97,7 +99,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const ds=e.target.dataset||{};if(ds.jur!==undefined||ds.cm!==undefined){if(ds.jur!==undefined)S.asrH=e.target.value==='h';else S.cm=CM[e.target.value]?e.target.value:'karachi';for(const x in ptCache)delete ptCache[x];save();render();if($('onb'))onbDraw();if(typeof schedOnce==='function')try{schedOnce()}catch(_){}toast('Prayer times updated');return}if(e.target.dataset&&e.target.dataset.dkc){const h=S.hab.find(x=>x.id===e.target.dataset.dkc);if(h){h.t=Math.max(1,Math.min(1000,+e.target.value||3));save();toast('Count: '+h.t+(h.t===1?' time':' times')+' a day')}return}const he=e.target.dataset&&e.target.dataset.he;if(he){const h=S.hab.find(x=>x.id===he);if(h){h.e=/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)?e.target.value:'';save();render();toast(h.e?'Ends on '+shortDay(h.e):'No end date')}return}const rt=e.target.dataset&&e.target.dataset.rt;if(rt){const v=/^\d{2}:\d{2}$/.test(e.target.value)?e.target.value:'';if(rt==='ex'||rt==='ev')S.rem[rt]=v;else S.rem.t[rt]=v;save();toast(v?'Reminder set for '+v:'Reminder off');return}
   if(e.target.id==='warnMin'){S.rem.warnMin=+e.target.value;save();return}
   if(e.target.id==='mncyc'){S.mn.cyc=Math.min(45,Math.max(21,int(e.target.value)||28));save();render();return}if(e.target.id==='city'){S.city=e.target.value;save();toast('Prayer times: '+getLoc().n);if($('onb'))onbDraw()}});
-document.addEventListener('input',e=>{if(e.target.id==='duq'){duQ=e.target.value;const l=$('dul');if(l)l.innerHTML=duList();return}if(e.target.id==='qsmf'){const l=$('qsml');if(l)l.innerHTML=qPickRows(e.target.value);return}if(e.target.id==='qfind'){qFind=e.target.value;qList='all';const l=$('qlist');if(l)l.innerHTML=qRows();return}if(e.target.id&&e.target.id in acV){acV[e.target.id]=e.target.value;return}const ds=e.target.dataset||{};
+document.addEventListener('input',e=>{if(e.target.id==='duq'){duQ=e.target.value;const l=$('dul');if(l)l.innerHTML=duList();return}if(e.target.id==='qsmf'){const l=$('qsml');if(l)l.innerHTML=qPickRows(e.target.value);return}if(e.target.id==='qfind'){qFind=e.target.value;if(qList!=='tp')qList='all';const l=$('qlist');if(l)l.innerHTML=qRows();return}if(e.target.id&&e.target.id in acV){acV[e.target.id]=e.target.value;return}const ds=e.target.dataset||{};
   if(ds.rv){const ws=wkStart(today());S.rev[ws]={...(S.rev[ws]||{}),[ds.rv]:e.target.value.slice(0,600)};clearTimeout(window.__rvT);window.__rvT=setTimeout(save,700);return}
   if(ds.hn){const h=S.hab.find(x=>x.id===ds.hn);if(h){h.n=e.target.value.slice(0,40)||'Habit';save()}return}
   if(ds.hm){const h=S.hab.find(x=>x.id===ds.hm);if(h){h.m=Math.min(600,int(e.target.value));save()}return}

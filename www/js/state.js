@@ -1,5 +1,5 @@
 /* state: see README, 'Project structure' */
-const APPV='1.12.7',APPCODE=31,UPD_BASE='https://abrarkhan009.github.io/Habit-Tracker/',UPD_URL=UPD_BASE+'version.json';
+const APPV='1.14.5',APPCODE=43,UPD_BASE='https://abrarkhan009.github.io/Habit-Tracker/',UPD_URL=UPD_BASE+'version.json';
 const P=[{k:'fajr',n:'Fajr',a:'الفجر'},{k:'dhuhr',n:'Dhuhr',a:'الظهر'},{k:'asr',n:'Asr',a:'العصر'},{k:'maghrib',n:'Maghrib',a:'المغرب'},{k:'isha',n:'Isha',a:'العشاء'},{k:'witr',n:'Witr',a:'الوتر'}];
 const LS='qaza-tracker-v1',MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DHX=[{id:'dk1',n:'Strengthen your Imaan',t:3,a:'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا',l:'Raditu billahi rabban, wa bil-islami dinan, wa bi-Muhammadin nabiyya',tr:'I am pleased with Allah as my Lord, with Islam as my religion and with Muhammad ﷺ as my Prophet.'},
@@ -28,6 +28,14 @@ function clean(o){const s=blank();if(!o||typeof o!=='object')return s;s.witr=o.w
   if(o.sx&&typeof o.sx==='object')for(const k in o.sx)if(s.sd[k]==='r'){const n=int(o.sx[k]);if(n>1)s.sx[k]=Math.min(20,n)}
   if(o.rt&&typeof o.rt==='object')for(const k in o.rt){const t=Number(o.rt[k]);if(s.sd[k]==='r'&&Number.isFinite(t)&&t>0)s.rt[k]=t}
   if(o.sinInit!==true)Object.assign(s.sd,SEED);
+  {const D=/^\d{4}-\d{2}-\d{2}$/,ID=/^t[a-z0-9]{1,10}$/,ST=/^[a-z]{3,8}$/,nm=v=>String(v||'').slice(0,30);
+    s.trIntro=o.trIntro===true;s.trHide=o.trHide===true;if(+o.sinx>0)s.sinx=Math.floor(+o.sinx);s.trx=Array.isArray(o.trx)?o.trx.filter(x=>ID.test(x)).slice(-60):[];
+    s.trm=o.trm&&ST.test(o.trm.t)?{n:nm(o.trm.n),t:o.trm.t}:null;
+    s.tr=(Array.isArray(o.tr)?o.tr:[]).filter(x=>x&&ID.test(x.id)&&ST.test(x.t)&&!s.trx.includes(x.id)).slice(0,6).map(x=>{const r={id:x.id,n:nm(x.n),t:x.t,sd:{},rt:{},sx:{},sn:{}};
+      for(const k in x.sd||{})if(D.test(k)&&(x.sd[k]==='c'||x.sd[k]==='r'))r.sd[k]=x.sd[k];
+      for(const k in x.sx||{})if(r.sd[k]==='r'&&int(x.sx[k])>1)r.sx[k]=Math.min(20,int(x.sx[k]));
+      for(const k in x.rt||{})if(r.sd[k]==='r'&&+x.rt[k]>0)r.rt[k]=+x.rt[k];
+      for(const k in x.sn||{})if(D.test(k)&&typeof x.sn[k]==='string'&&x.sn[k].trim())r.sn[k]=x.sn[k].slice(0,400);return r})}
   if(Array.isArray(o.hab)){s.hab=o.hab.filter(h=>h&&/^[a-z0-9]{1,12}$/.test(h.id)&&typeof h.n==='string').slice(0,40).map(h=>({id:h.id,n:h.n.slice(0,40),m:Math.min(600,int(h.m)),c:/^\d{4}-\d{2}-\d{2}$/.test(h.c)?h.c:today(),e:/^\d{4}-\d{2}-\d{2}$/.test(h.e)?h.e:'',t:Math.min(1000,int(h.t)),a:typeof h.a==='string'?h.a.slice(0,1500):'',l:typeof h.l==='string'?h.l.slice(0,800):'',tr:typeof h.tr==='string'?h.tr.slice(0,800):''}))}
   const ids=new Set(s.hab.map(h=>h.id)),cids=new Set(CHIPS.map(c=>c[0])),dk=k=>/^\d{4}-\d{2}-\d{2}$/.test(k);
   if(o.hd&&typeof o.hd==='object')for(const k in o.hd)if(dk(k)&&Array.isArray(o.hd[k])){const a=o.hd[k].filter(x=>typeof x==='string'&&/^[a-z0-9]{1,12}$/.test(x));if(a.length)s.hd[k]=a}
@@ -43,12 +51,12 @@ function clean(o){const s=blank();if(!o||typeof o!=='object')return s;s.witr=o.w
   s.savedAt=Number.isFinite(+o.savedAt)?+o.savedAt:0;
   {const DQ=/^\d{4}-\d{2}-\d{2}$/;s.autoFrom=DQ.test(o.autoFrom)?o.autoFrom:addDays(today(),-1);s.autoTo=DQ.test(o.autoTo)?o.autoTo:''}
   if(o.sn&&typeof o.sn==='object')for(const k in o.sn)if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&typeof o.sn[k]==='string'&&o.sn[k].trim())s.sn[k]=o.sn[k].slice(0,400);
-  const DK=/^\d{4}-\d{2}-\d{2}$/,RS=['scroll','night','insta','xapp','otherapp','bored','stress','nosleep','blocker','alone','lazy','late','sleep','noalarm','snooze','tired','phone','shift','noplan','forgot','sick','busy','other','unmk'];
+  const DK=/^\d{4}-\d{2}-\d{2}$/,RS=['scroll','night','insta','xapp','otherapp','bored','stress','nosleep','blocker','alone','lazy','late','sleep','noalarm','snooze','tired','phone','shift','noplan','forgot','sick','busy','other','unmk','company','anger','habit'];
   if(o.wo&&typeof o.wo==='object')for(const k in o.wo){if(!DK.test(k)||!o.wo[k]||typeof o.wo[k]!=='object')continue;const r={};for(const key in o.wo[k])if(/^[pxgs]:[a-z0-9]{1,12}$/.test(key)&&typeof o.wo[k][key]==='string'&&o.wo[k][key].trim())r[key]=o.wo[k][key].trim().slice(0,200);if(Object.keys(r).length)s.wo[k]=r}
   if(o.why&&typeof o.why==='object')for(const k in o.why){if(!DK.test(k)||!o.why[k]||typeof o.why[k]!=='object')continue;const r={};for(const key in o.why[k])if(/^[pxgs]:[a-z0-9]{1,12}$/.test(key)&&typeof o.why[k][key]==='string'){const v=o.why[k][key].split(',').filter(x=>RS.includes(x)).join(',');if(v)r[key]=v};if(Object.keys(r).length)s.why[k]=r}
   if(o.rev&&typeof o.rev==='object')for(const k in o.rev){const v=o.rev[k];if(!DK.test(k)||!v||typeof v!=='object')continue;const r={};for(const f of ['good','bad','next'])if(typeof v[f]==='string')r[f]=v[f].slice(0,600);if(Number.isFinite(+v.at))r.at=+v.at;s.rev[k]=r}
   if(o.qrInit!==true&&!s.hab.some(h=>h.id==='qr')&&s.hab.length<12)s.hab.push({id:'qr',n:'Quran',m:0,c:today()});
-  {const QK=/^\d{1,3}:\d{1,3}$/,TK=/^(n\d{1,2}|[a-z]{2}|u[a-z0-9]{1,12})$/;if(o.qn&&typeof o.qn==='object'){const q=o.qn,Q=s.qn;if(QK.test(q.l))Q.l=q.l;if(Array.isArray(q.b))Q.b=q.b.filter(x=>typeof x==='string'&&QK.test(x)).slice(0,300);if(q.s&&typeof q.s==='object'){Q.s.ur=q.s.ur!==false;Q.s.en=q.s.en!==false;const f=+q.s.fs;if(f>=18&&f<=44)Q.s.fs=f;if(RCI[q.s.rc])Q.s.rc=q.s.rc;Q.s.ao=q.s.ao===true;Q.s.mv=q.s.mv===true;Q.s.dk=q.s.dk===true;if([0.75,1,1.25,1.5,2].includes(q.s.sp))Q.s.sp=q.s.sp}const g=int(q.g);if(g)Q.g=Math.min(20,g);const pg=int(q.pg);if(pg>=1&&pg<=610)Q.pg=pg}
+  {const QK=/^\d{1,3}:\d{1,3}$/,TK=/^(n\d{1,2}|[a-z]{2}|u[a-z0-9]{1,12})$/;if(o.qn&&typeof o.qn==='object'){const q=o.qn,Q=s.qn;if(QK.test(q.l))Q.l=q.l;Q.lm=q.lm==='p'?'p':'v';if(Array.isArray(q.b))Q.b=q.b.filter(x=>typeof x==='string'&&QK.test(x)).slice(0,300);if(q.s&&typeof q.s==='object'){Q.s.ur=q.s.ur!==false;Q.s.en=q.s.en!==false;const f=+q.s.fs;if(f>=18&&f<=44)Q.s.fs=f;if(RCI[q.s.rc])Q.s.rc=q.s.rc;Q.s.ao=q.s.ao===true;Q.s.mv=q.s.mv===true;Q.s.dk=q.s.dk===true;if([0.75,1,1.25,1.5,2].includes(q.s.sp))Q.s.sp=q.s.sp}const g=int(q.g);if(g)Q.g=Math.min(20,g);const pg=int(q.pg);if(pg>=1&&pg<=610)Q.pg=pg}
   if(o.qp&&typeof o.qp==='object')for(const k in o.qp)if(DK.test(k)&&Array.isArray(o.qp[k])){const a=[...new Set(o.qp[k].filter(x=>Number.isInteger(x)&&x>0&&x<=604))];if(a.length)s.qp[k]=a}
   if(o.dod&&typeof o.dod==='object')for(const k in o.dod)if(DK.test(k)&&o.dod[k])s.dod[k]=1;
   if(o.dc&&typeof o.dc==='object')for(const k in o.dc)if(DK.test(k)&&o.dc[k]&&typeof o.dc[k]==='object'){const r={};for(const id in o.dc[k]){const n=int(o.dc[k][id]);if(n&&/^[a-z0-9]{1,12}$/.test(id))r[id]=Math.min(1000,n)}if(Object.keys(r).length)s.dc[k]=r}

@@ -41,11 +41,11 @@ function tbDayCount(k){return Math.max((S.tbd||{})[k]||0,k===S.tb.dd?S.tb.dn:0)}
 const tasbihOk=k=>tbDayCount(k)>0||Object.keys(S.dc[k]||{}).length>0||zikrL().some(h=>isDone(k,h.id));
 const tasbihKnown=k=>k===today()||tasbihOk(k)||S.tbFrom&&k>=S.tbFrom;
 const quranOk=k=>isDone(k,'qr')||(S.qp[k]||[]).length>=S.qn.g;
-function colList(){return [{id:'clean',n:'Clean'},{id:'ex',n:'Exercise'},...S.hab.filter(h=>h.id!=='qr').map(h=>({id:h.id,n:h.n,z:isZikr(h)}))]}
+function colList(){return [{id:'clean',n:'Private'},{id:'ex',n:'Exercise'},...S.hab.filter(h=>h.id!=='qr').map(h=>({id:h.id,n:h.n,z:isZikr(h)}))]}
 const colMax=()=>innerWidth<360?1:innerWidth<400?2:3;
 const colsOn=()=>{const L=colList();return S.cols.map(id=>L.find(c=>c.id===id)).filter(Boolean)};
 const yn=(ok,open)=>ok?'<td class="ok">✓</td>':open?'<td>…</td>':'<td class="no">✗</td>';
-function extraCell(c,k,open){if(c.id==='clean')return S.sd[k]==='c'?yn(true):S.sd[k]==='r'?yn(false):'<td class="na">–</td>';if(c.id==='ex')return yn(xDay(k),open);return yn(isDone(k,c.id),open)}
+function extraCell(c,k,open){if(c.id==='clean')return !sinPin()&&S.sd[k]==='c'?yn(true):!sinPin()&&S.sd[k]==='r'?yn(false):'<td class="na">–</td>';if(c.id==='ex')return yn(xDay(k),open);return yn(isDone(k,c.id),open)}
 function namazCell(k){const ps=act(),n=ps.filter(p=>st(k,p.i)==='p').length,m=ps.filter(p=>st(k,p.i)==='m').length,u=ps.length-n-m,past=k<today();
   if(inPer(k))return '<td class="na">excused</td>';
   if(past&&u===ps.length)return `<td class="na">${u} unmarked</td>`;

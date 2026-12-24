@@ -3,7 +3,7 @@
   "appName": "Azan",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#0e4a47",
+    "backgroundColor": "#2a0f23",
     "allowMixedContent": false,
     "webContentsDebuggingEnabled": false
   },

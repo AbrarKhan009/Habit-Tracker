@@ -1,11 +1,13 @@
 {
-  "versionCode": 31,
-  "versionName": "1.12.7",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=31",
+  "versionCode": 43,
+  "versionName": "1.14.5",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=43",
   "notes": [
-    "The app has a new name, Azan: Prayer Times & Dua, with a new icon and opening screen",
-    "New duas with framed cards, shown at the top of the Duas section, in Indo-Pak writing",
-    "Add any dua to the Tasbih counter",
-    "Tasbih now shows today's and all-time counts for each dhikr"
+    "New: How to Pray guides for men and women",
+    "New: Urdu tafsir, Mufti Taqi Usmani's translation as a choice, Paras and Topics",
+    "New: save a surah's recitation and listen offline; continue reading where you left off",
+    "The private clean streak for quitting a habit has its own screen, with an optional lock",
+    "New colours, a What's New list and a welcome guide",
+    "Fixed: recitation continues verse by verse with the playing verse in view, plus layout and phone button fixes"
   ]
 }

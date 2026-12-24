@@ -58,7 +58,7 @@ function duClick(d){
   if(d.dsx!==undefined){$('dsm').remove();return true}
   if(d.dsgo!==undefined){$('dsm').remove();duShare();return true}
   return false}
-function vMore(){return `<div class="card"><div class="tog"><div><b>Scrolling info bar</b><p style="margin:0">Shows next prayer, qaza, streak and goals in a moving line at the top.</p></div><button class="sw ${tkOn()?'on':''}" data-tkon role="switch" aria-checked="${tkOn()}" aria-label="Scrolling info bar"></button></div></div><div class="card"><div class="fgrid">${FTILES}${PTILE}</div></div>`}
+function vMore(){return `<div class="card"><div class="tog"><div><b>Scrolling info bar</b><p style="margin:0">Shows next prayer, qaza, streak and goals in a moving line at the top.</p></div><button class="sw ${tkOn()?'on':''}" data-tkon role="switch" aria-checked="${tkOn()}" aria-label="Scrolling info bar"></button></div></div><div class="card"><div class="fgrid">${FTILES}${PTILE}</div></div><div class="actions"><button class="btn ghost" data-wnopen>✨ What’s New</button><button class="btn ghost" data-wgopen>🧭 App guide</button></div>`}
 const APPURL='https://abrarkhan009.github.io/Habit-Tracker/';
 const PB=[[5,'Initiator'],[10,'Committed'],[15,'Steady'],[20,'Devoted'],[40,'Forty Strong'],[50,'Dedicated'],[100,'Centurion'],[200,'Persistent'],[300,'Resolute'],[500,'Steadfast'],[700,'Unwavering'],[1000,'Thousand Sujood'],[2000,'Pillar of Faith'],[5000,'Mountain of Faith'],[10000,'Lifelong Worshipper']];
 const SBD=[[7,'One Week Strong'],[30,'One Month Strong'],[100,'Hundred Days Strong']];

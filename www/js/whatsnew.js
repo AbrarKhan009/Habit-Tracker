@@ -1,0 +1,59 @@
+/* whatsnew: see README, 'Project structure' */
+/* ---------- What's New (after an update) and the welcome guide (first install) ----------
+   NEW features only. Bug fixes belong in the update notes (scripts/publish.py), never here.
+   For a release with a new feature, add an entry with that release's APPCODE. */
+const WN=[
+  {v:34,i:'🕌',t:'How to Pray',d:'Step-by-step namaz for men and women, with drawings and what to recite.',go:'namaz'},
+  {v:34,i:'📖',t:'Quran Tafsir',d:'Tap Tafsir on any verse to read its explanation in Urdu.',go:'tafsir'},
+  {v:36,i:'📝',t:'Mufti Taqi Usmani',d:'His notes are now in the Tafsir window, and his Urdu translation can be chosen on the Quran screen.',go:'tafsir'},
+  {v:36,i:'🗂',t:'Paras and Topics',d:'Jump to any of the 30 paras, or search the Quran by topic.',go:'quran'},
+  {v:38,i:'🛡',t:'Sin Tracker',d:'Clean Streak is now Sin Tracker: a separate count for each sin, with tips, reasons and a PIN lock.',go:'sin'},
+  {v:40,i:'🔖',t:'Continue reading',d:'Open the Quran again and the app asks if you want to continue from your last verse or mushaf page.',go:'quran'},
+  {v:42,i:'⬇',t:'Offline recitation',d:'Open a surah and tap Offline to save its recitation and listen without internet.',go:'reciter'}
+];
+const WG=[
+  {i:'📖',t:'Read the Quran',d:'Read verse by verse with translation, or open the 15-line mushaf.',go:'quran'},
+  {i:'📚',t:'Understand with Tafsir',d:'In the verse-by-verse view, tap Tafsir on any verse.',go:'tafsir'},
+  {i:'🎙',t:'Listen to recitation',d:'Open a surah, tap 🎙 to choose a reciter, then ▶ to listen.',go:'reciter'},
+  {i:'📿',t:'Duas and Tasbih',d:'Open any dua and tap “Add to Tasbih”, then count it in Tasbih.',go:'duas'},
+  {i:'🕌',t:'How to Pray',d:'Step-by-step namaz guides for men and for women.',go:'namaz'},
+  {i:'🌸',t:'For sisters',d:'Turn on Menstrual Mode in Settings to get your period calendar.',go:'period'}
+];
+/* the last release that had no What's New screen: what an updating phone is assumed to have seen */
+const WN_BASE=31;
+let wgI=0,wnRet=null; /* what to reopen after “Show me” */
+const wnSince=(last,now)=>WN.filter(x=>x.v>last&&x.v<=now);
+function wnModal(html,label){let m=$('wnm');if(!m){m=document.createElement('div');m.id='wnm';m.className='modal';document.body.appendChild(m)}
+  m.innerHTML=`<div class="sheet wns" role="dialog" aria-modal="true" aria-label="${label}">${html}</div>`;wnForget()}
+const wnClose=()=>{const m=$('wnm');if(m)m.remove()};
+let wnLast=null;
+function wnShow(list,all){wnLast=[list,all];wnModal(`<h3>What’s New ✨</h3>${list.map(x=>`<div class="wnr"><i>${x.i}</i><div><b>${x.t}</b><p>${x.d}</p><button class="chip" data-wngo="${x.go}">Show me</button></div></div>`).join('')}<button class="btn wnb" data-wnx>${all?'Close':'Continue'}</button>`,'What is new')}
+/* on start: only for someone who already used the app and has not seen this release */
+function wnCheck(){if(!localStorage.getItem('onb2')||$('onb'))return;const last=+localStorage.getItem('wn')||WN_BASE;
+  if(last>=APPCODE)return;const list=wnSince(last,APPCODE);localStorage.setItem('wn',String(APPCODE));if(list.length)wnShow(list)}
+function wgDraw(){const x=WG[wgI],end=wgI===WG.length-1;
+  wnModal(`<div class="obd">${WG.map((_,i)=>`<i class="${i===wgI?'on':''}"></i>`).join('')}</div><div class="wgp">${x.i}</div><h3>${x.t}</h3><p>${x.d}</p><button class="btn ghost wnb" data-wngo="${x.go}">Show me</button><div class="actions">${wgI?'<button class="btn ghost" data-wgb>Back</button>':'<button class="btn ghost" data-wnx>Skip</button>'}<button class="btn" data-wgn>${end?'Start using the app':'Next ›'}</button></div>`,'Welcome guide')}
+function wgOpen(i){wgI=i||0;wgDraw()}
+/* first install: nothing is "new" to them, so only the guide is shown */
+function wnFirstRun(){localStorage.setItem('wn',String(APPCODE));wgOpen()}
+function wnForget(){wnRet=null;const p=$('wnp');if(p)p.remove()}
+function wnPill(guide){wnForget();wnRet=guide?'guide':'new';const p=document.createElement('button');p.id='wnp';p.className='wnp';p.setAttribute('data-wgr','');p.textContent=guide?'‹ Back to guide':'‹ Back to What’s New';document.body.appendChild(p)}
+/* the phone's Back button and the pill both bring the list back; false when “Show me” was not used */
+function wnBack(){if(!wnRet)return false;const g=wnRet==='guide';wnForget();if(g)wgDraw();else wnShow(...wnLast);return true}
+/* choosing a tab at the bottom means the user has moved on */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tabs button'))wnForget()},true);
+function wnGo(k){
+  if(k==='namaz'||k==='duas'||k==='sin')go(k);
+  else if(k==='period'){go('settings');const e=document.querySelector('[data-mnshow]');e&&e.scrollIntoView({block:'center'})}
+  else if(k==='quran')go('quran');
+  else{S.qn.s.mv=false;go('quran');qOpen('1:1');toast(k==='tafsir'?'Tap “Tafsir” on a verse':'Tap 🎙 to choose a reciter')}}
+function wnClick(d){
+  if(d.wngo){const guide=!!document.querySelector('#wnm .wgp');wnClose();wnGo(d.wngo);wnPill(guide);return true}
+  if(d.wnx!==undefined){wnClose();return true}
+  if(d.wgn!==undefined){if(wgI>=WG.length-1){wnClose();go('today')}else{wgI++;wgDraw()}return true}
+  if(d.wgb!==undefined){wgI=Math.max(0,wgI-1);wgDraw();return true}
+  if(d.wgr!==undefined){wnBack();return true}
+  if(d.wnopen!==undefined){wnShow(WN.filter(x=>x.v<=APPCODE),true);return true}
+  if(d.wgopen!==undefined){wgOpen();return true}
+  return false}
+setTimeout(wnCheck,900);
