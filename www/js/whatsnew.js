@@ -8,19 +8,21 @@ const WN=[
   {v:36,i:'📝',t:'Mufti Taqi Usmani',d:'His notes are now in the Tafsir window, and his Urdu translation can be chosen on the Quran screen.',go:'tafsir'},
   {v:36,i:'🗂',t:'Paras and Topics',d:'Jump to any of the 30 paras, or search the Quran by topic.',go:'quran'},
   {v:38,i:'🛡',t:'Sin Tracker',d:'Clean Streak is now Sin Tracker: a separate count for each sin, with tips, reasons and a PIN lock.',go:'sin'},
-  {v:40,i:'🔖',t:'Continue reading',d:'Open the Quran again and the app asks if you want to continue from your last verse or mushaf page.',go:'quran'},
+  {v:40,i:'🔖',t:'Continue reading',d:'Open the Quran again and the app asks if you want to continue from your last verse or Printed Quran page.',go:'quran'},
   {v:42,i:'⬇',t:'Offline recitation',d:'Open a surah and tap Offline to save its recitation and listen without internet.',go:'reciter'},
   {v:44,i:'🌐',t:'App language',d:'Now choose the app’s language in Settings: English, Urdu or Roman Urdu.',go:'settings'},
   {v:45,i:'🕌',t:'How to Pray in your language',d:'The men’s and women’s prayer guides are now in Urdu and Roman Urdu too.',go:'namaz'},
   {v:46,i:'🔇',t:'Stop the athan with a button',d:'While the athan is playing, press a volume button or the power button to stop it.',go:'settings'},
-  {v:47,i:'⛶',t:'Full screen Quran',d:'Read the mushaf on the full screen. Swipe to turn the page.',go:'quran'},
-  {v:47,i:'📑',t:'Surah page and ruku',d:'The mushaf now shows the surah’s own page number and the ruku you are on.',go:'quran'},
-  {v:47,i:'↕',t:'Your own order',d:'Drag ≡ to arrange your tasbih and duas the way you like.',go:'duas'},
+  {v:47,i:'⛶',t:'Full screen Quran',d:'Read the Printed Quran on the full screen. Swipe to turn the page.',go:'mushaf'},
+  {v:47,i:'📑',t:'Surah page and ruku',d:'The Printed Quran now shows the surah’s own page number and the ruku you are on.',go:'mushaf'},
+  {v:47,i:'↕',t:'Your own order',d:'Drag ≡ to arrange your tasbih and duas the way you like.',go:'tasbih'},
   {v:48,i:'➕',t:'Add duas to Tasbih',d:'Tap Add dua in Tasbih to pick any dua from the Duas section.',go:'tasbih'},
-  {v:49,i:'🗑',t:'Remove from Tasbih',d:'Hold ≡ and drag a dhikr down to Remove.',go:'tasbih'}
+  {v:49,i:'🗑',t:'Remove from Tasbih',d:'Hold ≡ and drag a dhikr down to Remove.',go:'tasbih'},
+  {v:51,i:'🕮',t:'Printed Quran with borders',d:'A decorated border, a line under every line, para name, manzil and ruku numbers in the margin.',go:'mushaf'},
+  {v:54,i:'📖',t:'Choose your Printed Quran',d:'Read the Printed Quran with 13, 15 or 16 lines, whichever you are used to.',go:'quran'}
 ];
 const WG=[
-  {i:'📖',t:'Read the Quran',d:'Read verse by verse with translation, or open the 15-line mushaf.',go:'quran'},
+  {i:'📖',t:'Read the Quran',d:'Read verse by verse with translation, or open the 13, 15 or 16 line Printed Quran.',go:'quran'},
   {i:'📚',t:'Understand with Tafsir',d:'In the verse-by-verse view, tap Tafsir on any verse.',go:'tafsir'},
   {i:'🎙',t:'Listen to recitation',d:'Open a surah, tap 🎙 to choose a reciter, then ▶ to listen.',go:'reciter'},
   {i:'📿',t:'Duas and Tasbih',d:'Open any dua and tap “Add to Tasbih”, then count it in Tasbih.',go:'duas'},
@@ -50,11 +52,14 @@ function wnPill(guide){wnForget();wnRet=guide?'guide':'new';const p=document.cre
 function wnBack(){if(!wnRet)return false;const g=wnRet==='guide';wnForget();if(g)wgDraw();else wnShow(...wnLast);return true}
 /* choosing a tab at the bottom means the user has moved on */
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tabs button'))wnForget()},true);
+/* every “go” value used above needs its own line here; scripts/check.js fails otherwise */
 function wnGo(k){
   if(k==='namaz'||k==='duas'||k==='sin'||k==='settings')go(k);
+  else if(k==='tasbih'){tbSub='dh';go(k);const e=document.querySelector('[data-sort="tb"]');e&&e.scrollIntoView({block:'start'})}
   else if(k==='period'){go('settings');const e=document.querySelector('[data-mnshow]');e&&e.scrollIntoView({block:'center'})}
   else if(k==='quran')go('quran');
-  else{S.qn.s.mv=false;go('quran');qOpen('1:1');toast(k==='tafsir'?'Tap “Tafsir” on a verse':'Tap 🎙 to choose a reciter')}}
+  else if(k==='mushaf'){go('quran');S.qn.s.mv=true;qQuiet();qPage(S.qn.pg||1)}
+  else if(k==='tafsir'||k==='reciter'){S.qn.s.mv=false;go('quran');qOpen('1:1');toast(k==='tafsir'?'Tap “Tafsir” on a verse':'Tap 🎙 to choose a reciter')}}
 function wnClick(d){
   if(d.wngo){const guide=!!document.querySelector('#wnm .wgp');wnClose();wnGo(d.wngo);wnPill(guide);return true}
   if(d.wnx!==undefined){wnClose();return true}

@@ -23,5 +23,12 @@ for (const f of styles) {
   for (const m of css.matchAll(/url\((?!['"]?data)['"]?([^'")]+)/g))
     if (!fs.existsSync(path.join(www, path.dirname(f), m[1]))) fail(f + ': missing ' + m[1]);
 }
+/* every "Show me" button in What's New and the welcome guide must have a screen of its own */
+{
+  const wn = fs.readFileSync(path.join(www, 'js/whatsnew.js'), 'utf8');
+  const handler = wn.slice(wn.indexOf('function wnGo'), wn.indexOf('function wnClick'));
+  for (const m of wn.slice(0, wn.indexOf('const WN_BASE')).matchAll(/go:'(\w+)'/g))
+    if (!handler.includes("'" + m[1] + "'")) fail('whatsnew.js: "Show me" has no screen for ' + m[1]);
+}
 console.log(bad ? bad + ' problem(s)' : 'OK: ' + scripts.length + ' scripts, ' + styles.length + ' stylesheets');
 process.exit(bad ? 1 : 0);

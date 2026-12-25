@@ -1,11 +1,11 @@
 {
-  "versionCode": 49,
-  "versionName": "1.17.2",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=49",
+  "versionCode": 55,
+  "versionName": "1.19.1",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=55",
   "notes": [
-    "New: full screen Quran, with the surah's own page number and ruku.",
-    "New: clearer buttons on the mushaf page.",
-    "New: in Tasbih, add duas, drag to set your own order, or drag one down to remove it.",
-    "Duas can be reordered by dragging."
+    "New: choose your Printed Quran with 13, 15 or 16 lines.",
+    "New: page borders, a line under every line, para name, manzil and ruku signs.",
+    "Quran numbers are now in English.",
+    "Fixed: \"Show me\" in What's New opens the right screen."
   ]
 }

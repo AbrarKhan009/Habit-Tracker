@@ -319,7 +319,7 @@ must be|ضرور|zaroor
 When the bleeding stops, do ghusl and start praying again.|خون رکنے پر غسل کر کے نماز شروع کریں۔|Khoon rukne par ghusl kar ke namaz shuru karein.
 Ibadah you can do now|ابھی یہ عبادات کر سکتی ہیں|Abhi yeh ibadat kar sakti hain
 Dhikr and tasbih, dua and istighfar, salawat on the Prophet ﷺ, listening to the Quran, learning Islamic knowledge and giving sadaqah.|ذکر و تسبیح، دعا و استغفار، درود شریف، قرآن سننا، دین سیکھنا اور صدقہ۔|Zikr o tasbih, dua o istighfar, durood sharif, Quran sunna, deen seekhna aur sadqa.
-Avoid: salah, fasting, touching the mushaf, reciting the Quran (Quranic duas are fine with the intention of dua), entering the masjid, tawaf.|پرہیز: نماز، روزہ، مصحف چھونا، تلاوت (قرآنی دعائیں دعا کی نیت سے جائز)، مسجد میں داخلہ، طواف۔|Parhez: namaz, roza, mushaf chhoona, tilawat (Qurani duas dua ki niyyat se theek), masjid mein jana, tawaf.
+Avoid: salah, fasting, touching the printed Quran, reciting the Quran (Quranic duas are fine with the intention of dua), entering the masjid, tawaf.|پرہیز: نماز، روزہ، چھپا ہوا قرآن چھونا، تلاوت (قرآنی دعائیں دعا کی نیت سے جائز)، مسجد میں داخلہ، طواف۔|Parhez: namaz, roza, Printed Quran chhoona, tilawat (Qurani duas dua ki niyyat se theek), masjid mein jana, tawaf.
 Dates are estimates, not medical advice. For fiqh questions, ask a trusted scholar.|تاریخیں اندازہ ہیں، طبی مشورہ نہیں۔ فقہی سوال کسی معتبر عالم سے پوچھیں۔|Dates andaza hain, medical mashwara nahi. Fiqhi sawaal kisi mo'tabar aalim se poochein.
 Select your favourite dhikr to do every day. Each one you turn on shows on Home with a counter.|روزانہ کے پسندیدہ اذکار چنیں۔ جو آن کریں وہ ہوم پر کاؤنٹر کے ساتھ دکھے گا۔|Apne pasandeeda rozana azkar chunein. Jo on karein woh Home par counter ke saath dikhega.
 Count per day|روزانہ تعداد|Rozana count
@@ -744,8 +744,11 @@ Search surah, e.g. Yaseen|سورت تلاش کریں، مثلاً یٰس|Surah s
 Search surah|سورت تلاش کریں|Surah search karein
 Today: {} of {} {} read|آج: {} میں سے {} {} پڑھے|Aaj: {} of {} {} parhe
 A page counts when it stays on screen for a few seconds. Change the goal under More → Goals.|صفحہ چند سیکنڈ اسکرین پر رہے تو شمار ہوتا ہے۔ ہدف مزید → اہداف میں بدلیں۔|Page kuch second screen par rahe to count hota hai. Goal Mazeed → Goals mein badlein.
-IndoPak mushaf · 15 lines|انڈو پاک مصحف · 15 سطر|IndoPak mushaf · 15 lines
-Open the mushaf · page {} of|مصحف کھولیں · صفحہ {}|Mushaf kholein · page {}
+Printed Quran · {} lines|چھپا ہوا قرآن · {} سطر|Printed Quran · {} lines
+{} lines|{} سطر|{} lines
+Choose your Printed Quran|اپنا چھپا ہوا قرآن چنیں|Apna Printed Quran chunein
+Read the Printed Quran with 13, 15 or 16 lines, whichever you are used to.|چھپا ہوا قرآن 13، 15 یا 16 سطر میں پڑھیں، جس کی آپ کو عادت ہو۔|Printed Quran 13, 15 ya 16 line mein parhein, jis ki aap ko aadat ho.
+Open Printed Quran · page {} of|چھپا ہوا قرآن کھولیں · صفحہ {}|Printed Quran kholein · page {}
 Surahs|سورتیں|Surahs
 Paras|پارے|Paras
 Topics|موضوعات|Topics
@@ -776,14 +779,14 @@ Smaller Arabic|عربی چھوٹی|Arabi chhoti
 Bigger Arabic|عربی بڑی|Arabi bari
 Recitation speed|تلاوت کی رفتار|Tilawat ki speed
 Arabic only|صرف عربی|Sirf Arabi
-Mushaf|مصحف|Mushaf
+Printed Quran|چھپا ہوا قرآن|Printed Quran
 Play surah|سورت سنیں|Surah sunein
 Offline|آف لائن|Offline
 Light page|روشن صفحہ|Light page
 Dark page|تاریک صفحہ|Dark page
 Verse by verse view|آیت بہ آیت|Aayat ba aayat
 Go to page|صفحے پر جائیں|Page par jayein
-Page {} of 610 · swipe to turn|صفحہ {} از 610 · سوائپ کریں|Page {} of 610 · swipe karein
+Page {} of {} · swipe to turn|صفحہ {} از {} · سوائپ کریں|Page {} of {} · swipe karein
 Swipe right for the next page, left for the previous one, or type a page number. A page counts toward your goal after a few seconds on screen.|اگلے صفحے کو دائیں، پچھلے کو بائیں سوائپ کریں، یا نمبر لکھیں۔|Agle page ko right, pichhle ko left swipe karein, ya page number likhein. Kuch second baad page goal mein count hota hai.
 Could not load the Quran files|قرآن فائلیں لوڈ نہ ہوئیں|Quran files load nahi huin
 Pause|روکیں|Pause
@@ -924,10 +927,10 @@ His notes are now in the Tafsir window, and his Urdu translation can be chosen o
 Paras and Topics|پارے اور موضوعات|Paras aur Topics
 Jump to any of the 30 paras, or search the Quran by topic.|30 پاروں میں سے کسی پر جائیں یا موضوع سے تلاش کریں۔|30 paron mein se kisi par jayein ya topic se search karein.
 Clean Streak is now Sin Tracker: a separate count for each sin, with tips, reasons and a PIN lock.|Clean Streak اب گناہ ٹریکر ہے: ہر گناہ کی الگ گنتی، مشورے، وجوہات اور PIN لاک۔|Clean Streak ab Sin Tracker hai: har gunah ki alag ginti, tips, wajuhaat aur PIN lock.
-Open the Quran again and the app asks if you want to continue from your last verse or mushaf page.|قرآن دوبارہ کھولیں تو ایپ پچھلی آیت یا صفحے سے جاری رکھنے کا پوچھتی ہے۔|Quran dobara kholein to app pichhli aayat ya page se jaari rakhne ka poochti hai.
+Open the Quran again and the app asks if you want to continue from your last verse or Printed Quran page.|قرآن دوبارہ کھولیں تو ایپ پچھلی آیت یا صفحے سے جاری رکھنے کا پوچھتی ہے۔|Quran dobara kholein to app pichhli aayat ya page se jaari rakhne ka poochti hai.
 Open a surah and tap Offline to save its recitation and listen without internet.|سورت کھول کر آف لائن دبائیں، تلاوت محفوظ کریں اور بغیر انٹرنیٹ سنیں۔|Surah khol kar Offline dabayein, tilawat save karein aur bina internet sunein.
 Read the Quran|قرآن پڑھیں|Quran parhein
-Read verse by verse with translation, or open the 15-line mushaf.|ترجمے کے ساتھ آیت بہ آیت پڑھیں، یا 15 سطر والا مصحف کھولیں۔|Tarjume ke saath aayat ba aayat parhein, ya 15 line mushaf kholein.
+Read verse by verse with translation, or open the 13, 15 or 16 line Printed Quran.|ترجمے کے ساتھ آیت بہ آیت پڑھیں، یا 13، 15 یا 16 سطر والا چھپا ہوا قرآن کھولیں۔|Tarjume ke saath aayat ba aayat parhein, ya 13, 15 ya 16 line Printed Quran kholein.
 Understand with Tafsir|تفسیر سے سمجھیں|Tafseer se samjhein
 In the verse-by-verse view, tap Tafsir on any verse.|آیت بہ آیت منظر میں کسی آیت پر تفسیر دبائیں۔|Aayat ba aayat view mein kisi aayat par Tafseer dabayein.
 Listen to recitation|تلاوت سنیں|Tilawat sunein
@@ -1005,7 +1008,7 @@ repeats weekly|ہر ہفتے|har hafte
 {}/{} prayers|{}/{} نمازیں|{}/{} namazein
 {}/{} goals|{}/{} اہداف|{}/{} goals
 are|ہیں|hain
-Open the mushaf · page {} of {}|مصحف کھولیں · صفحہ {} از {}|Mushaf kholein · page {} of {}
+Open Printed Quran · page {} of {}|چھپا ہوا قرآن کھولیں · صفحہ {} از {}|Printed Quran kholein · page {} of {}
 99 Names|99 نام|99 Asma
 Athan & alerts|اذان اور اطلاعات|Azan aur alerts
 City list:|شہروں کی فہرست:|Shehron ki list:
@@ -1182,9 +1185,11 @@ Reset order|ترتیب واپس لائیں|Tarteeb wapas layein
 Drag to reorder|ترتیب بدلنے کے لیے کھینچیں|Tarteeb badalne ke liye khainchein
 Order reset|ترتیب واپس آ گئی|Tarteeb wapas aa gayi
 Full screen Quran|پوری اسکرین پر قرآن|Full screen Quran
-Read the mushaf on the full screen. Swipe to turn the page.|مصحف پوری اسکرین پر پڑھیں۔ صفحہ بدلنے کے لیے سوائپ کریں۔|Mushaf poori screen par parhein. Safha badalne ke liye swipe karein.
+Printed Quran with borders|بارڈر والا چھپا ہوا قرآن|Border wala Printed Quran
+A decorated border, a line under every line, para name, manzil and ruku numbers in the margin.|خوبصورت بارڈر، ہر سطر کے نیچے لکیر، پارے کا نام، منزل اور حاشیے میں رکوع کے نمبر۔|Khoobsurat border, har line ke neeche lakeer, para ka naam, manzil aur hashiye mein ruku ke number.
+Read the Printed Quran on the full screen. Swipe to turn the page.|چھپا ہوا قرآن پوری اسکرین پر پڑھیں۔ صفحہ بدلنے کے لیے سوائپ کریں۔|Printed Quran poori screen par parhein. Safha badalne ke liye swipe karein.
 Surah page and ruku|سورت کا صفحہ اور رکوع|Surah ka safha aur ruku
-The mushaf now shows the surah’s own page number and the ruku you are on.|مصحف میں اب سورت کا اپنا صفحہ نمبر اور رکوع بھی نظر آتا ہے۔|Mushaf mein ab surah ka apna page number aur ruku bhi nazar aata hai.
+The Printed Quran now shows the surah’s own page number and the ruku you are on.|چھپے ہوئے قرآن میں اب سورت کا اپنا صفحہ نمبر اور رکوع بھی نظر آتا ہے۔|Printed Quran mein ab surah ka apna page number aur ruku bhi nazar aata hai.
 Your own order|آپ کی اپنی ترتیب|Aap ki apni tarteeb
 Drag ≡ to arrange your tasbih and duas the way you like.|≡ کو کھینچ کر تسبیح اور دعاؤں کو اپنی پسند کی ترتیب دیں۔|≡ ko khainch kar tasbih aur duaon ko apni pasand ki tarteeb dein.
 ＋ Add dua|＋ دعا شامل کریں|＋ Dua shamil karein
