@@ -13,7 +13,8 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 **This section is the truth. Everything below it is older history and may be out of date.**
 
 ### Where things stand
-- Published: **1.16.1 (versionCode 46)**. The live `version.json` is in `docs/`. The next release needs code 47 or higher.
+- Published: **1.17.2 (versionCode 49)**. The live `version.json` is in `docs/`. The next release needs code 50 or higher.
+- **25 Dec 2026, 1.17.2 (49) published:** drag a Tasbih card to the Remove bar (`S.ord.hid`); also Add dua in Tasbih, smoother drag, full screen bar no longer covers lines, surah page under the page number. mushaf named buttons, full screen, surah page and ruku (`www/quran/ruku.json` from Tanzil.net, CC BY 3.0), drag to reorder Tasbih Adhkar and Duas (`S.ord`). Ruku numbers not yet checked here against a printed Quran.
 - 1.16.1: volume and power buttons stop the athan (`AthanService.watchButtons`). Button behaviour on a phone has not been confirmed here.
 - Branch `main`; work is committed there and GitHub Pages serves `docs/`.
 - App name "Azan: Prayer Times & Dua" (icon label "Azan"). Package id, repo name and APK file name are still the old ones on purpose, so updates keep working.

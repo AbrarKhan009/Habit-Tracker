@@ -6,7 +6,7 @@ let QD=null,qLoading=null,qSur=null,qList='all',qFind='',qAud=null,qPlay=null,qV
 const pad3=n=>String(n).padStart(3,'0'),arNum=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function qLoad(){if(QD)return Promise.resolve(QD);if(qLoading)return qLoading;
   const g=f=>fetch('quran/'+f+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-  qLoading=Promise.all(['meta','ar','ur','en','mp','urtq','topics'].map(g)).then(([m,ar,ur,en,mp,urtq,tp])=>{const W=[],WK=[];ar.forEach((S_,i)=>S_.forEach((A,j)=>A.forEach(w=>{W.push(w);WK.push((i+1)+':'+(j+1))})));QD={m,ar,ur,en,mp,urtq,tp,W,WK};return QD}).catch(e=>{qLoading=null;throw e});return qLoading}
+  qLoading=Promise.all(['meta','ar','ur','en','mp','urtq','topics','ruku'].map(g)).then(([m,ar,ur,en,mp,urtq,tp,ru])=>{const W=[],WK=[];ar.forEach((S_,i)=>S_.forEach((A,j)=>A.forEach(w=>{W.push(w);WK.push((i+1)+':'+(j+1))})));QD={m,ar,ur,en,mp,urtq,tp,ru,W,WK};return QD}).catch(e=>{qLoading=null;throw e});return qLoading}
 /* two Urdu translations; the user's choice is kept in S.qn.s.tr */
 const qTq=()=>S.qn.s.tr==='tq',qUr=(s,j)=>(qTq()?QD.urtq:QD.ur)[s-1][j],qUrBy=()=>qTq()?'Mufti Taqi Usmani':'Fateh Muhammad Jalandhari';
 /* where each para starts in the IndoPak mushaf */
@@ -17,7 +17,7 @@ let qAsk=true;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){qAsk=true;if(qSaveT){clearTimeout(qSaveT);qSaveT=null;save()}}else if(view==='quran'&&!qSur&&!qPg)render()});
 function qResume(){if(!qAsk||!S.qn.l)return;qAsk=false;setTimeout(()=>{if(view!=='quran'||qSur||qPg||$('gsh')||$('wnm'))return;
   const[s,a]=S.qn.l.split(':').map(Number),p=S.qn.lm==='p';
-  shOpen(`<h3>Continue where you left off?</h3><p><b>${esc(QD.m[s-1][1])}</b> · ${p?'mushaf page '+S.qn.pg:'verse '+a}</p><div class="actions" style="margin-top:12px"><button class="btn" data-qresume>Continue</button><button class="btn ghost" data-shx>Not now</button></div>`)},200)}
+  shOpen(`<h3>Continue where you left off?</h3><p><b>${esc(QD.m[s-1][1])}</b> · ${p?'mushaf page '+S.qn.pg:'verse '+a}</p>${p?`<p>Surah page ${S.qn.pg-QD.m[s-1][5][0]+1} of ${QD.m[s-1][5][QD.m[s-1][4]-1]-QD.m[s-1][5][0]+1}</p>`:''}<div class="actions" style="margin-top:12px"><button class="btn" data-qresume>Continue</button><button class="btn ghost" data-shx>Not now</button></div>`)},200)}
 const qToday=()=>(S.qp[today()]||[]).length;
 const qTopA=()=>{if(window.scrollY<60)return null;const el=[...document.querySelectorAll('.ay')].find(e=>e.getBoundingClientRect().bottom>80);return el?+el.dataset.a:null};
 function qAddPages(ps){const t=today(),a=new Set(S.qp[t]||[]),n=a.size;ps.forEach(p=>a.add(p));if(a.size===n)return;S.qp[t]=[...a];
@@ -37,7 +37,7 @@ function qIndex(){const M=QD.m,l=S.qn.l,[ls,la]=l?l.split(':').map(Number):[0,0]
   <button class="card qcont" data-qmp="${S.qn.pg}"><small>IndoPak mushaf · 15 lines</small><b>Open the mushaf · page ${S.qn.pg} of 610</b><span>📖</span></button>
   <div class="segtab"><button class="${qList==='all'?'on':''}" data-qlist="all">Surahs</button><button class="${qList==='pa'?'on':''}" data-qlist="pa">Paras</button><button class="${qList==='tp'?'on':''}" data-qlist="tp">Topics</button><button class="${qList==='bm'?'on':''}" data-qlist="bm">Bookmarks (${S.qn.b.length})</button></div>
   <div id="qlist">${qRows()}</div>
-  <p class="note">Arabic text, page layout and font: IndoPak Nastaleeq script and the 15-line Qudratullah mushaf layout, from the Quranic Universal Library (QUL, Tarteel). Page numbers follow this 610-page mushaf. Urdu: Fateh Muhammad Jalandhari or Mufti Taqi Usmani. English: Saheeh International. Recitation streamed from everyayah.com (needs internet). Tafsir: Tafsir-e-Usmani (text from Quran.com) and Mufti Taqi Usmani’s notes; a few verses also have Ma’ariful Quran scans. Taqi Usmani text and topic list: Quran-Text-with-Translations-And-Tafsirs (GitHub).</p>`}
+  <p class="note">Ruku divisions: Tanzil.net (CC BY 3.0). Arabic text, page layout and font: IndoPak Nastaleeq script and the 15-line Qudratullah mushaf layout, from the Quranic Universal Library (QUL, Tarteel). Page numbers follow this 610-page mushaf. Urdu: Fateh Muhammad Jalandhari or Mufti Taqi Usmani. English: Saheeh International. Recitation streamed from everyayah.com (needs internet). Tafsir: Tafsir-e-Usmani (text from Quran.com) and Mufti Taqi Usmani’s notes; a few verses also have Ma’ariful Quran scans. Taqi Usmani text and topic list: Quran-Text-with-Translations-And-Tafsirs (GitHub).</p>`}
 function qRows(){const M=QD.m;
   if(qList==='bm'){const b=S.qn.b;return b.length?b.map(x=>{const[s,a]=x.split(':').map(Number);return `<button class="qrow" data-qopen="${x}"><span class="qn">${s}:${a}</span><span class="qt"><b>${esc(M[s-1][1])}</b><small>${esc((QD.en[s-1][a-1]||'').slice(0,90))}…</small></span></button>`}).join(''):'<p class="sub">No bookmarks yet. Tap 🔖 on a verse to save it.</p>'}
   if(qList==='pa')return QPARA.map((k,i)=>{const[s,a]=k.split(':').map(Number);return `<button class="qrow" data-qopen="${k}"><span class="qn">${i+1}</span><span class="qt"><b>Para ${i+1}</b><small>Starts at ${esc(M[s-1][1])} ${k}</small></span><span class="qa" lang="ar">${QD.ar[s-1][a-1].slice(0,2).join(' ')}</span></button>`}).join('');
@@ -58,21 +58,40 @@ function qBar(s,m,Q){return `<div class="qbar"><button class="ib" data-qback ari
   <div class="qtools">${Q.ao?'':`<button class="${Q.ur?'on':''}" data-qtog="ur" aria-pressed="${Q.ur}">اردو</button><button class="${Q.en?'on':''}" data-qtog="en" aria-pressed="${Q.en}">English</button>`}<button class="${Q.ao?'on':''}" data-qtog="ao" aria-pressed="${Q.ao}">Arabic only</button><button data-qtf="${s}:0">📚 Tafsir</button><button data-qmv>📖 Mushaf</button><button data-qfs="-2" aria-label="Smaller Arabic">A−</button><button data-qfs="2" aria-label="Bigger Arabic">A+</button><button data-qrc>🎙 ${esc(RCS[Q.rc]||'Reciter')}</button><button data-qsp aria-label="Recitation speed">⏩ ${Q.sp}×</button><button data-qall>▶ Play surah</button><button data-qoff>⬇ Offline</button></div>`}
 function qFoot(s){return `<div class="actions qnav">${s>1?`<button class="btn ghost" data-qopen="${s-1}:1">‹ ${esc(QD.m[s-2][1])}</button>`:''}${s<114?`<button class="btn" data-qopen="${s+1}:1">${esc(QD.m[s][1])} ›</button>`:''}</div>`}
 /* ---------- v1.9: IndoPak 15-line mushaf ---------- */
-const qWords=(f,l)=>{let h='';for(let i=f;i<=l;i++)h+=`<span>${QD.W[i-1]}</span>`;return h};
+/* ruku: QD.ru[surah-1] holds the first verse of every ruku (Tanzil metadata) */
+const qRukuOf=(s,a)=>QD.ru[s-1].filter(x=>x<=a).length;
+/* true when word i is the last word of a ruku */
+function qRukuEnd(i){const k=QD.WK[i-1];if(QD.WK[i]===k)return false;const[s,a]=k.split(':').map(Number);return a===QD.m[s-1][4]||QD.ru[s-1].includes(a+1)}
+const qWords=(f,l)=>{let h='';for(let i=f;i<=l;i++)h+=`<span>${QD.W[i-1]}${qRukuEnd(i)?'<i class="rk">ع</i>':''}</span>`;return h};
+let qFull=false,qFbar=false;
+/* the page is fitted again each time, so the bar never covers a line */
+function qFbarSet(on){qFbar=on;document.body.classList.toggle('qfbar-on',on);qFit()}
+/* for every surah on a page: its own page number and the rukus shown */
+function qWhere(p){const at={};QD.mp[p-1].forEach(x=>{if(typeof x[0]!=='number')return;for(let i=x[0];i<=x[1];i++){const[s,a]=QD.WK[i-1].split(':').map(Number),r=qRukuOf(s,a),o=at[s]||(at[s]=[r,r]);o[1]=r}});
+  return Object.keys(at).map(Number).map(s=>{const m=QD.m[s-1],first=m[5][0],last=m[5][m[4]-1],[a,b]=at[s],n=QD.ru[s-1].length;
+    return `<span class="qwh"><span>${esc(m[1])} page ${p-first+1} of ${last-first+1}</span> · <span>${a===b?`Ruku ${a} of ${n}`:`Ruku ${a}–${b} of ${n}`}</span></span>`}).join('')}
+/* the surah's own page number, under the Quran page number */
+function qSurPg(p){const ids=[...new Set(QD.mp[p-1].filter(x=>typeof x[0]==='number').map(x=>+QD.WK[x[0]-1].split(':')[0]))];
+  return `<div class="qsp">${ids.map(s=>{const m=QD.m[s-1],f=m[5][0];return `<span>${esc(m[1])}: ${p-f+1} of ${m[5][m[4]-1]-f+1}</span>`}).join('')}</div>`}
 function qMushaf(){const p=qPg,L=QD.mp[p-1],M=QD.m,ss=[...new Set(L.filter(x=>typeof x[0]==='number').map(x=>+QD.WK[x[0]-1].split(':')[0]))];
   const lines=L.map(x=>x[0]==='s'?`<div class="msh">سُورَةُ ${M[x[1]-1][0]}</div>`:x[0]==='b'?`<div class="ml c">${qWords(1,4)}</div>`:`<div class="ml${x[2]?' c':''}">${qWords(x[0],x[1])}</div>`).join('');
-  return `<div class="qbar"><button class="ib" data-qback aria-label="Back to surah list">‹</button><div class="lbl"><b>${ss.map(s=>esc(M[s-1][1])).join(' · ')}</b><small>Page ${p} of 610 · swipe to turn</small></div><button class="ib" data-qsl aria-label="All surahs">☷</button><button class="ib" data-qdk aria-label="${S.qn.s.dk?'Light page':'Dark page'}">${S.qn.s.dk?'☀':'☾'}</button><button class="ib" data-qvv aria-label="Verse by verse view">☰</button></div>
+  return `<div class="qbar"><button class="ib" data-qback aria-label="Back to surah list">‹</button><div class="lbl"><b>${ss.map(s=>esc(M[s-1][1])).join(' · ')}</b><small>Page ${p} of 610 · swipe to turn</small>${qWhere(p)}</div><button class="ib" data-qdk aria-label="${S.qn.s.dk?'Light page':'Dark page'}">${S.qn.s.dk?'☀':'☾'}</button></div>
+  <div class="mact"><button data-qsl><i>☷</i><b>Surah list</b></button><button data-qvv><i>📖</i><b>Translation & Tafsir</b><small>with recitation</small></button><button data-qfull><i>⛶</i><b>Full screen</b></button></div>
   <div class="mpg${S.qn.s.dk?' dk':''}" id="mpg" lang="ar" style="${qFs?'font-size:'+qFs+'px':''}">${lines}</div>
-  <div class="mnav"><button class="btn" data-qpg="1" ${p>=610?'disabled':''}>‹ Next</button><input id="qpgin" type="number" inputmode="numeric" min="1" max="610" value="${p}" aria-label="Go to page"><button class="btn ghost" data-qpg="-1" ${p<=1?'disabled':''}>Previous ›</button></div>
-  <p class="note">Swipe right for the next page, left for the previous one, or type a page number. A page counts toward your goal after a few seconds on screen.</p>`}
-function qFit(){const p=$('mpg');if(!p)return;const go=()=>{const e=$('mpg');if(!e)return;e.style.fontSize='20px';e.classList.add('meas');let mx=0;e.querySelectorAll('.ml').forEach(l=>{mx=Math.max(mx,l.getBoundingClientRect().width)});e.classList.remove('meas');
-  const cs=getComputedStyle(e),av=e.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;if(mx>0){const n=e.querySelectorAll('.ml').length,full=e.querySelectorAll('.ml:not(.c)').length;let fs=20*av/mx;if(!full||n<8)fs=Math.min(fs,av/11);qFs=full&&n>=8?fs:qFs;e.style.fontSize=Math.max(12,Math.min(fs,60))+'px'}};
+  <div class="mnav"><button class="btn" data-qpg="1" ${p>=610?'disabled':''}>‹ Next</button><input id="qpgin" type="number" inputmode="numeric" min="1" max="610" value="${p}" aria-label="Go to page"><button class="btn ghost" data-qpg="-1" ${p<=1?'disabled':''}>Previous ›</button></div>${qSurPg(p)}
+  <p class="note">Swipe right for the next page, left for the previous one, or type a page number. A page counts toward your goal after a few seconds on screen.</p>
+  <div class="qffoot${S.qn.s.dk?' dk':''}">${qWhere(p)}<span class="qfpg">${p}</span></div>
+  <div class="qfbar"><div class="qfrow"><button class="btn ghost" data-qfull>✕ Exit</button><span>Swipe to turn the page</span><button class="btn ghost" data-qdk>${S.qn.s.dk?'☀':'☾'}</button></div>
+  <div class="mnav"><button class="btn" data-qpg="1" ${p>=610?'disabled':''}>‹ Next</button><input id="qpgfs" type="number" inputmode="numeric" min="1" max="610" value="${p}" aria-label="Go to page"><button class="btn ghost" data-qpg="-1" ${p<=1?'disabled':''}>Previous ›</button></div>${qSurPg(p)}</div>`}
+document.addEventListener('click',e=>{if(qFull&&e.target.closest&&e.target.closest('#mpg')){qFbarSet(!qFbar)}});
+function qFit(){const p=$('mpg');if(!p)return;const go=()=>{const e=$('mpg');if(!e)return;const fb=document.querySelector('.qfbar');document.documentElement.style.setProperty('--qfbh',(qFull&&qFbar&&fb?fb.offsetHeight:0)+'px');e.style.fontSize='20px';e.classList.add('meas');let mx=0;e.querySelectorAll('.ml').forEach(l=>{mx=Math.max(mx,l.getBoundingClientRect().width)});e.classList.remove('meas');
+  const cs=getComputedStyle(e),av=e.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;if(mx>0){const n=e.querySelectorAll('.ml').length,full=e.querySelectorAll('.ml:not(.c)').length;let fs=20*av/mx;if(qFull)fs=Math.min(fs,(e.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/(n*1.9));if(!full||n<8)fs=Math.min(fs,av/11);qFs=full&&n>=8?fs:qFs;e.style.fontSize=Math.max(12,Math.min(fs,60))+'px'}};
   go();if(document.fonts&&document.fonts.load)document.fonts.load('20px IndoPak').then(go,()=>{})}
 function qPage(p){p=Math.max(1,Math.min(610,p|0));if(!QD){qLoad().then(()=>qPage(p),()=>toast('Could not load the Quran files'));return}
   qLeave();tbFullShow(false);view='quran';qSur=null;qPg=p;qPgT=Date.now();S.qn.pg=p;S.qn.lm='p';const L=QD.mp[p-1].find(x=>typeof x[0]==='number');if(L)S.qn.l=QD.WK[L[0]-1];qQuiet();render();window.scrollTo(0,0);requestAnimationFrame(qFit)}
 (function(){let x0=null,y0=0;document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('#mpg');x0=t?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
   document.addEventListener('touchend',e=>{if(x0===null||!qPg)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)qPage(qPg+(dx>0?1:-1))},{passive:true})})();
-document.addEventListener('change',e=>{if(e.target.id==='qpgin'){const v=+e.target.value;if(v>=1&&v<=610)qPage(v);else e.target.value=qPg}});
+document.addEventListener('change',e=>{if(e.target.id==='qpgin'||e.target.id==='qpgfs'){const v=+e.target.value;if(v>=1&&v<=610)qPage(v);else e.target.value=qPg}});
 window.addEventListener('resize',()=>{if(qPg){qFs=0;qFit()}});
 function qOpen(k){const[s,a]=String(k).split(':').map(Number);if(!(s>=1&&s<=114))return;if(!QD){qLoad().then(()=>qOpen(k),()=>toast('Could not load the Quran files'));return}
   if(S.qn.s.mv){qPage(QD.m[s-1][5][(a||1)-1]||1);return}
@@ -103,6 +122,7 @@ function qClick(d){
   if(d.qopen){const m=$('qsm');m&&m.remove();qOpen(d.qopen);return true}
   if(d.qdk!==undefined){S.qn.s.dk=!S.qn.s.dk;qQuiet();render();return true}
   if(d.qsl!==undefined){qSurPick();return true}
+  if(d.qfull!==undefined){qFull=!qFull;qFbar=qFull;qFs=0;render();window.scrollTo(0,0);if(qFull)setTimeout(()=>{if(qFull&&qFbar)qFbarSet(false)},2500);return true}
   if(d.qslx!==undefined){const m=$('qsm');m&&m.remove();return true}
   if(d.qcont!==undefined){qOpen(S.qn.l||'1:1');return true}
   if(d.qback!==undefined){qLeave();qSur=null;qPg=null;render();window.scrollTo(0,0);return true}

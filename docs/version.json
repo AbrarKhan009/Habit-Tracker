@@ -1,8 +1,11 @@
 {
-  "versionCode": 46,
-  "versionName": "1.16.1",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=46",
+  "versionCode": 49,
+  "versionName": "1.17.2",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=49",
   "notes": [
-    "New: while the athan is playing, press a volume button or the power button to stop it."
+    "New: full screen Quran, with the surah's own page number and ruku.",
+    "New: clearer buttons on the mushaf page.",
+    "New: in Tasbih, add duas, drag to set your own order, or drag one down to remove it.",
+    "Duas can be reordered by dragging."
   ]
 }

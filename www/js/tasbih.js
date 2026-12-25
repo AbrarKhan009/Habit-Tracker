@@ -6,14 +6,21 @@ const dhk=id=>{if(id==='sa')id='sw';if(/^n\d{1,2}$/.test(id)){const x=NM[+id.sli
 /* duas the user added from the Duas section; kept in S.tb.my so they sync */
 const tbMine=()=>S.tb.my||[];
 const tbRow=m=>[m.id,m.a,m.n,m.e];
-const tbList=()=>[...DH,...tbMine().map(tbRow)];
+const tbAll=()=>[...DH,...tbMine().map(tbRow)];
+const tbList=()=>ordBy(tbAll().filter(x=>!tbHid(x[0])),x=>x[0],S.ord.tb);
+const tbHid=id=>(S.ord.hid||[]).includes(id);
+/* after a removal the counter must not stay on the dhikr that has gone */
+function tbAfterRemove(id){if(S.tb.i===id){S.tb.i=tbList()[0][0];S.tb.c=0;S.tb.r=0}}
+/* built-in dhikr are only hidden (Add dua brings them back); added duas are taken off the list */
+function tbRemove(id){if(tbList().length<2){toast('Keep at least one dhikr');return}
+  if(id[0]==='u')tbDrop(id);else S.ord.hid=[...(S.ord.hid||[]),id];tbAfterRemove(id);toast('Removed from Tasbih')}
 const tbKey=a=>{let h=5381;for(const c of a)h=((h*33)^c.codePointAt(0))>>>0;return 'u'+h.toString(36)};
 const tbHas=x=>tbMine().some(m=>m.id===tbKey(x.a));
 function tbToggle(x){const id=tbKey(x.a),L=tbMine();
   if(L.some(m=>m.id===id)){tbDrop(id);toast('Removed from Tasbih');return}
   if(L.length>=30){toast('Maximum 30 duas in Tasbih, remove one first');return}
   S.tb.my=[...L,{id,n:x.t.slice(0,80),a:x.a.slice(0,1500),e:(x.e||'').slice(0,800)}];save();toast('Added to Tasbih')}
-function tbDrop(id){S.tb.my=tbMine().filter(m=>m.id!==id);delete S.tb.tg[id];if(S.tb.i===id){S.tb.i='sb';S.tb.c=0;S.tb.r=0}save()}
+function tbDrop(id){S.tb.my=tbMine().filter(m=>m.id!==id);delete S.tb.tg[id];tbAfterRemove(id);save()}
 let tbSub='dh';
 /* every dhikr has its own target: SubhanAllah and Alhamdulillah 33, Allahu Akbar 34, all others 3, unless the user chose a number */
 const defT=id=>id==='sb'||id==='hd'?33:id==='ak'?34:3;
@@ -33,7 +40,9 @@ function vTasbih(){tbDay();const T=S.tb,x=dhk(T.i),tg=tgOf(T.i);
   <div class="tbts">${[33,34,3,100].map(n=>`<button class="${tg===n?'on':''}" data-tbt="${n}" aria-label="Target ${n}">${n}</button>`).join('')}<button class="${[33,34,3,100].includes(tg)?'':'on'}" data-tbcu aria-label="Your own number">✎ ${[33,34,3,100].includes(tg)?'Own':tg}</button><button data-tbreset aria-label="Reset count">↺</button><button data-tbfull aria-label="Full screen">⛶</button></div>
   <div class="tbop"><button class="${T.v?'on':''}" data-tbv aria-pressed="${T.v}">📳 Vibration ${T.v?'on':'off'}</button><button class="${T.an?'on':''}" data-tban aria-pressed="${T.an}">⏭ Auto next ${T.an?'on':'off'}</button></div>
   <div class="segtab"><button class="${tbSub==='dh'?'on':''}" data-tbsub="dh">Adhkar</button><button class="${tbSub==='nm'?'on':''}" data-tbsub="nm">99 Names</button></div>
-  ${L.map(y=>`<button class="tbi ${T.i===y[0]?'on':''}" data-tbi="${y[0]}">${tbSub==='nm'?`<span class="qn">${y[0].slice(1)}</span>`:''}<span class="tbm"><span class="tba2${tbMy(y)?' my':''}" lang="ar" dir="rtl">${tbShort(y)}</span><b>${esc(y[2])}</b><small>${tbLong(y)?'Full text in full screen ⛶':esc(y[3])}</small></span><span class="ck">${T.i===y[0]?'✓':''}</span></button>`).join('')}
+  <div${tbSub==='dh'?' data-sort="tb"':''}>${L.map(y=>`<button class="tbi ${T.i===y[0]?'on':''}" data-tbi="${y[0]}" data-k="${y[0]}">${tbSub==='nm'?`<span class="qn">${y[0].slice(1)}</span>`:''}<span class="tbm"><span class="tba2${tbMy(y)?' my':''}" lang="ar" dir="rtl">${tbShort(y)}</span><b>${esc(y[2])}</b><small>${tbLong(y)?'Full text in full screen ⛶':esc(y[3])}</small></span><span class="ck">${T.i===y[0]?'✓':''}</span>${tbSub==='dh'?DRG:''}</button>`).join('')}</div>
+  ${tbSub==='dh'?'<button class="btn tbaddbtn" data-tbadd>＋ Add dua</button>':''}
+  ${tbSub==='dh'&&ordChanged(tbAll().map(x=>x[0]),S.ord.tb)?'<button class="btn ghost" data-ordx="tb">Reset order</button>':''}
   ${tbSub==='dh'&&tbMy(x)?'<button class="btn ghost" data-tbrm>Remove this dua from Tasbih</button>':''}
   <p class="note">Tap a dhikr or a Name to count it. Targets: SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 34, the rest 3 — or tap ✎ to type your own number for the dhikr you are on. With Auto next on, finishing a round moves to the next dhikr. ↺ resets the current count and rounds; totals stay.</p>`}
 function tbUpd(){const T=S.tb;document.querySelectorAll('.tbn').forEach(e=>e.textContent=T.c);const fg=$('tbfg');if(fg)fg.style.strokeDashoffset=TBC*(1-Math.min(1,T.c/tgOf(T.i)));const r=$('tbr');if(r)r.textContent=`${tbStat()}`;if(view==='tasbih')$('tot').textContent=T.dn}
@@ -58,3 +67,50 @@ function tbClick(d){
   if(d.tban!==undefined){S.tb.an=!S.tb.an;qQuiet();render();return true}
   if(d.tbi){if(S.tb.i!==d.tbi){S.tb.i=d.tbi;S.tb.c=0;S.tb.r=0;qQuiet()}render();window.scrollTo({top:0,behavior:'smooth'});return true}
   return false}
+/* ---------- drag to reorder (Tasbih and Duas) ---------- */
+const DRG='<span class="drg" data-drag aria-label="Drag to reorder">≡</span>';
+/* the user's order first; anything not in it keeps its own place at the end */
+function ordBy(list,key,order){if(!order||!order.length)return list;const at=x=>{const i=order.indexOf(key(x));return i<0?order.length:i};return list.map((x,i)=>[x,i]).sort((a,b)=>at(a[0])-at(b[0])||a[1]-b[1]).map(p=>p[0])}
+const ordChanged=(keys,order)=>ordBy(keys,k=>k,order).join()!==keys.join();
+(function(){let D=null;
+  /* the held card follows the finger; the others slide out of its way; the list itself changes only on release */
+  const zone=()=>$('dzone');
+  const frame=()=>{if(!D||D.done)return;const z=zone(),zt=z?z.getBoundingClientRect().top:innerHeight-60;D.out=!!z&&D.y>zt;if(z)z.classList.toggle('on',D.out);
+    const d=D.y<110?-10:!D.out&&D.y>zt-70?10:0;if(d)window.scrollBy(0,d);
+    const dy=D.y+window.scrollY-D.start,me=D.it[D.from],top=me.top+dy,bot=top+me.h;
+    /* a card gives way as soon as the held card covers half of it */
+    D.to=D.from+D.it.filter((x,i)=>i>D.from&&bot>x.top+x.h/2).length-D.it.filter((x,i)=>i<D.from&&top<x.top+x.h/2).length;
+    if(D.out)D.to=D.from;me.el.style.transform=`translate3d(0,${dy}px,0) scale(${D.out?.8:1.03})`;me.el.style.opacity=D.out?.6:'';
+    D.it.forEach((x,i)=>{if(i===D.from)return;const m=i>D.from&&i<=D.to?-D.step:i<D.from&&i>=D.to?D.step:0;x.el.style.transform=m?`translate3d(0,${m}px,0)`:''});
+    D.raf=requestAnimationFrame(frame)};
+  const end=e=>{if(!D||D.done)return;D.done=true;cancelAnimationFrame(D.raf);const z=zone();z&&z.remove();
+    if(D.out&&e.type==='pointerup'){const id=D.it[D.from].el.dataset.k;D=null;tbRemove(id);save();render();return}
+    D.it[D.from].el.style.opacity='';const{it,from,to,box}=D,me=it[from],t=it[to],final=to>from?t.top+t.h-me.h-me.top:t.top-me.top;
+    me.el.classList.add('settle');me.el.style.transform=`translate3d(0,${final}px,0)`;
+    setTimeout(()=>{const els=it.map(x=>x.el);els.splice(to,0,els.splice(from,1)[0]);it.forEach(x=>{x.el.style.transform='';x.el.classList.remove('dragging','settle','sliding')});
+      els.forEach(e=>box.appendChild(e));const keys=els.map(e=>e.dataset.k);if(box.dataset.sort==='tb')S.ord.tb=keys;else S.ord.du[box.dataset.cat]=keys;D=null;save();render()},180)};
+  document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('[data-drag]');if(!h||D)return;const r=h.closest('[data-k]'),box=r&&r.closest('[data-sort]');if(!box)return;e.preventDefault();
+    const it=[...box.children].filter(x=>x.dataset.k!==undefined).map(el=>{const b=el.getBoundingClientRect();return{el,top:b.top+window.scrollY,h:b.height}}),from=it.findIndex(x=>x.el===r);
+    const gap=it.length>1?it[1].top-it[0].top-it[0].h:0;D={box,it,from,to:from,step:it[from].h+gap,y:e.clientY,start:e.clientY+window.scrollY};
+    it.forEach((x,i)=>x.el.classList.add(i===from?'dragging':'sliding'));
+    if(box.dataset.sort==='tb'){const z=document.createElement('div');z.id='dzone';z.textContent='🗑 Drop here to remove';document.body.appendChild(z)}try{navigator.vibrate&&navigator.vibrate(15)}catch(err){}frame()});
+  document.addEventListener('pointermove',e=>{if(D)D.y=e.clientY});
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-drag]'))e.preventDefault()});
+  /* a tap on the handle must not open or count the row */
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-drag]')){e.stopPropagation();e.preventDefault()}},true);
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ordx]');if(!b)return;const id=b.dataset.ordx;
+    /* the original order is saved, not an empty one, so another phone's older order cannot bring the change back */
+    if(id==='tb')S.ord.tb=tbAll().map(x=>x[0]);else{const c=DU[+id];S.ord.du[duCat(c)]=c.a.map(duKey)}save();render();toast('Order reset')})})();
+/* ---------- add duas from the Duas section ---------- */
+let tbq='';
+function tbAddRows(){const q=tbq.trim().toLowerCase();let h='',g=-1;duOnce().forEach(([ci,i,x])=>{const c=DU[ci];if(q&&!(x.t+' '+x.e+' '+x.l+' '+c.n).toLowerCase().includes(q))return;if(ci!==g){g=ci;if(!c.flat)h+=`<h4>${c.i} ${esc(c.n)}</h4>`}
+  const on=tbHas(x);h+=`<button class="${on?'on':''}" data-tbpick="${ci}.${i}" aria-pressed="${on}"><span>${esc(x.t)}</span><b>${on?'✓':'＋'}</b></button>`});const back=DH.filter(x=>tbHid(x[0])&&(!q||(x[2]+' '+x[3]).toLowerCase().includes(q)));
+  if(back.length)h='<h4>Removed dhikr</h4>'+back.map(x=>`<button data-tbpick="b.${x[0]}"><span>${esc(x[2])}</span><b>＋</b></button>`).join('')+'<h4>Duas</h4>'+h;
+  return h||'<p class="note">Nothing found.</p>'}
+function tbAddOpen(){duLoad().then(()=>{let m=$('tbam');if(m)m.remove();tbq='';m=document.createElement('div');m.id='tbam';m.className='modal';
+  m.innerHTML=`<div class="sheet tbadd" role="dialog" aria-modal="true" aria-label="Add dua"><h3>Add dua</h3><div class="qsrch"><input id="tbaq" type="search" placeholder="Search duas, e.g. travel" autocomplete="off" aria-label="Search duas"></div><div id="tbal">${tbAddRows()}</div><div class="actions" style="margin-top:12px"><button class="btn" data-tbaddx>Done</button></div></div>`;document.body.appendChild(m)},()=>toast('Could not load the duas. Check your internet, then try again.'))}
+document.addEventListener('input',e=>{if(e.target.id==='tbaq'){tbq=e.target.value;$('tbal').innerHTML=tbAddRows()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tbadd],[data-tbaddx],[data-tbpick]');if(!b)return;const d=b.dataset;
+  if(d.tbadd!==undefined)tbAddOpen();else if(d.tbaddx!==undefined){const m=$('tbam');m&&m.remove()}
+  else{const[ci,i]=d.tbpick.split('.');if(ci==='b'){S.ord.hid=(S.ord.hid||[]).filter(x=>x!==i);save();toast('Added to Tasbih')}else tbToggle(DU[+ci].a[+i]);const l=$('tbal'),y=l.scrollTop;l.innerHTML=tbAddRows();l.scrollTop=y;if(view==='tasbih')render()}});

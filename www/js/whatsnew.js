@@ -12,7 +12,12 @@ const WN=[
   {v:42,i:'⬇',t:'Offline recitation',d:'Open a surah and tap Offline to save its recitation and listen without internet.',go:'reciter'},
   {v:44,i:'🌐',t:'App language',d:'Now choose the app’s language in Settings: English, Urdu or Roman Urdu.',go:'settings'},
   {v:45,i:'🕌',t:'How to Pray in your language',d:'The men’s and women’s prayer guides are now in Urdu and Roman Urdu too.',go:'namaz'},
-  {v:46,i:'🔇',t:'Stop the athan with a button',d:'While the athan is playing, press a volume button or the power button to stop it.',go:'settings'}
+  {v:46,i:'🔇',t:'Stop the athan with a button',d:'While the athan is playing, press a volume button or the power button to stop it.',go:'settings'},
+  {v:47,i:'⛶',t:'Full screen Quran',d:'Read the mushaf on the full screen. Swipe to turn the page.',go:'quran'},
+  {v:47,i:'📑',t:'Surah page and ruku',d:'The mushaf now shows the surah’s own page number and the ruku you are on.',go:'quran'},
+  {v:47,i:'↕',t:'Your own order',d:'Drag ≡ to arrange your tasbih and duas the way you like.',go:'duas'},
+  {v:48,i:'➕',t:'Add duas to Tasbih',d:'Tap Add dua in Tasbih to pick any dua from the Duas section.',go:'tasbih'},
+  {v:49,i:'🗑',t:'Remove from Tasbih',d:'Hold ≡ and drag a dhikr down to Remove.',go:'tasbih'}
 ];
 const WG=[
   {i:'📖',t:'Read the Quran',d:'Read verse by verse with translation, or open the 15-line mushaf.',go:'quran'},

@@ -106,3 +106,38 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .tbfs .tbnm{flex:none;padding:6px 18px 0;font-size:20px;font-weight:800;line-height:1.3;text-align:center;color:var(--goldtx)}
 .tbfs .tbscroll,.tbfs .tbfc.long .tbscroll{flex:1 1 0;display:flex;flex-direction:column}
 .tbfs .tbscroll .tba{margin:auto 0;padding:14px 0 22px}
+/* mushaf: named buttons, surah page and ruku, full screen */
+.qwh{display:block;font-size:12.5px;color:var(--goldtx);line-height:1.5}
+.mact{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin:0 0 8px}
+.mact button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:6px 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-align:center}
+.mact i{font-style:normal;font-size:19px}.mact b{font-size:13px;line-height:1.25}.mact small{font-size:11px;color:var(--mute)}
+.rk{font-style:normal;font-family:'Amiri Quran',Amiri,serif;font-size:.6em;color:#8a6a1f;vertical-align:super;margin-inline-start:.15em}
+.mpg.dk .rk{color:var(--gold)}
+.qffoot,.qfbar{display:none}
+body.qfull{overflow:hidden}
+body.qfull .mpg{position:fixed;inset:0;z-index:60;margin:0;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;justify-content:space-evenly;overflow:auto;padding:calc(var(--safe-area-inset-top,env(safe-area-inset-top,0px)) + 8px) 10px calc(var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)) + 46px)}
+body.qfull .mpg .ml{line-height:1.85}
+body.qfull .qffoot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:61;justify-content:space-between;align-items:center;gap:10px;padding:4px 14px calc(var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)) + 4px);background:#fbf6e9;color:#5b4616;pointer-events:none;font-size:12px}
+body.qfull .qffoot .qwh{color:inherit}
+body.qfull .qffoot.dk{background:var(--card);color:var(--mute)}
+.qfpg{font-weight:800;font-size:14px;margin-inline-start:auto}
+body.qfull.qfbar-on .qfbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:62;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px calc(var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)) + 2px)}
+.qfrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+/* drag to reorder */
+.drg{flex:none;width:44px;min-height:44px;display:grid;place-items:center;font-size:22px;color:var(--mute);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.dli.drr{display:flex;align-items:center;gap:8px;padding-top:4px;padding-bottom:4px;padding-right:6px}.drr .drl{flex:1}
+.dragging{position:relative;z-index:8;outline:2px solid var(--gold);background:var(--card);box-shadow:0 14px 30px rgba(0,0,0,.45);will-change:transform}
+.sliding{transition:transform .18s cubic-bezier(.2,.8,.3,1);will-change:transform}
+.dragging.settle{transition:transform .18s cubic-bezier(.2,.8,.3,1)}
+.dragging{transform-origin:center}
+#dzone{position:fixed;left:12px;right:12px;bottom:calc(var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)) + 78px);z-index:7;height:64px;display:grid;place-items:center;border-radius:16px;border:2px dashed #e5645a;background:#3a1620;color:#ffd9d4;font-weight:800}
+#dzone.on{background:#c0392b;border-style:solid;color:#fff;transform:scale(1.04)}
+.tbaddbtn{width:100%;margin:4px 0 8px}
+.tbadd{display:flex;flex-direction:column;max-height:85vh}
+#tbal{overflow:hidden auto;min-height:0}#tbal button span{min-width:0;overflow-wrap:anywhere}#tbal h4{margin:12px 0 4px;color:var(--goldtx)}
+#tbal button{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:46px;text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);color:var(--ink);font:inherit}
+#tbal button b{font-size:20px;color:var(--goldtx)}#tbal button.on b{color:var(--ok)}
+.qsp{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin:-4px 0 8px;font-size:14px;font-weight:700;color:var(--goldtx)}
+.qfbar .qsp{margin:-6px 0 4px}
+body.qfull.qfbar-on .mpg{bottom:var(--qfbh);padding-bottom:6px}
+body.qfull.qfbar-on .qffoot{display:none}

@@ -17,7 +17,7 @@ function render(){if(view!=='sin'){sinOpen=false;sinPage=''}thApply();thbSync();
   const isDay=view==='today';document.querySelector('.hero').classList.toggle('day',isDay);$('nxt').hidden=!isDay;$('bigw').hidden=isDay||view==='settings'||view==='more'||view==='duas'||view==='dotd'||view==='period'||view==='adhkar'||view==='namaz'||(view==='quran'&&!!qSur);if(isDay)ringUpd();
   const qa=view==='quran'&&qSur&&QD?qTopA():null;
   $('view').innerHTML=view==='today'?vToday():view==='qaza'?`<button class="btn ghost dback" data-tab="today">‹ Back</button>`+vQaza()+`<h3 class="dgh">Namaz history</h3>`+vHistory():view==='history'?vProfile():view==='more'?vMore():view==='duas'?vDuas():view==='dotd'?vDotd():view==='period'?vPeriod():view==='adhkar'?vAdhkar():view==='sin'?vSin():view==='goals'?vGoals():view==='ex'?vEx():view==='qibla'?vQibla():view==='quran'?vQuran():view==='tasbih'?vTasbih():view==='namaz'?vNamaz():vSettings();
-  if(qa){const e=$('ay-'+qa);e&&e.scrollIntoView({block:'start'})}if(view==='quran'){qObserve();qMark();if(qPg)qFit()}
+  if(qa){const e=$('ay-'+qa);e&&e.scrollIntoView({block:'start'})}if(!(view==='quran'&&qPg))qFull=false;document.body.classList.toggle('qfull',qFull);document.body.classList.toggle('qfbar-on',qFull&&qFbar);if(view==='quran'){qObserve();qMark();if(qPg)qFit()}
   updTicker();setTimeout(bdgCheck,0);setTimeout(pvMark,0);
   if(!hasLoc()&&!$('onb')&&localStorage.getItem('onb2')){onbGate=true;onbS=1;onbDraw()}
   const MG=['sin','goals','ex','qibla','history','settings','more','dotd','period','namaz'],tv=MG.includes(view)?'more':view==='qaza'||view==='adhkar'?'today':view;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tv))}

@@ -1169,4 +1169,33 @@ How to Pray in your language|نماز کا طریقہ آپ کی زبان میں|
 The men’s and women’s prayer guides are now in Urdu and Roman Urdu too.|مردوں اور عورتوں کی نماز کا طریقہ اب اردو اور رومن اردو میں بھی ہے۔|Mardon aur aurton ki namaz ka tareeqa ab Urdu aur Roman Urdu mein bhi hai.
 Stop the athan with a button|بٹن سے اذان بند کریں|Button se azan band karein
 While the athan is playing, press a volume button or the power button to stop it.|اذان بجتے وقت آواز یا پاور کا کوئی بٹن دبائیں، اذان بند ہو جائے گی۔|Azan bajte waqt volume ya power ka koi button dabayein, azan band ho jayegi.
+Surah list|سورتوں کی فہرست|Surton ki list
+Translation & Tafsir|ترجمہ اور تفسیر|Tarjuma aur Tafsir
+with recitation|تلاوت کے ساتھ|tilawat ke saath
+✕ Exit|✕ باہر|✕ Bahar
+Swipe to turn the page|صفحہ بدلنے کے لیے سوائپ کریں|Safha badalne ke liye swipe karein
+{} page {} of {}|{} کا صفحہ {} از {}|{} ka safha {} / {}
+Ruku {} of {}|رکوع {} از {}|Ruku {} / {}
+Ruku {}–{} of {}|رکوع {}–{} از {}|Ruku {}–{} / {}
+Reset order|ترتیب واپس لائیں|Tarteeb wapas layein
+↺ Reset order|↺ ترتیب واپس لائیں|↺ Tarteeb wapas layein
+Drag to reorder|ترتیب بدلنے کے لیے کھینچیں|Tarteeb badalne ke liye khainchein
+Order reset|ترتیب واپس آ گئی|Tarteeb wapas aa gayi
+Full screen Quran|پوری اسکرین پر قرآن|Full screen Quran
+Read the mushaf on the full screen. Swipe to turn the page.|مصحف پوری اسکرین پر پڑھیں۔ صفحہ بدلنے کے لیے سوائپ کریں۔|Mushaf poori screen par parhein. Safha badalne ke liye swipe karein.
+Surah page and ruku|سورت کا صفحہ اور رکوع|Surah ka safha aur ruku
+The mushaf now shows the surah’s own page number and the ruku you are on.|مصحف میں اب سورت کا اپنا صفحہ نمبر اور رکوع بھی نظر آتا ہے۔|Mushaf mein ab surah ka apna page number aur ruku bhi nazar aata hai.
+Your own order|آپ کی اپنی ترتیب|Aap ki apni tarteeb
+Drag ≡ to arrange your tasbih and duas the way you like.|≡ کو کھینچ کر تسبیح اور دعاؤں کو اپنی پسند کی ترتیب دیں۔|≡ ko khainch kar tasbih aur duaon ko apni pasand ki tarteeb dein.
+＋ Add dua|＋ دعا شامل کریں|＋ Dua shamil karein
+Add dua|دعا شامل کریں|Dua shamil karein
+{}: {} of {}|{}: {} از {}|{}: {} / {}
+Surah page {} of {}|سورت کا صفحہ {} از {}|Surah ka safha {} / {}
+Add duas to Tasbih|تسبیح میں دعائیں شامل کریں|Tasbih mein duaein shamil karein
+Tap Add dua in Tasbih to pick any dua from the Duas section.|تسبیح میں “دعا شامل کریں” دبا کر دعاؤں کے حصے سے کوئی بھی دعا چنیں۔|Tasbih mein “Dua shamil karein” daba kar Duas section se koi bhi dua chunein.
+🗑 Drop here to remove|🗑 ہٹانے کے لیے یہاں چھوڑیں|🗑 Hatane ke liye yahan chhorein
+Keep at least one dhikr|کم از کم ایک ذکر رہنے دیں|Kam az kam ek zikr rehne dein
+Removed dhikr|ہٹائے ہوئے اذکار|Hataye hue azkar
+Remove from Tasbih|تسبیح سے ہٹائیں|Tasbih se hatayein
+Hold ≡ and drag a dhikr down to Remove.|≡ کو پکڑ کر ذکر کو نیچے “ہٹائیں” تک لے جائیں۔|≡ ko pakar kar zikr ko neeche Remove tak le jayein.
 `;

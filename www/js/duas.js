@@ -19,17 +19,22 @@ let duErr=false;
 function duWait(){if(duErr)return '<div class="card"><p>Could not load the duas. Check your internet, then try again.</p><button class="btn" data-duretry>Try again</button></div>';duLoad().then(()=>{if(['adhkar','dotd','duas'].includes(view))render()});return '<div class="card"><p class="note">Loading duas…</p></div>'}
 /* saved duas live in the saved data (so they sync); older phones kept them in 'dua-bm' */
 function duBM(){try{const old=localStorage.getItem('dua-bm');if(old){const a=JSON.parse(old);if(Array.isArray(a))S.dsv=[...new Set([...(S.dsv||[]),...a.filter(x=>typeof x==='string'&&x.length&&x.length<=200)])].slice(0,300);localStorage.removeItem('dua-bm');save()}}catch(e){}return S.dsv||[]}
+const duCat=c=>(c.g||'')+'|'+(c.n||''),duKey=x=>tbKey(x.a);
+/* positions of a category's duas in the user's order */
+const duOrder=c=>ordBy(c.a.map((x,i)=>i),i=>duKey(c.a[i]),S.ord.du[duCat(c)]);
+const duRows=(c,ci)=>duOrder(c).map(i=>`<button class="dli drr" data-du="${ci}.${i}" data-k="${duKey(c.a[i])}"><span class="drl">${esc(c.a[i].t)}</span>${DRG}</button>`).join('');
+const duBox=(c,ci)=>`<div data-sort="du" data-cat="${esc(duCat(c))}">${duRows(c,ci)}</div>${ordChanged(c.a.map(duKey),S.ord.du[duCat(c)])?`<button class="dli" data-ordx="${ci}">↺ Reset order</button>`:''}`;
 function duList(){const bm=duBM(),q=duQ.trim().toLowerCase();
   if(q||duBmOnly){const r=[];duOnce().forEach(([ci,i,x])=>{const c=DU[ci];if((!duBmOnly||bm.includes(x.t))&&(!q||(x.t+' '+x.e+' '+x.l+' '+c.n).toLowerCase().includes(q)))r.push(`<button class="dli" data-du="${ci}.${i}"><b>${esc(x.t)}</b><small>${c.i} ${esc(c.n)}</small></button>`)});
     return `<div class="card dl">${r.join('')||`<p class="note">${duBmOnly?'No saved duas yet — tap ☆ Save on a dua.':'Nothing found.'}</p>`}</div>`}
-  let h='',g='';DU.forEach((c,ci)=>{if(c.flat){h+=`<div class="card dcat dtop">${c.a.map((x,i)=>`<button class="dli" data-du="${ci}.${i}">${esc(x.t)}</button>`).join('')}</div>`;return}if(c.g!==g){g=c.g;h+=`<h3 class="dgh">${g}</h3>`}
-    h+=`<div class="card dcat"><button class="dch" data-duc="${ci}" aria-expanded="${duOpen===ci}"><span class="dic">${c.i}</span><b>${esc(c.n)}</b><small>${c.a.length}</small><span class="dar">${duOpen===ci?'▴':'▾'}</span></button>${duOpen===ci?c.a.map((x,i)=>`<button class="dli" data-du="${ci}.${i}">${esc(x.t)}</button>`).join(''):''}</div>`});
+  let h='',g='';DU.forEach((c,ci)=>{if(c.flat){h+=`<div class="card dcat dtop">${duBox(c,ci)}</div>`;return}if(c.g!==g){g=c.g;h+=`<h3 class="dgh">${g}</h3>`}
+    h+=`<div class="card dcat"><button class="dch" data-duc="${ci}" aria-expanded="${duOpen===ci}"><span class="dic">${c.i}</span><b>${esc(c.n)}</b><small>${c.a.length}</small><span class="dar">${duOpen===ci?'▴':'▾'}</span></button>${duOpen===ci?duBox(c,ci):''}</div>`});
   return h}
 function vDuas(){if(!DU)return duWait();
   if(duSel)return duDetail();
   return `<div class="dsr"><input id="duq" type="search" placeholder="Search duas, e.g. travel" value="${esc(duQ)}" aria-label="Search duas"><button class="chip ${duBmOnly?'on':''}" data-dubm aria-pressed="${duBmOnly}">${duBmOnly?'★':'☆'} Saved</button></div><div id="dul">${duList()}</div>
   <p class="note">The first list was chosen by the app owner. Duas in the categories are from the open “dua-dhikr” collection (MIT licence). Always check a reference you are unsure of with a scholar.</p>`}
-function duDetail(full=true){const [ci,i]=duSel,c=DU[ci],x=c.a[i],bm=duBM().includes(x.t),nx=i+1<c.a.length?[ci,i+1]:ci+1<DU.length?[ci+1,0]:null;
+function duDetail(full=true){const [ci,i]=duSel,c=DU[ci],x=c.a[i],bm=duBM().includes(x.t),od=duOrder(c),at=od.indexOf(i),nx=at+1<od.length?[ci,od[at+1]]:ci+1<DU.length?[ci+1,duOrder(DU[ci+1])[0]]:null;
   return `${full?`<button class="btn ghost dback" data-duback>‹ ${c.i} ${esc(c.n)}</button>`:''}
   <div class="card${x.fr?' duf':''}"><h3 style="margin-top:0">${esc(x.t)}</h3>
   <p class="dua-ar" lang="ar" dir="rtl">${esc(x.a)}</p>${x.u?`<p class="dua-u" lang="ur" dir="rtl">${esc(x.u)}</p>`:''}${x.l?`<p class="dua-l">${esc(x.l)}</p>`:''}
