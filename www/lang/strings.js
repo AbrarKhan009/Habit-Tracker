@@ -1,5 +1,76 @@
 /* English|Urdu|Roman Urdu — one line per text; {} stands for a number or name. */
 const L10N=String.raw`
+Glorifying Allah|اللہ کی پاکی بیان کرنا|Allah ki paaki bayan karna
+Said 33 times after each obligatory prayer, with Alhamdulillah and Allahu Akbar (Sahih Muslim 597).|ہر فرض نماز کے بعد الحمد للہ اور اللہ اکبر کے ساتھ 33 بار پڑھی جاتی ہے (صحیح مسلم 597)۔|Har farz namaz ke baad Alhamdulillah aur Allahu Akbar ke saath 33 baar parhi jaati hai (Sahih Muslim 597).
+Praising Allah|اللہ کی تعریف|Allah ki tareef
+Said 33 times after each obligatory prayer, with SubhanAllah and Allahu Akbar (Sahih Muslim 597).|ہر فرض نماز کے بعد سبحان اللہ اور اللہ اکبر کے ساتھ 33 بار پڑھی جاتی ہے (صحیح مسلم 597)۔|Har farz namaz ke baad SubhanAllah aur Allahu Akbar ke saath 33 baar parhi jaati hai (Sahih Muslim 597).
+Declaring Allah’s greatness|اللہ کی بڑائی|Allah ki barai
+Said 34 times before sleeping, with SubhanAllah and Alhamdulillah 33 times each (Sahih al-Bukhari 3705).|سونے سے پہلے 34 بار، سبحان اللہ اور الحمد للہ 33، 33 بار کے ساتھ (صحیح بخاری 3705)۔|Sone se pehle 34 baar, SubhanAllah aur Alhamdulillah 33, 33 baar ke saath (Sahih al-Bukhari 3705).
+The best remembrance|افضل ذکر|Afzal zikr
+The Prophet (peace be upon him) said the best remembrance of Allah is La ilaha illallah (at-Tirmidhi 3383).|نبی ﷺ نے فرمایا کہ افضل ذکر لا الہ الا اللہ ہے (ترمذی 3383)۔|Nabi ﷺ ne farmaya ke afzal zikr La ilaha illallah hai (at-Tirmidhi 3383).
+Seeking forgiveness|استغفار|Istighfar
+The Prophet (peace be upon him) sought forgiveness more than seventy times a day (Sahih al-Bukhari 6307).|نبی ﷺ دن میں ستر سے زیادہ بار استغفار کرتے تھے (صحیح بخاری 6307)۔|Nabi ﷺ din mein sattar se zyada baar istighfar karte thay (Sahih al-Bukhari 6307).
+Repentance|توبہ|Tauba
+Whoever says it is forgiven, even if they had fled from the battlefield (Abu Dawud 1517, at-Tirmidhi 3577).|جو یہ پڑھے اس کی مغفرت ہو جاتی ہے، خواہ وہ میدانِ جنگ سے بھاگا ہو (ابو داود 1517، ترمذی 3577)۔|Jo yeh parhe us ki maghfirat ho jaati hai, chahe woh maidan-e-jang se bhaga ho (Abu Dawud 1517, at-Tirmidhi 3577).
+Two phrases Allah loves|اللہ کے محبوب دو کلمے|Allah ke mehboob do kalime
+Light on the tongue, heavy on the scale and beloved to the Most Merciful (Sahih al-Bukhari 6406).|زبان پر ہلکے، ترازو میں بھاری اور رحمٰن کو محبوب (صحیح بخاری 6406)۔|Zaban par halke, tarazu mein bhari aur Rahman ko mehboob (Sahih al-Bukhari 6406).
+Relying on Allah’s strength|اللہ کی قوت پر بھروسا|Allah ki quwwat par bharosa
+A treasure from the treasures of Paradise (Sahih al-Bukhari 6384).|جنت کے خزانوں میں سے ایک خزانہ (صحیح بخاری 6384)۔|Jannat ke khazanon mein se ek khazana (Sahih al-Bukhari 6384).
+Blessings on the Prophet ﷺ|نبی ﷺ پر درود|Nabi ﷺ par durood
+Whoever sends one blessing on him, Allah sends ten blessings on them (Sahih Muslim 408).|جو آپ ﷺ پر ایک بار درود بھیجے، اللہ اس پر دس رحمتیں بھیجتا ہے (صحیح مسلم 408)۔|Jo Aap ﷺ par ek baar durood bheje, Allah us par das rehmatein bhejta hai (Sahih Muslim 408).
+Trusting Allah in fear|خوف میں اللہ پر توکل|Khauf mein Allah par tawakkul
+Said by Prophet Ibrahim in the fire and by Prophet Muhammad when warned of an army (Sahih al-Bukhari 4563).|ابراہیم علیہ السلام نے آگ میں اور محمد ﷺ نے لشکر کی خبر پر یہ کہا (صحیح بخاری 4563)۔|Ibrahim alaihissalam ne aag mein aur Muhammad ﷺ ne lashkar ki khabar par yeh kaha (Sahih al-Bukhari 4563).
+Dua of Yunus in distress|مصیبت میں یونس علیہ السلام کی دعا|Museebat mein Yunus alaihissalam ki dua
+No Muslim asks Allah for anything with these words without being answered (at-Tirmidhi 3505).|جو مسلمان ان الفاظ سے دعا کرے، اللہ اسے قبول فرماتا ہے (ترمذی 3505)۔|Jo Musalman in alfaz se dua kare, Allah use qubool farmata hai (at-Tirmidhi 3505).
+Ayatul Kursi|آیۃ الکرسی|Ayatul Kursi
+Recited before sleeping, a guard from Allah stays with you and Shaytan does not come near until morning (Sahih al-Bukhari 2311).|سونے سے پہلے پڑھیں تو اللہ کی طرف سے محافظ ساتھ رہتا ہے اور صبح تک شیطان قریب نہیں آتا (صحیح بخاری 2311)۔|Sone se pehle parhein to Allah ki taraf se muhafiz saath rehta hai aur subah tak shaitan qareeb nahi aata (Sahih al-Bukhari 2311).
+‹ Previous|‹ پچھلی|‹ Pichhli
+Next ›|اگلی ›|Agli ›
+At 10:00, when earlier days are not marked|10:00 بجے، جب پچھلے دن نشان زد نہ ہوں|10:00 baje, jab pichhle din mark na hon
+A daily exercise reminder|روزانہ ورزش کی یاد دہانی|Rozana warzish ki yaad dehani
+A daily reminder to mark your day|دن کا حساب درج کرنے کی روزانہ یاد دہانی|Din mark karne ki rozana yaad dehani
+Daily goals|روزانہ اہداف|Rozana goals
+At the time you set for each goal|ہر ہدف کے مقررہ وقت پر|Har goal ke muqarrar waqt par
+Sunday at 20:00|اتوار 20:00 بجے|Itwar 20:00 baje
+Time|وقت|Waqt
+Right and wrong|صحیح اور غلط|Sahih aur ghalat
+✓ Right|✓ صحیح|✓ Sahih
+✗ Wrong|✗ غلط|✗ Ghalat
+Feet straight, toes to the qibla|پاؤں سیدھے، انگلیاں قبلے کی طرف|Paon seedhe, ungliyan qible ki taraf
+Toes turned away|انگلیاں ٹیڑھی|Ungliyan terhi
+Thumbs level with the earlobes|انگوٹھے کانوں کی لو کے برابر|Angoothe kaan ki lau ke barabar
+Hands raised too low|ہاتھ نیچے اٹھانا|Haath neeche uthana
+Hands just below the navel|ہاتھ ناف کے ذرا نیچے|Haath naaf ke zara neeche
+Hands high on the chest|ہاتھ سینے پر|Haath seene par
+Back flat, head level with it|کمر سیدھی، سر اس کے برابر|Kamar seedhi, sar us ke barabar
+Back and head not level|کمر اور سر برابر نہ ہونا|Kamar aur sar barabar na hona
+Stand fully upright|بالکل سیدھے کھڑے ہوں|Bilkul seedhe khare hon
+Going down while still bent|سیدھے ہوئے بغیر سجدے میں جانا|Seedhe hue baghair sajde mein jana
+Feet on the floor, elbows raised|پاؤں زمین پر، کہنیاں اٹھی ہوئی|Paon zameen par, kohniyan uthi hui
+Feet lifted, forearms on the floor|پاؤں اٹھے ہوئے، بازو زمین پر|Paon uthe hue, baazu zameen par
+Sit up fully straight|بالکل سیدھے بیٹھیں|Bilkul seedhe baithein
+Going down again without sitting up|سیدھے بیٹھے بغیر دوسرا سجدہ|Seedhe baithe baghair doosra sajda
+Left foot flat, right foot upright|بایاں پاؤں بچھا، دایاں کھڑا|Baayan paon bichha, daayan khara
+Sitting on both heels|دونوں ایڑیوں پر بیٹھنا|Dono eriyon par baithna
+Feet close together and straight|پاؤں ملے ہوئے اور سیدھے|Paon mile hue aur seedhe
+Feet apart and turned away|پاؤں دور اور ٹیڑھے|Paon door aur terhe
+Hands up to the shoulders|ہاتھ کندھوں تک|Haath kandhon tak
+Hands raised to the ears|ہاتھ کانوں تک اٹھانا|Haath kaanon tak uthana
+Hands on the chest|ہاتھ سینے پر رکھیں|Haath seene par rakhein
+Hands low, below the navel|ہاتھ نیچے، ناف کے نیچے|Haath neeche, naaf ke neeche
+Bend only as far as the knees need|صرف اتنا جھکیں کہ ہاتھ گھٹنوں تک پہنچیں|Sirf itna jhukein ke haath ghutnon tak pahunchein
+Back made fully flat|کمر بالکل سیدھی کرنا|Kamar bilkul seedhi karna
+Low and close to the ground|سمٹ کر، زمین کے ساتھ|Simat kar, zameen ke saath
+Body raised and arms apart|جسم اٹھا ہوا اور بازو کھلے|Jism utha hua aur baazu khule
+Both feet out to the right|دونوں پاؤں دائیں طرف|Dono paon daayin taraf
+Sitting on the feet|پاؤں کے اوپر بیٹھنا|Paon ke oopar baithna
+The right and wrong drawings follow a chart certified by the Darul Ifta of Jamia Uloom Islamiyyah, Banuri Town, Karachi.|صحیح اور غلط کی تصویریں دارالافتاء جامعۃ العلوم الاسلامیۃ، بنوری ٹاؤن کراچی کے مصدقہ چارٹ کے مطابق ہیں۔|Sahih aur ghalat ki tasveerein Darul Ifta Jamia Uloom Islamia, Banuri Town Karachi ke tasdeeq-shuda chart ke mutabiq hain.
+Right and wrong in How to Pray|نماز کے طریقے میں صحیح اور غلط|Namaz ke tareeqe mein sahih aur ghalat
+Drawings now show the right and the wrong way for the main positions, for men and women.|اہم ارکان کا صحیح اور غلط طریقہ اب تصویروں میں دکھایا گیا ہے، مردوں اور عورتوں دونوں کے لیے۔|Ahem arkaan ka sahih aur ghalat tareeqa ab tasveeron mein hai, mardon aur khawateen dono ke liye.
+Next and previous in Tasbih|تسبیح میں اگلا اور پچھلا|Tasbih mein agli aur pichhli
+Move to the next dhikr from the counting screen, with its name and transliteration shown.|گنتی کی اسکرین سے ہی اگلے ذکر پر جائیں، نام اور تلفظ کے ساتھ۔|Ginti ki screen se hi agle zikr par jayein, naam aur talaffuz ke saath.
+Choose your notifications|اپنی نوٹیفکیشن خود چنیں|Apni notifications khud chunein
+Only prayer time and qaza warnings are on. Turn on any other reminder yourself in Settings.|صرف نماز کے وقت اور قضا کی وارننگ آن ہیں۔ باقی یاد دہانیاں سیٹنگز سے خود آن کریں۔|Sirf namaz ke waqt aur qaza ki warning on hain. Baqi reminders Settings se khud on karein.
 Switch theme|تھیم بدلیں|Theme badlein
 Home|ہوم|Home
 Quran|قرآن|Quran
@@ -242,7 +313,7 @@ Fajr becomes qaza at {}.|فجر {} پر قضا ہو گی۔|Fajr {} par qaza hogi
 Continue|جاری رکھیں|Aage barhein
 Athan sound|اذان کی آواز|Azan ki awaaz
 How would you like to be notified?|اطلاع کیسے چاہیے؟|Notification kaise chahiye?
-Tap a prayer to switch Athan → Beep → Silent → Off. Tap a label to hear it.|نماز دبا کر اذان → بیپ → خاموش → بند بدلیں۔ سننے کے لیے نام دبائیں۔|Namaz par tap kar ke Azan → Beep → Silent → Off badlein. Sunne ke liye naam tap karein.
+Tap a prayer to switch Athan → Beep → Vibrate → Off. Tap a label to hear it.|نماز دبا کر اذان → بیپ → وائبریٹ → بند بدلیں۔ سننے کے لیے نام دبائیں۔|Namaz par tap kar ke Azan → Beep → Vibrate → Off badlein. Sunne ke liye naam tap karein.
 Next|آگے|Aage
 Show Menstrual Mode|ماہواری موڈ دکھائیں|Menstrual Mode dikhayein
 For sisters|بہنوں کے لیے|Behnon ke liye
@@ -979,7 +1050,7 @@ Pick a background. The image includes a link to download the app.|پس منظر 
 Cancel|منسوخ|Cancel
 Could not share|شیئر نہ ہو سکا|Share nahi hua
 Beep|بیپ|Beep
-Silent|خاموش|Silent
+Vibrate|وائبریٹ|Vibrate
 Athan|اذان|Azan
 Could not play the sound|آواز نہ چل سکی|Awaaz play nahi hui
 Preview {}|{} سنیں|{} sunein

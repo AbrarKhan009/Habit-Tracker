@@ -19,7 +19,10 @@ const WN=[
   {v:48,i:'➕',t:'Add duas to Tasbih',d:'Tap Add dua in Tasbih to pick any dua from the Duas section.',go:'tasbih'},
   {v:49,i:'🗑',t:'Remove from Tasbih',d:'Hold ≡ and drag a dhikr down to Remove.',go:'tasbih'},
   {v:51,i:'🕮',t:'Printed Quran with borders',d:'A decorated border, a line under every line, para name, manzil and ruku numbers in the margin.',go:'mushaf'},
-  {v:54,i:'📖',t:'Choose your Printed Quran',d:'Read the Printed Quran with 13, 15 or 16 lines, whichever you are used to.',go:'quran'}
+  {v:54,i:'📖',t:'Choose your Printed Quran',d:'Read the Printed Quran with 13, 15 or 16 lines, whichever you are used to.',go:'quran'},
+  {v:56,i:'✅',t:'Right and wrong in How to Pray',d:'Drawings now show the right and the wrong way for the main positions, for men and women.',go:'namaz'},
+  {v:56,i:'📿',t:'Next and previous in Tasbih',d:'Move to the next dhikr from the counting screen, with its name and transliteration shown.',go:'tasbih'},
+  {v:56,i:'🔔',t:'Choose your notifications',d:'Only prayer time and qaza warnings are on. Turn on any other reminder yourself in Settings.',go:'settings'}
 ];
 const WG=[
   {i:'📖',t:'Read the Quran',d:'Read verse by verse with translation, or open the 13, 15 or 16 line Printed Quran.',go:'quran'},

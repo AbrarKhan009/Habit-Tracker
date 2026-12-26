@@ -149,6 +149,53 @@ const NZ_WD={
 const NZ_W=NZ_M.map((x,i)=>({...x,...NZ_WD[i]}));
 const NZ_RAK=[['Fajr','2 sunnah, 2 fard'],['Zuhr','4 sunnah, 4 fard, 2 sunnah, 2 nafl'],['Asr','4 sunnah (optional), 4 fard'],['Maghrib','3 fard, 2 sunnah, 2 nafl'],['Isha','4 sunnah (optional), 4 fard, 2 sunnah, 2 nafl, 3 witr, 2 nafl']];
 
+/* ----- right and wrong: follows a chart certified by the Darul Ifta of Jamia Uloom Islamiyyah, Banuri Town ----- */
+/* feet seen from above; a, b = how far the left and right foot are turned, gap = space between them */
+const nzFootT=(x,y,a,m)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${m} 1)">${nzP('M-16-22q4-26 24-20q14 8 10 36q-4 20 2 42q2 22-16 24q-18 0-18-22q2-20-4-34z',NZ_SK)}${[[-11,-48,7],[2,-51,6],[12,-47,5],[19,-40,4]].map(t=>nzO(t[0],t[1],t[2],NZ_SK)).join('')}</g>`;
+const nzFeet=(a,b,gap=70,dy=0)=>nzSvg(nzFootT(120-gap/2,130+dy,a,-1)+nzFootT(120+gap/2,130-dy,b,1),'Feet seen from above');
+const nzUpright=(lean)=>nzL('M112 140L112 214',NZ_TR,20)+nzP('M104 213h28q6 9-2 10h-26z',NZ_SK)+(lean
+  ?nzL('M112 138L150 82',NZ_TH,34)+nzHeadS(164,52,25)+nzL('M146 92L142 140L138 162',NZ_TH,12)
+  :nzL('M112 138L112 74',NZ_TH,34)+nzHeadS(116,38,0)+nzL('M114 84L118 132L118 162',NZ_TH,12));
+const nzRukuBad=nzL('M104 138L104 214',NZ_TR,20)+nzP('M96 213h28q6 9-2 10h-26z',NZ_SK)+nzL('M96 134L152 84',NZ_TH,36)+nzHeadS(178,58,-25)+nzL('M148 90L130 134L108 168',NZ_TH,12)+nzO(106,171,8,NZ_SK);
+const nzSajdahBad=nzL('M46 184L30 170',NZ_SK,9)+nzL('M46 184L104 216',NZ_TR,17)+nzL('M104 216L82 172',NZ_TR,20)+nzL('M86 164L152 188',NZ_TH,34)+nzHeadS(184,200,62)+nzL('M148 188L128 214L176 217',NZ_TH,11)+nzP('M172 214h22q6 4 0 8h-22z',NZ_SK);
+const nzSitBad=nzL('M70 214L64 196',NZ_SK,9)+nzL('M80 206L160 206',NZ_TR,24)+nzL('M92 196L150 208',NZ_TH,18)+nzL('M100 190L150 132',NZ_TH,36)+nzHeadS(176,112,35)+nzL('M148 140L140 176L150 190',NZ_TH,12);
+/* sitting seen from behind: kind 0 = left foot flat and right upright, 1 = both upright (on the heels) */
+const nzBackSit=k=>nzP('M62 196q-6-96 58-100q64 4 58 100q-58 18-116 0z',NZ_TH)+nzO(120,66,24,NZ_SK)+nzP('M96 60q24-34 48 0q-24-10-48 0z',NZ_CAP)
+  +(k?nzL('M104 222L102 196',NZ_SK,16)+nzL('M136 222L138 196',NZ_SK,16):nzL('M78 212L122 214',NZ_SK,16)+nzL('M160 224L162 194',NZ_SK,16));
+const nzHandsAt=(y)=>nzL(`M100 82L84 ${y-16}L108 ${y}`,NZ_TH,13)+nzL(`M140 82L156 ${y-16}L132 ${y}`,NZ_TH,13)+nzP(`M106 ${y-6}h26q8 0 8 8t-8 8h-26q-8 0-8-8t8-8z`,NZ_SK);
+const nzArmsMid=nzL('M100 82L74 134L82 108',NZ_TH,13)+nzL('M140 82L166 134L158 108',NZ_TH,13)+nzHandUp(84,1).replace(/^/,'<g transform="translate(0 40)">')+'</g><g transform="translate(0 40)">'+nzHandUp(156,-1)+'</g>';
+/* women */
+const nzWBody=(arms)=>nzSvg(nzWFront(arms),'Woman standing');
+const nzWUpHigh=nzL('M99 98L80 116L96 66',NZ_HJ,12)+nzL('M141 98L160 116L144 66',NZ_HJ,12)+`<g transform="translate(-4 -38)">${nzWMitt(100)}</g><g transform="translate(4 -38)">${nzWMitt(140)}</g>`;
+const nzWLow=nzL('M96 96L86 156L112 164',NZ_HJ,12)+nzL('M144 96L154 156L128 164',NZ_HJ,12)+nzP('M106 156h28q8 0 8 8t-8 8h-28q-8 0-8-8t8-8z',NZ_SK);
+const nzWRukuBad=nzL('M104 140L104 214',NZ_DR,22)+nzP('M96 213h28q6 9-2 10h-26z',NZ_SK)+nzL('M94 132L166 128',NZ_HJ,38)+nzP('M180 100q34 0 28 56q-18 8-34-4q-10-32 6-52z',NZ_HJ)+`<ellipse cx="200" cy="128" rx="11" ry="15" transform="rotate(75 200 128)" fill="${NZ_SK}" stroke="${NZ_LN}" stroke-width="2"/>`+nzL('M158 132L134 154L108 170',NZ_HJ,12)+nzO(106,173,7,NZ_SK);
+const nzWSajdahBad=nzL('M46 214L40 196',NZ_SK,9)+nzL('M46 214L104 216',NZ_DR,19)+nzL('M104 216L82 172',NZ_DR,22)+nzL('M86 164L150 186',NZ_HJ,36)+nzP('M164 176q40-4 44 40q-22 8-44 0q-12-22 0-40z',NZ_HJ)+`<ellipse cx="196" cy="204" rx="10" ry="13" transform="rotate(60 196 204)" fill="${NZ_SK}" stroke="${NZ_LN}" stroke-width="2"/>`+nzL('M146 188L126 196L170 217',NZ_HJ,11);
+const nzWBackSit=k=>nzP('M66 204q-14-70 28-110q26-26 52 0q42 40 28 110q-54 20-108 0z',NZ_HJ)+nzP('M96 86q-4-48 24-50q28 2 24 50q-24 12-48 0z',NZ_HJ)
+  +(k?nzL('M100 220L96 206',NZ_SK,15)+nzL('M140 220L144 206',NZ_SK,15):nzL('M164 208L206 220',NZ_SK,14)+nzL('M168 196L210 204',NZ_SK,14));
+const nzW2=(b,label)=>nzSvg(b,label);
+
+/* step index -> [right drawing, wrong drawing, what to do, the mistake] */
+const NZ_RW={m:{
+ 0:[()=>nzFeet(0,0),()=>nzFeet(-32,32),'Feet straight, toes to the qibla','Toes turned away'],
+ 1:[()=>NZ_FIG.takbir(),()=>nzSvg(nzFront(nzArmsMid),'Hands raised too low'),'Thumbs level with the earlobes','Hands raised too low'],
+ 2:[()=>NZ_FIG.tied(),()=>nzSvg(nzFront(nzHandsAt(104)),'Hands held on the chest'),'Hands just below the navel','Hands high on the chest'],
+ 5:[()=>nzSvg(nzRuku,'Flat back'),()=>nzSvg(nzRukuBad,'Back not level'),'Back flat, head level with it','Back and head not level'],
+ 6:[()=>nzSvg(nzUpright(false),'Standing fully upright'),()=>nzSvg(nzUpright(true),'Still bent'),'Stand fully upright','Going down while still bent'],
+ 7:[()=>nzSvg(nzSajdah,'Feet on the floor'),()=>nzSvg(nzSajdahBad,'Feet lifted, arms on the floor'),'Feet on the floor, elbows raised','Feet lifted, forearms on the floor'],
+ 8:[()=>nzSvg(nzSit(12),'Sitting fully upright'),()=>nzSvg(nzSitBad,'Barely sitting up'),'Sit up fully straight','Going down again without sitting up'],
+ 11:[()=>nzSvg(nzBackSit(0),'Left foot flat, right foot upright'),()=>nzSvg(nzBackSit(1),'Sitting on both heels'),'Left foot flat, right foot upright','Sitting on both heels']
+},f:{
+ 0:[()=>nzFeet(0,0,48),()=>nzFeet(-32,32,90),'Feet close together and straight','Feet apart and turned away'],
+ 1:[()=>NZ_FW.takbir(),()=>nzWBody(nzWUpHigh),'Hands up to the shoulders','Hands raised to the ears'],
+ 2:[()=>NZ_FW.tied(),()=>nzWBody(nzWLow),'Hands on the chest','Hands low, below the navel'],
+ 5:[()=>NZ_FW.ruku(),()=>nzW2(nzWRukuBad,'Back fully flat'),'Bend only as far as the knees need','Back made fully flat'],
+ 7:[()=>NZ_FW.sajdah(),()=>nzW2(nzWSajdahBad,'Body raised'),'Low and close to the ground','Body raised and arms apart'],
+ 8:[()=>nzW2(nzWBackSit(0),'Both feet out to the right'),()=>nzW2(nzWBackSit(1),'Sitting on the feet'),'Both feet out to the right','Sitting on the feet'],
+ 11:[()=>nzW2(nzWBackSit(0),'Both feet out to the right'),()=>nzW2(nzWBackSit(1),'Sitting on the feet'),'Both feet out to the right','Sitting on the feet']
+}};
+function nzRight(){const x=NZ_RW[nzG==='f'?'f':'m'][nzI];if(!x)return '';
+  return `<h4>Right and wrong</h4><div class="nzrw"><figure class="ok">${x[0]()}<b>✓ Right</b><figcaption>${x[2]}</figcaption></figure><figure class="no">${x[1]()}<b>✗ Wrong</b><figcaption>${x[3]}</figcaption></figure></div>`}
+
 /* ----- screens ----- */
 /* the meaning follows the app language: English shows English and Urdu; Urdu and Roman Urdu show only their own */
 function nzSay(k){const x=NZ_R[k],say=x.l.replace(/\((.*?)\)/,(m,w)=>'('+T(w)+')');return `<div class="nzr"><p class="dua-ar" lang="ar" dir="rtl">${x.a}</p><p class="dua-l" dir="ltr">${say}</p>${LANG==='ur'?'':`<p>${x.e}</p>`}${LANG==='rom'?'':`<p class="dua-u" lang="ur" dir="rtl">${x.u}</p>`}</div>`}
@@ -160,11 +207,13 @@ function nzList(){const [L]=nzSet();return `<h3 class="dgh">${nzG==='f'?'Women�
   <div class="card nzls">${L.map((s,i)=>`<button class="dli" data-nzi="${i}"><span class="nzn">${i+1}</span>${s.t}</button>`).join('')}</div>
   <button class="btn" style="width:100%" data-nzi="0">Start from step 1</button>
   <h3 class="dgh">Rak’ahs in each prayer</h3><div class="card">${NZ_RAK.map(r=>`<p class="nzk"><b>${r[0]}</b><span>${r[1]}</span></p>`).join('')}</div>
-  <p class="note">Method of the Hanafi school as taught by the scholars of Deoband, following ${nzG==='f'?'Mufti Taqi Usmani’s section on women and Mawlana Fadhlur Rahman Azmi’s answer on Askimam':'Mufti Taqi Usmani’s “Perform Salah Correctly”'}. Please confirm any point you are unsure of with a scholar.</p>`}
+  <p class="note">Method of the Hanafi school as taught by the scholars of Deoband, following ${nzG==='f'?'Mufti Taqi Usmani’s section on women and Mawlana Fadhlur Rahman Azmi’s answer on Askimam':'Mufti Taqi Usmani’s “Perform Salah Correctly”'}. Please confirm any point you are unsure of with a scholar.</p>
+  <p class="note">The right and wrong drawings follow a chart certified by the Darul Ifta of Jamia Uloom Islamiyyah, Banuri Town, Karachi.</p>`}
 function nzStep(){const [L,F]=nzSet(),s=L[nzI],n=L.length,w=nzG==='f';
   return `<button class="btn ghost dback" data-nzi="-1">‹ All steps</button>
   <div class="card"><small class="nzof">Step ${nzI+1} of ${n}</small><h3 style="margin:2px 0 8px">${s.t}</h3>${F[s.f]()}
   <p class="nzlook">👁 <b>Look:</b> ${s.k}</p><ul class="nzd">${s.d.map(x=>`<li>${x}</li>`).join('')}</ul>
+  ${nzRight()}
   ${s.more==='hands'?`<h4>How to hold the hands</h4>${F.hands()}<p>${w?'Put the right palm over the back of the left wrist, with the fingers close together. Do not circle the wrist as men do.':'Put the right palm on the back of the left hand. Circle the left wrist with the right thumb and little finger, and lay the other three fingers along the forearm.'}</p>`:''}
   ${s.more==='finger'?`<h4>The index finger</h4>${F.finger()}<p>Make a ring with the thumb and middle finger, fold the ring and little fingers, and point the index finger towards the qibla as you raise it.</p>`:''}
   ${s.r?`<h4>What to recite</h4>${s.r.map(nzSay).join('')}`:''}</div>

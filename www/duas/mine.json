@@ -7,7 +7,8 @@
   "u": "میرے رب! میں نے خود اپنے اوپر ظلم کیا، تو مجھے معاف فرما دے۔",
   "s": "Al-Qasas 28:16",
   "n": "",
-  "k": "dua"
+  "k": "dua",
+  "b": "The words of Prophet Musa (peace be upon him) after a mistake. The next words of the verse say that Allah forgave him. Read it whenever you have done wrong."
  },
  {
   "id": "m2",
@@ -17,7 +18,8 @@
   "u": "اے ہمارے رب! ہم نے اپنی جانوں پر ظلم کیا اور اگر تو ہماری مغفرت نہ کرے گا اور ہم پر رحم نہ کرے گا تو واقعی ہم نقصان پانے والوں میں سے ہو جائیں گے۔",
   "s": "Al-A‘raf 7:23",
   "n": "",
-  "k": "dua"
+  "k": "dua",
+  "b": "The words with which Adam and Hawwa (peace be upon them) turned back to Allah. Read it to repent and ask for mercy."
  },
  {
   "id": "m3",
@@ -27,7 +29,8 @@
   "u": "اے ہمارے پروردگار! اگر ہم سے کوئی بھول چوک ہو جائے تو ہماری گرفت نہ فرمائیے۔ اور اے ہمارے پروردگار! ہم پر اس طرح کا بوجھ نہ ڈالیے جیسا آپ نے ہم سے پہلے لوگوں پر ڈالا تھا۔ اور اے ہمارے پروردگار! ہم پر ایسا بوجھ نہ ڈالیے جسے اٹھانے کی ہم میں طاقت نہ ہو۔ اور ہماری خطاؤں سے درگزر فرمائیے، ہمیں بخش دیجیے اور ہم پر رحم فرمائیے۔ آپ ہی ہمارے حامی و ناصر ہیں، اس لیے کافر لوگوں کے مقابلے میں ہمیں نصرت عطا فرمائیے۔",
   "s": "Al-Baqarah 2:286",
   "n": "",
-  "k": "dua"
+  "k": "dua",
+  "b": "The closing verse of Surah al-Baqarah. When the believers prayed this, Allah answered that He had granted it (Sahih Muslim 126)."
  },
  {
   "id": "m4",
@@ -37,7 +40,8 @@
   "u": "اللہ ہم کو کافی ہے اور کیا اچھا کارساز ہے۔ اور وہ کیا ہی بہترین کارساز ہے اور کتنا بہترین مددگار ہے۔",
   "s": "Aal ‘Imran 3:173 · Al-Anfal 8:40",
   "n": "",
-  "k": "dua"
+  "k": "dua",
+  "b": "Prophet Ibrahim (peace be upon him) said this when thrown into the fire, and Prophet Muhammad (peace be upon him) when warned of a gathered army (Sahih al-Bukhari 4563). Read it in fear or hardship."
  },
  {
   "id": "m5",
@@ -45,9 +49,10 @@
   "a": "رَبِّ یَسِّرْ وَلَا تُعَسِّرْ وَتَمِّمْ بِالْخَیْرِ وَبِكَ نَسْتَعِینُ",
   "e": "My Lord, make it easy and do not make it difficult, complete it with goodness, and from You we seek help.",
   "u": "اے رب! مجھے آسانی عطا فرما اور مشکلات سے بچا اور کام خیر و خوبی سے مکمل ہو اور ہم تجھ سے مدد مانگتے ہیں۔",
-  "s": "",
+  "s": "A well-known everyday supplication. No Quran or hadith source was found for this wording.",
   "n": "",
-  "k": "dua"
+  "k": "dua",
+  "b": "Read it before starting a task, a lesson or any difficult work, asking Allah for ease and a good ending."
  },
  {
   "id": "m6",
@@ -55,9 +60,10 @@
   "a": "بِسْمِ اللّٰهِ الَّذِی لَا یَضُرُّ مَعَ اسْمِهِ شَیْءٌ فِی الْاَرْضِ وَلَا فِی السَّمَاءِ وَهُوَ السَّمِیعُ الْعَلِیمُ",
   "e": "In the name of Allah, with whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, the All-Knowing.",
   "u": "اس اللہ کے نام کے ساتھ جس کے نام کی برکت سے کوئی چیز نقصان نہیں پہنچا سکتی، زمین کی ہو یا آسمانوں کی، اور وہ خوب سننے والا خوب جاننے والا ہے۔",
-  "s": "Abu Dawud, at-Tirmidhi, Ibn Majah",
+  "s": "Abu Dawud 5088, at-Tirmidhi 3388, Ibn Majah 3869",
   "n": "3 times, morning and evening",
-  "k": "dua"
+  "k": "dua",
+  "b": "Whoever says it three times in the evening is not struck by sudden harm until morning, and whoever says it in the morning, until evening."
  },
  {
   "id": "m7",
@@ -65,9 +71,10 @@
   "a": "اَعُوذُ بِكَلِمَاتِ اللّٰهِ التَّامَّةِ مِنْ كُلِّ شَیْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَیْنٍ لَامَّةٍ",
   "e": "I seek refuge in the perfect words of Allah from every devil and poisonous creature, and from every harmful eye.",
   "u": "میں اللہ کے کامل کلمات کے ذریعے پناہ چاہتا ہوں ہر شیطان، زہریلے جانور اور ہر ضرر رساں نظر کے شر سے۔",
-  "s": "Sahih al-Bukhari",
+  "s": "Sahih al-Bukhari 3371",
   "n": "",
-  "k": "dua"
+  "k": "dua",
+  "b": "The Prophet (peace be upon him) used to seek protection for al-Hasan and al-Husayn with these words. Read it over your children and yourself."
  },
  {
   "id": "m8",
@@ -77,7 +84,8 @@
   "u": "اے اللہ، میں تیری پناہ چاہتا ہوں برص (پھلبہری)، جنون (دیوانگی)، کوڑھ اور ہر بری (اور مہلک) بیماری سے۔",
   "s": "Abu Dawud 1554, an-Nasa’i 5493",
   "n": "",
-  "k": "dua"
+  "k": "dua",
+  "b": "The Prophet (peace be upon him) used to ask for protection from leprosy, madness and other serious diseases with these words."
  },
  {
   "id": "m9",
@@ -87,7 +95,8 @@
   "u": "",
   "s": "Sahih al-Bukhari 1162",
   "n": "After two rak‘ahs of voluntary prayer; name your matter at “this matter”",
-  "k": "dua"
+  "k": "dua",
+  "b": "Pray it before an important decision. Pray two voluntary rak‘ahs, then ask Allah to guide you to what is good for you."
  },
  {
   "id": "m10",
@@ -97,7 +106,8 @@
   "u": "",
   "s": "Abu Dawud 2160",
   "n": "",
-  "k": "dua"
+  "k": "dua",
+  "b": "The Prophet (peace be upon him) taught this to be said on marriage, asking for the good in one’s spouse and protection from any harm."
  },
  {
   "id": "m11",
@@ -105,9 +115,10 @@
   "a": "لَا اِلٰهَ اِلَّا اللّٰهُ وَحْدَهُ لَا شَرِیكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰی كُلِّ شَیْءٍ قَدِیرٌ",
   "e": "There is no god but Allah alone, without partner. His is the dominion, His is the praise, and He has power over all things.",
   "u": "",
-  "s": "Al-Bukhari and Muslim",
+  "s": "Sahih al-Bukhari 6403, Sahih Muslim 2691",
   "n": "",
-  "k": "dua"
+  "k": "dua",
+  "b": "Whoever says it 100 times in a day gets the reward of freeing ten slaves, 100 good deeds are written, 100 bad deeds are wiped away, and it protects from Shaytan until evening."
  },
  {
   "id": "m12",
@@ -117,6 +128,7 @@
   "u": "اگر تم میرا شکر ادا کرو گے تو میں تمہیں اور زیادہ عطا کروں گا اور اگر تم ناشکری کرو گے تو میرا عذاب سخت ہے۔",
   "s": "Ibrahim 14:7",
   "n": "",
-  "k": "verse"
+  "k": "verse",
+  "b": "A promise from Allah: thank Him and He will give you more. Keep it in mind whenever you receive a blessing."
  }
 ]

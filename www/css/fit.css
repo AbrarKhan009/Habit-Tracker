@@ -169,3 +169,20 @@ body.qfull .mfr>.msh{flex:none;justify-content:center}
 .mpg:not(.dk) .an.an-cov::after{background:#fbf6e9}.mpg:not(.dk) .an.an-sj::after{background:#111;-webkit-text-fill-color:#fbf6e9}
 .mpg.dk .an.an-sj::after{background:var(--ink)}
 .segtab.qlines{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 8px}
+/* counting screens: why to read it above, transliteration under the Arabic */
+.tbwhy{display:block;flex:none;padding:0 18px;font-size:14px;line-height:1.5;text-align:center;color:var(--mute)}
+.tbtl{display:block;font-size:15px;font-style:italic;line-height:1.55;text-align:center}
+.tbfs .tbscroll .tbtl{margin:-14px 0 auto;padding-bottom:12px}
+.tbfs .tbscroll .tba:has(+.tbtl){margin-bottom:0}
+.tbtap .tba{display:block;line-height:2;padding-bottom:10px}
+.tbtap .tbtl{margin-top:4px}
+.tbnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.tbnav button{min-height:52px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;font:inherit;font-size:16px;font-weight:700}
+.tbfs .tbnav{flex:none;margin:8px 16px 0}
+/* prayer guide: right and wrong side by side */
+.nzrw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.nzrw figure{margin:0;padding:8px;border:2px solid var(--ok);border-radius:14px;text-align:center}
+.nzrw figure.no{border-color:#d9534f}
+.nzrw svg{width:100%;height:auto;max-width:200px;display:block;margin:0 auto}
+.nzrw b{display:block;color:var(--ok)}.nzrw .no b{color:#d9534f}
+.nzrw figcaption{font-size:13px;line-height:1.45}

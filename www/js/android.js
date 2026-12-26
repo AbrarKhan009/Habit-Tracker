@@ -20,17 +20,17 @@ async function schedOnce(){try{
   const p=await LN.getPending();if(p.notifications&&p.notifications.length)await LN.cancel({notifications:p.notifications.filter(n=>n.id!==999).map(n=>({id:n.id}))});
   const R=S.rem;if(!R.on){if(ATP)await ATP.schedule({items:[]});return}
   const now=Date.now(),L=[],AL=[],t0=today(),P5=P.filter(p=>p.k!=='witr');
-  const add=(id,at,title,body,v,ch,day)=>{if(at>now+5000)L.push({id,title,body,schedule:{at:new Date(at),allowWhileIdle:true},channelId:ch||'reminders',smallIcon:'ic_stat_notify',iconColor:'#d9a441',extra:{view:v,day}})};unmarkedNotes(add,t0);
+  const add=(id,at,title,body,v,ch,day)=>{if(at>now+5000)L.push({id,title,body,schedule:{at:new Date(at),allowWhileIdle:true},channelId:ch||'reminders',smallIcon:'ic_stat_notify',iconColor:'#d9a441',extra:{view:v,day}})};if(R.mark)unmarkedNotes(add,t0);
   for(let d=0;d<14;d++){const k=addDays(t0,d),W=windows(k),b=nslot(k);
     if(!inPer(k)&&hasLoc())P5.forEach((p,j)=>{const w=W[p.k],pm=(R.pm||{})[p.k]||'s';if(pm==='m')return;
       if(R.start&&st(k,p.i)!=='p'){const ti=`${p.n} time has started`,bo=`${p.n} becomes qaza at ${fmtH(w[3])}.`;if(pm==='s'&&ATP){if(w[0]>now+5000)AL.push({id:b+j,at:Math.round(w[0]),sound:athFor(p.k),title:ti,body:bo})}else add(b+j,w[0],ti,bo,'today',pm==='q'?'vib':pm==='b'?'beep':'')}
       if(R.warn&&st(k,p.i)!=='p'){if(p.k==='dhuhr'&&HA())add(b+10+j,W.dsafe[0]-R.warnMin*6e4,`Pray Dhuhr now — ${R.warnMin} min left (safe time)`,`To be safe, pray Dhuhr before ${fmtH(W.dsafe[1])}. Hanafi time lasts until ${fmtH(w[3])}.`,'today');else add(b+10+j,w[1]-R.warnMin*6e4,`${p.n} becomes qaza in ${R.warnMin} min`,`Pray now — ${p.n} time ends at ${fmtH(w[3])}.`,'today')}});
-    S.hab.forEach((h,j)=>{const tm=R.t[h.id];if(!tm||isDone(k,h.id))return;const at=atTime(k,tm),s=hStats(h);
+    S.hab.forEach((h,j)=>{const tm=R.t[h.id];if(!R.goals||!tm||isDone(k,h.id))return;const at=atTime(k,tm),s=hStats(h);
       add(b+20+j,at,`${h.n}${h.m?' — '+h.m+' min':''}`,d===0&&s.delay>=2?`Delayed ${s.delay} days. Start just 5 minutes now.`:'Start now — even 5 minutes counts.','goals');
       if(R.nudge)add(b+40+j,at+2*36e5,`${h.n} is still not done`,'Never miss two days in a row. Start for 5 minutes.','goals')});
-    if(R.ex&&!xDay(k)){const at=atTime(k,R.ex);add(b+60,at,'Exercise time','Warm-up, push-ups, squats, plank — 4 exercises count the day.','ex');if(R.nudge)add(b+61,at+2*36e5,'Exercise still not done','Even one set of 10 push-ups counts. Go!','ex')}
-    if(R.ev)add(b+70,atTime(k,R.ev),'Evening check-in','Mark today’s prayers, streak, goals and exercise.','today');
-    if(parse(k).getDay()===0&&!(S.rev[wkStart(k)]||{}).at)add(b+80,atTime(k,'20:00'),'Weekly review (2 min)','What went well, what you delayed, and one focus for next week.','goals')}
+    if(R.exOn&&R.ex&&!xDay(k)){const at=atTime(k,R.ex);add(b+60,at,'Exercise time','Warm-up, push-ups, squats, plank — 4 exercises count the day.','ex');if(R.nudge)add(b+61,at+2*36e5,'Exercise still not done','Even one set of 10 push-ups counts. Go!','ex')}
+    if(R.evOn&&R.ev)add(b+70,atTime(k,R.ev),'Evening check-in','Mark today’s prayers, streak, goals and exercise.','today');
+    if(R.week&&parse(k).getDay()===0&&!(S.rev[wkStart(k)]||{}).at)add(b+80,atTime(k,'20:00'),'Weekly review (2 min)','What went well, what you delayed, and one focus for next week.','goals')}
   for(const n of [...L,...AL]){n.title=T(n.title);n.body=T(n.body)}
   if(ATP)await ATP.schedule({items:AL});
   if(L.length)await LN.schedule({notifications:L});

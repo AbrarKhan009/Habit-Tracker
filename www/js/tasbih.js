@@ -29,14 +29,34 @@ const tbStat=()=>{const T=S.tb;return `Rounds: ${T.r} · Today: ${T.td[T.i]||0} 
 function tbDay(){const t=today();if(S.tb.dd!==t){S.tb.dd=t;S.tb.dn=0;S.tb.td={}}}
 const TBC=2*Math.PI*54;
 /* Ayatul Kursi is long: the small cards show how it starts, the whole verse is in full screen */
-const tbLong=x=>x[1].length>90;
+const tbLong=x=>x[1].length>100;
 const tbShort=x=>tbLong(x)?x[1].split(' ').slice(0,6).join(' ')+' …':x[1];
 const tbMy=x=>x[0][0]==='u';
-function vTasbih(){tbDay();const T=S.tb,x=dhk(T.i),tg=tgOf(T.i);
+/* heading (name and why) for the built-in dhikr; the transliteration goes under the Arabic */
+const TBI={sb:['Glorifying Allah','Said 33 times after each obligatory prayer, with Alhamdulillah and Allahu Akbar (Sahih Muslim 597).'],
+ hd:['Praising Allah','Said 33 times after each obligatory prayer, with SubhanAllah and Allahu Akbar (Sahih Muslim 597).'],
+ ak:['Declaring Allah’s greatness','Said 34 times before sleeping, with SubhanAllah and Alhamdulillah 33 times each (Sahih al-Bukhari 3705).'],
+ lh:['The best remembrance','The Prophet (peace be upon him) said the best remembrance of Allah is La ilaha illallah (at-Tirmidhi 3383).'],
+ as:['Seeking forgiveness','The Prophet (peace be upon him) sought forgiveness more than seventy times a day (Sahih al-Bukhari 6307).'],
+ ih:['Repentance','Whoever says it is forgiven, even if they had fled from the battlefield (Abu Dawud 1517, at-Tirmidhi 3577).'],
+ sw:['Two phrases Allah loves','Light on the tongue, heavy on the scale and beloved to the Most Merciful (Sahih al-Bukhari 6406).'],
+ lq:['Relying on Allah’s strength','A treasure from the treasures of Paradise (Sahih al-Bukhari 6384).'],
+ sl:['Blessings on the Prophet ﷺ','Whoever sends one blessing on him, Allah sends ten blessings on them (Sahih Muslim 408).'],
+ hs:['Trusting Allah in fear','Said by Prophet Ibrahim in the fire and by Prophet Muhammad when warned of an army (Sahih al-Bukhari 4563).'],
+ yn:['Dua of Yunus in distress','No Muslim asks Allah for anything with these words without being answered (at-Tirmidhi 3505).'],
+ kr:['Ayatul Kursi','Recited before sleeping, a guard from Allah stays with you and Shaytan does not come near until morning (Sahih al-Bukhari 2311).']};
+const TBL={ih:'Astaghfirullahal-ladhi la ilaha illa huwal-Hayyul-Qayyumu wa atubu ilayh',kr:''};
+/* [name, transliteration, why] for the counting screens */
+function tbInfo(x){const i=TBI[x[0]];if(i)return[i[0],x[0] in TBL?TBL[x[0]]:x[2],i[1]];
+  if(!tbMy(x))return[x[3],x[2],''];
+  if(!DU&&!duErr)duLoad().then(()=>{if(!DU)return;if(view==='tasbih')render();if($('tbfs'))tbFullShow(true)});
+  const d=DU&&DU.flatMap(c=>c.a).find(y=>tbKey(y.a)===x[0]);return[x[2],d&&d.l||'',d&&d.b||'']}
+function vTasbih(){tbDay();const T=S.tb,x=dhk(T.i),tg=tgOf(T.i),[nm,tl,why]=tbInfo(x);
   const L=tbSub==='dh'?tbList():NM.map((n,i)=>['n'+(i+1),n[0],n[1],n[2]]);
-  return `<button class="card tbtap" data-tbc aria-label="Count one"><span class="tba${tbMy(x)?' my':''}" lang="ar" dir="rtl">${tbShort(x)}</span><b class="tbt">${esc(x[2])}</b><small>${tbMy(x)&&tbLong(x)?'':esc(x[3])}</small>${tbLong(x)?'<span class="tbfull-hint">Open full screen ⛶ to read all of it</span>':''}
+  return `<button class="card tbtap" data-tbc aria-label="Count one"><b class="tbt">${esc(nm)}</b>${why?`<span class="tbwhy">${esc(why)}</span>`:''}<span class="tba${tbMy(x)?' my':''}" lang="ar" dir="rtl">${tbShort(x)}</span>${tl&&!tbLong(x)?`<span class="tbtl">${esc(tl)}</span>`:''}<small>${tbMy(x)?'':esc(x[3]===nm?'':x[3])}</small>${tbLong(x)?'<span class="tbfull-hint">Open full screen ⛶ to read all of it</span>':''}
    <span class="tbring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="tbfg" cx="60" cy="60" r="54" stroke-dasharray="${TBC}" stroke-dashoffset="${TBC*(1-Math.min(1,T.c/tg))}"/></svg><span><b class="tbn">${T.c}</b><small>of ${tg}</small></span></span>
    <span class="tbr" id="tbr">${tbStat()}</span><span class="tbh">Tap anywhere on this card to count</span></button>
+  ${tbNav()}
   <div class="tbts">${[33,34,3,100].map(n=>`<button class="${tg===n?'on':''}" data-tbt="${n}" aria-label="Target ${n}">${n}</button>`).join('')}<button class="${[33,34,3,100].includes(tg)?'':'on'}" data-tbcu aria-label="Your own number">✎ ${[33,34,3,100].includes(tg)?'Own':tg}</button><button data-tbreset aria-label="Reset count">↺</button><button data-tbfull aria-label="Full screen">⛶</button></div>
   <div class="tbop"><button class="${T.v?'on':''}" data-tbv aria-pressed="${T.v}">📳 Vibration ${T.v?'on':'off'}</button><button class="${T.an?'on':''}" data-tban aria-pressed="${T.an}">⏭ Auto next ${T.an?'on':'off'}</button></div>
   <div class="segtab"><button class="${tbSub==='dh'?'on':''}" data-tbsub="dh">Adhkar</button><button class="${tbSub==='nm'?'on':''}" data-tbsub="nm">99 Names</button></div>
@@ -51,10 +71,15 @@ function tbCount(){tbDay();const T=S.tb;T.c++;T.dn++;S.tbd[today()]=(S.tbd[today
   if(done&&T.an){const nx=tbNext(T.i);if(nx){T.i=nx;T.c=0;T.r=0;qQuiet();if($('tbfs'))tbFullShow(true);if(view==='tasbih'){render();if(!$('tbfs'))window.scrollTo({top:0})}toast('Next: '+dhk(nx)[2]);return}}
   tbUpd();qQuiet();if(done)toast('Round complete ✓')}
 function tbNext(id){if(/^n\d+$/.test(id)){const n=+id.slice(1);return n<99?'n'+(n+1):null}const L=tbList(),i=L.findIndex(x=>x[0]===id);return i>=0&&i<L.length-1?L[i+1][0]:null}
-function tbFullShow(on){let m=$('tbfs');if(!on){if(m)m.remove();return}const T=S.tb,x=dhk(T.i);
+/* previous / next dhikr, going round at the ends */
+const tbNav=()=>`<div class="tbnav"><button data-tbmv="-1">‹ Previous</button><button data-tbmv="1">Next ›</button></div>`;
+function tbMove(step){const T=S.tb,ids=/^n\d+$/.test(T.i)?NM.map((n,i)=>'n'+(i+1)):tbList().map(x=>x[0]);
+  T.i=ids[(ids.indexOf(T.i)+step+ids.length)%ids.length];T.c=0;T.r=0;qQuiet();render();if($('tbfs'))tbFullShow(true)}
+function tbFullShow(on){let m=$('tbfs');if(!on){if(m)m.remove();return}const T=S.tb,x=dhk(T.i),[nm,tl,why]=tbInfo(x);
   if(!m){m=document.createElement('div');m.id='tbfs';m.className='tbfs';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Tasbih full screen');document.body.appendChild(m)}
-  m.innerHTML=`<div class="tbtopbar"><button class="tbx top" data-tbfx aria-label="Close full screen">✕ Close</button><button class="tbx thb" data-thb aria-label="${isDark()?'Switch to light theme':'Switch to dark theme'}">${isDark()?'☀':'☾'}</button></div><button class="tbfc${x[1].length>120?' long':''}" data-tbc aria-label="Count one"><span class="tbnm">${esc(x[2])}</span><span class="tbscroll"><span class="tba${tbMy(x)?' my':''}" lang="ar" dir="rtl">${x[1]}</span></span><b class="tbn">${T.c}</b><small>of ${tgOf(T.i)}</small></button><button class="tbx bottom" data-tbfx aria-label="Back to tasbih">‹ Back</button>`}
+  m.innerHTML=`<div class="tbtopbar"><button class="tbx top" data-tbfx aria-label="Close full screen">✕ Close</button><button class="tbx thb" data-thb aria-label="${isDark()?'Switch to light theme':'Switch to dark theme'}">${isDark()?'☀':'☾'}</button></div><button class="tbfc${x[1].length>120?' long':''}" data-tbc aria-label="Count one"><span class="tbnm">${esc(nm)}</span>${why?`<span class="tbwhy">${esc(why)}</span>`:''}<span class="tbscroll"><span class="tba${tbMy(x)?' my':''}" lang="ar" dir="rtl">${x[1]}</span>${tl?`<span class="tbtl">${esc(tl)}</span>`:''}</span><b class="tbn">${T.c}</b><small>of ${tgOf(T.i)}</small></button>${tbNav()}<button class="tbx bottom" data-tbfx aria-label="Back to tasbih">‹ Back</button>`}
 function tbClick(d){
+  if(d.tbmv){tbMove(+d.tbmv);return true}
   if(d.tbc!==undefined){tbCount();return true}
   if(d.tbt!==undefined){S.tb.tg[S.tb.i]=+d.tbt;S.tb.c=0;qQuiet();render();return true}
   if(d.tbcu!==undefined){const T=S.tb;shOpen(`<h3>Your own number</h3><p>How many times for ${esc(dhk(T.i)[2])}?</p><label class="f"><input id="tbcn" type="number" inputmode="numeric" min="1" max="9999" value="${tgOf(T.i)}" aria-label="Number of times"></label><div class="actions" style="margin-top:12px"><button class="btn" data-tbcs>Set</button><button class="btn ghost" data-shx>Cancel</button></div>`);const e=$('tbcn');if(e){e.focus();e.select()}return true}
