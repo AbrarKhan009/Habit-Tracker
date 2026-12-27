@@ -46,7 +46,13 @@ public class AthanAlarms extends BroadcastReceiver {
             .putExtra("sound", o.optString("sound"))
             .putExtra("title", o.optString("title"))
             .putExtra("body", o.optString("body"))
-            .putExtra("at", o.optLong("at"));
+            .putExtra("at", o.optLong("at"))
+            .putExtra("alarm", o.optBoolean("alarm"))
+            .putExtra("tune", o.optString("tune"))
+            .putExtra("uri", o.optString("uri"))
+            .putExtra("view", o.optString("view"))
+            .putExtra("stop", o.has("stop") ? o.optString("stop") : null)
+            .putExtra("later", o.has("later") ? o.optString("later") : null);
         return PendingIntent.getBroadcast(c, o.optInt("id"), i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
@@ -69,7 +75,8 @@ public class AthanAlarms extends BroadcastReceiver {
         }
         // an alarm delivered very late (phone was off) stays quiet
         if (System.currentTimeMillis() - intent.getLongExtra("at", 0) > 10 * 60_000) return;
-        Intent s = new Intent(c, AthanService.class).putExtras(intent);
+        // the user's own alarms ring; prayer times play the athan
+        Intent s = new Intent(c, intent.getBooleanExtra("alarm", false) ? RingService.class : AthanService.class).putExtras(intent);
         if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s);
         else c.startService(s);
     }

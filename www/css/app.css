@@ -240,9 +240,14 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 .qbox.ok{background:var(--okbg);border-color:var(--ok)}
 .qptr{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:20px solid var(--gold);z-index:2}
 .dial{width:100%;height:100%;transition:transform .15s linear}
-.dial circle{fill:none;stroke:var(--line);stroke-width:2}.dial .tk2 line{stroke:var(--mute);stroke-width:2}
-.dial text{fill:var(--ink);font:700 15px Figtree,sans-serif;text-anchor:middle}
-.dial .ql{stroke:var(--gold);stroke-width:3;stroke-linecap:round}.dial .kb{fill:#2a1226;stroke:var(--gold);stroke-width:1.5}.dial .kb2{fill:var(--gold)}
+.dial .face{fill:none;stroke:var(--gold);stroke-width:3}.dial .ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.dial line{stroke:var(--mute)}.dial .t1{stroke-width:.6;opacity:.55}.dial .t2{stroke-width:1.2}.dial .t3{stroke:var(--gold);stroke-width:2.6}
+.dial .star{fill:var(--gold);opacity:.22}.dial .star2{fill:var(--gold);opacity:.11}
+.dial text{fill:var(--ink);text-anchor:middle;font-family:Figtree,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.dial .deg{font-size:9.5px;font-weight:700}.dial .qdir{font-size:19px;font-weight:800}.dial .north{fill:#e0524d}.dial .inter{font-size:9px;font-weight:700;fill:var(--mute)}
+.dial .ndl{fill:var(--gold)}.dial .qwedge{fill:var(--gold);opacity:.16}.dial .qk{fill:#1c0d19;stroke:var(--gold);stroke-width:2}.dial .qk2{fill:var(--gold)}
+.qmid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:27%;aspect-ratio:1;border-radius:50%;background:var(--card);border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.qmid b{font-size:22px}.qmid small{font-size:11px;color:var(--mute)}.qbox.ok .qmid{border-color:var(--ok)}
 .qt{text-align:center;font-size:22px;font-weight:800;margin:10px 0 4px}
 .hcal button.h1{background:light-dark(#d4ebe0,#1d3a30)}.hcal button.h2{background:light-dark(#8fcdb2,#2a6b54)}.hcal button.h3{background:var(--ok);border-color:var(--ok)}.hcal button.h3 .d{color:#fff}.hcal button.sel{outline:3px solid var(--gold);outline-offset:1px}
 .legend i.h1{background:light-dark(#d4ebe0,#1d3a30)}.legend i.h2{background:light-dark(#8fcdb2,#2a6b54)}.legend i.h3{background:var(--ok)}

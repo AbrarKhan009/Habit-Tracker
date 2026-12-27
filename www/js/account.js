@@ -35,6 +35,7 @@ function mergeState(a,b){const A=clean(a),B=clean(b),fixed=A.noAuto||B.noAuto;
     m.trx=trx;m.tr=[...M.values()].filter(x=>!trx.includes(x.id));m.trm=newer.trm||older.trm;m.trIntro=!!(A.trIntro||B.trIntro);
     /* history erased on purpose (forgotten PIN) must not come back from the other copy */
     const xa=A.sinx||0,xb=B.sinx||0;if(xa!==xb){const R=xa>xb?A:B,O=R===A?B:A;if((O.savedAt||0)<=R.sinx){for(const k of ['sd','rt','sx','sn','tr','trm','trx'])m[k]=JSON.parse(JSON.stringify(R[k]));for(const k in m.why){for(const key in m.why[k])if(key.startsWith('s:')&&!((R.why[k]||{})[key]))delete m.why[k][key]}}}m.sinx=Math.max(xa,xb)}
+  m.xc=[...new Map([...(older.xc||[]),...(newer.xc||[])].map(x=>[x.id,x])).values()].slice(0,60);
   if(!m.city&&older.city){m.city=older.city;m.geo=older.geo}
   m.ord={tb:newer.ord.tb.length?newer.ord.tb:older.ord.tb,du:{...older.ord.du,...newer.ord.du},hid:newer.ord.hid||older.ord.hid};
   m.dsv=[...new Set([...(older.dsv||[]),...(newer.dsv||[])])].slice(0,300);m.rst=Math.max(A.rst||0,B.rst||0);

@@ -22,7 +22,12 @@ const WN=[
   {v:54,i:'📖',t:'Choose your Printed Quran',d:'Read the Printed Quran with 13, 15 or 16 lines, whichever you are used to.',go:'quran'},
   {v:56,i:'✅',t:'Right and wrong in How to Pray',d:'Drawings now show the right and the wrong way for the main positions, for men and women.',go:'namaz'},
   {v:56,i:'📿',t:'Next and previous in Tasbih',d:'Move to the next dhikr from the counting screen, with its name and transliteration shown.',go:'tasbih'},
-  {v:56,i:'🔔',t:'Choose your notifications',d:'Only prayer time and qaza warnings are on. Turn on any other reminder yourself in Settings.',go:'settings'}
+  {v:56,i:'🔔',t:'Choose your notifications',d:'Only prayer time and qaza warnings are on. Turn on any other reminder yourself in Settings.',go:'settings'},
+  {v:57,i:'⏰',t:'Alarms',d:'Set alarms for Quran, Surah Al-Mulk, Surah Al-Kahf on Friday, zikr, qaza or anything you like.',go:'alarms'},
+  {v:57,i:'🏋',t:'Your own exercises',d:'Add any exercise with its reps or minutes, and track it every day.',go:'ex'},
+  {v:57,i:'📍',t:'Times that follow you',d:'The app updates your city when you travel, and you can match each prayer to your mosque.',go:'settings'},
+  {v:57,i:'🕌',t:'Match my mosque timings',d:'Enter your mosque’s times, or set your own Fajr and Isha angles.',go:'settings'},
+  {v:57,i:'🧭',t:'Compass and famous places',d:'A new qibla dial, a normal compass, and directions to famous places without internet.',go:'qibla'}
 ];
 const WG=[
   {i:'📖',t:'Read the Quran',d:'Read verse by verse with translation, or open the 13, 15 or 16 line Printed Quran.',go:'quran'},
@@ -57,7 +62,7 @@ function wnBack(){if(!wnRet)return false;const g=wnRet==='guide';wnForget();if(g
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tabs button'))wnForget()},true);
 /* every “go” value used above needs its own line here; scripts/check.js fails otherwise */
 function wnGo(k){
-  if(k==='namaz'||k==='duas'||k==='sin'||k==='settings')go(k);
+  if(k==='namaz'||k==='duas'||k==='sin'||k==='settings'||k==='alarms'||k==='ex'||k==='qibla')go(k);
   else if(k==='tasbih'){tbSub='dh';go(k);const e=document.querySelector('[data-sort="tb"]');e&&e.scrollIntoView({block:'start'})}
   else if(k==='period'){go('settings');const e=document.querySelector('[data-mnshow]');e&&e.scrollIntoView({block:'center'})}
   else if(k==='quran')go('quran');

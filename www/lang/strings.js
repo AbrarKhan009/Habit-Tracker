@@ -71,6 +71,108 @@ Next and previous in Tasbih|تسبیح میں اگلا اور پچھلا|Tasbih 
 Move to the next dhikr from the counting screen, with its name and transliteration shown.|گنتی کی اسکرین سے ہی اگلے ذکر پر جائیں، نام اور تلفظ کے ساتھ۔|Ginti ki screen se hi agle zikr par jayein, naam aur talaffuz ke saath.
 Choose your notifications|اپنی نوٹیفکیشن خود چنیں|Apni notifications khud chunein
 Only prayer time and qaza warnings are on. Turn on any other reminder yourself in Settings.|صرف نماز کے وقت اور قضا کی وارننگ آن ہیں۔ باقی یاد دہانیاں سیٹنگز سے خود آن کریں۔|Sirf namaz ke waqt aur qaza ki warning on hain. Baqi reminders Settings se khud on karein.
+Alarms|الارم|Alarms
+Qaza namaz|قضا نماز|Qaza namaz
+Make up one of your qaza prayers.|اپنی ایک قضا نماز پڑھیں۔|Apni ek qaza namaz parhein.
+Read Quran|قرآن پڑھیں|Quran parhein
+A few verses today.|آج چند آیات۔|Aaj chand ayaat.
+Surah Al-Mulk before sleeping|سونے سے پہلے سورۃ الملک|Sone se pehle Surah Al-Mulk
+Read Surah Al-Mulk before you sleep.|سونے سے پہلے سورۃ الملک پڑھیں۔|Sone se pehle Surah Al-Mulk parhein.
+Surah Al-Kahf on Friday|جمعے کو سورۃ الکہف|Jumay ko Surah Al-Kahf
+It is Friday. Read Surah Al-Kahf.|آج جمعہ ہے۔ سورۃ الکہف پڑھیں۔|Aaj Juma hai. Surah Al-Kahf parhein.
+Daily zikr|روزانہ کا ذکر|Rozana ka zikr
+Time for your zikr.|ذکر کا وقت ہے۔|Zikr ka waqt hai.
+Alarm tone|الارم ٹون|Alarm tone
+Ringtone|رنگ ٹون|Ringtone
+Short beep|مختصر بیپ|Mukhtasar beep
+Vibrate only|صرف وائبریشن|Sirf vibration
+Choose from phone…|فون سے چنیں…|Phone se chunein…
+My alarm|میرا الارم|Mera alarm
+Your alarm|آپ کا الارم|Aap ka alarm
+Alarm name|الارم کا نام|Alarm ka naam
+Tune|دھن|Tune
+Snooze 10 min|10 منٹ بعد|10 minute baad
+Switch on an alarm, then choose its time, days and tune.|الارم آن کریں، پھر وقت، دن اور دھن چنیں۔|Alarm on karein, phir waqt, din aur tune chunein.
++ Add my own alarm|+ اپنا الارم بنائیں|+ Apna alarm banayein
+Alarms use the phone’s alarm volume, so they also ring when the phone is on silent. They stop by themselves after 5 minutes.|الارم فون کی الارم والیوم پر بجتے ہیں، اس لیے فون سائلنٹ ہو تب بھی بجیں گے۔ 5 منٹ بعد خود بند ہو جاتے ہیں۔|Alarm phone ki alarm volume par bajte hain, is liye phone silent ho tab bhi bajenge. 5 minute baad khud band ho jate hain.
+Alarms ring in the Android app.|الارم اینڈرائیڈ ایپ میں بجتے ہیں۔|Alarm Android app mein bajte hain.
+Set alarms for Quran, Surah Al-Mulk, Surah Al-Kahf on Friday, zikr, qaza or anything you like.|قرآن، سورۃ الملک، جمعے کو سورۃ الکہف، ذکر، قضا یا کسی بھی کام کے لیے الارم لگائیں۔|Quran, Surah Al-Mulk, Jumay ko Surah Al-Kahf, zikr, qaza ya kisi bhi kaam ke liye alarm lagayein.
+Wake up early|صبح جلدی اٹھیں|Subah jaldi uthein
+Time to get up.|اٹھنے کا وقت ہے۔|Uthne ka waqt hai.
+Tahajjud|تہجد|Tahajjud
+Time for Tahajjud.|تہجد کا وقت ہے۔|Tahajjud ka waqt hai.
+Set alarms to wake up, for Tahajjud, Quran or anything you like.|جاگنے، تہجد، قرآن یا کسی بھی کام کے لیے الارم لگائیں۔|Jaagne, Tahajjud, Quran ya kisi bhi kaam ke liye alarm lagayein.
+Play tune|دھن سنیں|Tune sunein
+This tone could not be played.|یہ ٹون نہیں چل سکی۔|Yeh tone nahi chal saki.
+This tone is on your phone. You can hear it in the Android app.|یہ ٹون آپ کے فون میں ہے۔ اسے اینڈرائیڈ ایپ میں سن سکتے ہیں۔|Yeh tone aap ke phone mein hai. Isey Android app mein sun sakte hain.
++ Add my own exercise|+ اپنی ورزش شامل کریں|+ Apni exercise shamil karein
+Exercise name|ورزش کا نام|Exercise ka naam
+e.g. Pull-ups|مثلاً پل اپس|Maslan Pull-ups
+How many|کتنی|Kitni
+Count in|گنتی|Ginti
+Minutes|منٹ|Minute
+Edit|ترمیم|Edit
+Remove this exercise?|یہ ورزش ہٹا دیں؟|Yeh exercise hata dein?
+Enter a name for the exercise|ورزش کا نام لکھیں|Exercise ka naam likhein
+You can add up to 20 exercises|آپ 20 ورزشیں شامل کر سکتے ہیں|Aap 20 exercises shamil kar sakte hain
+Your own exercises|آپ کی اپنی ورزشیں|Aap ki apni exercises
+Add any exercise with its reps or minutes, and track it every day.|کوئی بھی ورزش اس کے ریپس یا منٹ کے ساتھ شامل کریں اور روزانہ اس کا حساب رکھیں۔|Koi bhi exercise reps ya minute ke saath shamil karein aur rozana track karein.
+Location updated|مقام بدل گیا|Location badal gayi
+Automatic (by your country)|خودکار (آپ کے ملک کے مطابق)|Automatic (aap ke mulk ke mutabiq)
+Match your mosque|اپنی مسجد کے مطابق|Apni masjid ke mutabiq
+Add or take away minutes for each prayer.|ہر نماز کے وقت میں منٹ بڑھائیں یا گھٹائیں۔|Har namaz ke waqt mein minute barhayein ya ghatayein.
+One minute earlier|ایک منٹ پہلے|Ek minute pehle
+One minute later|ایک منٹ بعد|Ek minute baad
+Times that follow you|اوقات آپ کے ساتھ|Auqaat aap ke saath
+The app updates your city when you travel, and you can match each prayer to your mosque.|سفر پر ایپ آپ کا شہر خود بدل لیتی ہے، اور آپ ہر نماز کا وقت اپنی مسجد کے مطابق کر سکتے ہیں۔|Safar par app aap ka shehar khud badal leti hai, aur aap har namaz ka waqt apni masjid ke mutabiq kar sakte hain.
+🕌 Match my mosque timings|🕌 اپنی مسجد کے اوقات سے ملائیں|🕌 Apni masjid ki timings se milayein
+Match my mosque timings|اپنی مسجد کے اوقات سے ملائیں|Apni masjid ki timings se milayein
+Undo mosque match|مسجد والی ترتیب ختم کریں|Masjid wali setting hatayein
+These times are very far from any method. Check that each time and your location are right.|یہ اوقات کسی بھی طریقے سے بہت دور ہیں۔ ہر وقت اور اپنا مقام دوبارہ دیکھیں۔|Yeh auqaat kisi bhi tareeqe se bohat door hain. Har waqt aur apni location dobara check karein.
+Use this|یہی لگائیں|Yehi lagayein
+Enter today’s start (azan) times from your mosque, not the jamaat times.|اپنی مسجد سے آج کے اذان (وقت شروع ہونے) کے اوقات لکھیں، جماعت کے نہیں۔|Apni masjid se aaj ke azaan (waqt shuru hone) ke auqaat likhein, jamaat ke nahi.
+Find the match|ملان کریں|Match dhoondein
+Choose your location first|پہلے اپنا مقام چنیں|Pehle apni location chunein
+Enter all five times|پانچوں اوقات لکھیں|Paanchon auqaat likhein
+Prayer times matched to your mosque|نماز کے اوقات آپ کی مسجد کے مطابق ہو گئے|Namaz ke auqaat aap ki masjid ke mutabiq ho gaye
+Custom angles|اپنے زاویے|Apne angles
+Custom angles (set your own)|اپنے زاویے (خود مقرر کریں)|Apne angles (khud set karein)
+Fajr angle|فجر کا زاویہ|Fajr ka angle
+Isha angle|عشاء کا زاویہ|Isha ka angle
+Isha by|عشاء کا حساب|Isha ka hisaab
+Angle|زاویہ|Angle
+Minutes after sunset|غروب کے بعد منٹ|Ghuroob ke baad minute
+Isha minutes|عشاء کے منٹ|Isha ke minute
+Angles from 9° to 22°, or 60 to 120 minutes.|زاویے 9° سے 22° تک، یا 60 سے 120 منٹ۔|Angles 9° se 22° tak, ya 60 se 120 minute.
+Heading|رخ|Rukh
+Holy places|مقدس مقامات|Muqaddas maqamaat
+Pakistan|پاکستان|Pakistan
+World|دنیا|Dunya
+Makkah|مکہ|Makkah
+Madinah|مدینہ|Madinah
+Masjid al-Aqsa|مسجد اقصیٰ|Masjid al-Aqsa
+Karachi|کراچی|Karachi
+Lahore|لاہور|Lahore
+Islamabad|اسلام آباد|Islamabad
+Peshawar|پشاور|Peshawar
+Quetta|کوئٹہ|Quetta
+Multan|ملتان|Multan
+Dubai|دبئی|Dubai
+Istanbul|استنبول|Istanbul
+London|لندن|London
+New York|نیویارک|New York
+Kuala Lumpur|کوالالمپور|Kuala Lumpur
+Beijing|بیجنگ|Beijing
+No compass signal yet. Hold the phone flat.|ابھی کمپاس کا سگنل نہیں۔ فون سیدھا رکھیں۔|Abhi compass ka signal nahi. Phone seedha rakhein.
+You are facing|آپ کا رخ ہے|Aap ka rukh hai
+Turn right|دائیں مڑیں|Daayein murein
+Turn left|بائیں مڑیں|Baayein murein
+You are here|آپ یہیں ہیں|Aap yahin hain
+Tap a place to see which way it is.|کسی جگہ پر ٹیپ کریں، اس کی سمت دیکھیں۔|Kisi jagah par tap karein, us ki simt dekhein.
+The arrow shows the straight direction across the globe, not the road or flight route. Works offline with your last location.|تیر زمین پر سیدھی سمت دکھاتا ہے، سڑک یا پرواز کا راستہ نہیں۔ آخری مقام کے ساتھ انٹرنیٹ کے بغیر چلتا ہے۔|Teer zameen par seedhi simt dikhata hai, sarak ya flight ka raasta nahi. Aakhri location ke saath internet ke baghair chalta hai.
+Enter your mosque’s times, or set your own Fajr and Isha angles.|اپنی مسجد کے اوقات لکھیں، یا فجر اور عشاء کے اپنے زاویے مقرر کریں۔|Apni masjid ke auqaat likhein, ya Fajr aur Isha ke apne angles set karein.
+Compass and famous places|قطب نما اور مشہور مقامات|Compass aur mashhoor maqamaat
+A new qibla dial, a normal compass, and directions to famous places without internet.|قبلہ کا نیا ڈائل، عام قطب نما، اور انٹرنیٹ کے بغیر مشہور مقامات کی سمت۔|Qibla ka naya dial, aam compass, aur internet ke baghair mashhoor jaghon ki simt.
 Switch theme|تھیم بدلیں|Theme badlein
 Home|ہوم|Home
 Quran|قرآن|Quran
@@ -102,13 +204,13 @@ Wednesday|بدھ|Budh
 Thursday|جمعرات|Jumeraat
 Friday|جمعہ|Jumma
 Saturday|ہفتہ|Hafta
-Sun|اتوار|Itwaar
-Mon|پیر|Peer
-Tue|منگل|Mangal
-Wed|بدھ|Budh
-Thu|جمعرات|Jumeraat
-Fri|جمعہ|Jumma
-Sat|ہفتہ|Hafta
+Sun|اتوار|Sun
+Mon|پیر|Mon
+Tue|منگل|Tue
+Wed|بدھ|Wed
+Thu|جمعرات|Thu
+Fri|جمعہ|Fri
+Sat|ہفتہ|Sat
 Jan|جنوری|Jan
 Feb|فروری|Feb
 Mar|مارچ|Mar

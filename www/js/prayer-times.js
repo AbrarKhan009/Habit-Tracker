@@ -4,11 +4,52 @@ const getLoc=()=>{if(S.city==='gps'&&S.geo)return{n:S.geo.n||'My location',lat:S
 const RD=Math.PI/180,sn=x=>Math.sin(x*RD),cs=x=>Math.cos(x*RD),tn=x=>Math.tan(x*RD),fx=(a,b)=>((a%b)+b)%b;
 function jdate(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
 function sunPos(j){const D=j-2451545,g=fx(357.529+.98560028*D,360),q=fx(280.459+.98564736*D,360),L=fx(q+1.915*sn(g)+.02*sn(2*g),360),e=23.439-.00000036*D,RA=fx(Math.atan2(cs(e)*sn(L),cs(L))/RD/15,24),dec=Math.asin(sn(e)*sn(L))/RD;return{dec,eq:fx(q/15-RA+12,24)-12}}
-const ptCache={},MQ=()=>(S.mosq&&S.city==='chemnitz'),CMD=()=>CM[S.cm]||CM.karachi,FA=()=>MQ()?18:CMD()[1],IA=()=>MQ()?16:CMD()[2],HA=()=>S.asrH&&!MQ();
+const ptCache={},MQ=()=>(S.mosq&&S.city==='chemnitz'),CMD=()=>cmId()==='custom'?['Custom angles',S.cang.f,S.cang.im?-S.cang.im:S.cang.i]:CM[cmId()]||CM.karachi,cmName=k=>k==='custom'?'Custom angles':CM[k][0],FA=()=>MQ()?18:CMD()[1],IA=()=>MQ()?16:CMD()[2],HA=()=>S.asrH&&!MQ();
 const CM={karachi:['University of Islamic Sciences, Karachi',18,18],mwl:['Muslim World League (MWL)',18,17],isna:['North America (ISNA)',15,15],uqu:['Umm Al-Qura, Makkah',18.5,-90],egas:['Egyptian General Authority of Survey',19.5,17.5],uoif:['Union of Islamic Organisations of France',12,12],muis:['Majlis Ugama Islam Singapura',20,18],kemenag:['Kemenag, Indonesia',20,18],jakim:['JAKIM, Malaysia',18,18],tunisia:['Tunisian Ministry of Religious Affairs',18,18],algeria:['Algerian Ministry of Religious Affairs',18,17],russia:['Spiritual Administration of Muslims of Russia',16,15],diyanet:['Diyanet İşleri Başkanlığı, Turkey',18,17]};
+/* the method used in the country of the chosen location, known from its time zone */
+const CMTZ={'Asia/Karachi':'karachi','Asia/Kolkata':'karachi','Asia/Calcutta':'karachi','Asia/Dhaka':'karachi','Asia/Kabul':'karachi','Asia/Kathmandu':'karachi','Asia/Riyadh':'uqu','Asia/Qatar':'uqu','Asia/Bahrain':'uqu','Africa/Cairo':'egas','Europe/Istanbul':'diyanet','Asia/Istanbul':'diyanet','Asia/Kuala_Lumpur':'jakim','Asia/Kuching':'jakim','Asia/Singapore':'muis','Asia/Jakarta':'kemenag','Asia/Pontianak':'kemenag','Asia/Makassar':'kemenag','Asia/Jayapura':'kemenag','Europe/Paris':'uoif','Europe/Moscow':'russia','Africa/Tunis':'tunisia','Africa/Algiers':'algeria'};
+function cmFor(tz){if(typeof tz!=='string')tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';return CMTZ[tz]||(tz.startsWith('America/')?'isna':'mwl')}
+const cmId=()=>S.cmAuto?cmFor(getLoc().tz):S.cm;
+/* the user's own minutes added to each prayer, to match the local mosque */
+const ADJ=[['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']];
+function adjSel(){return `<div class="adj"><b>Match your mosque</b><p class="note">Add or take away minutes for each prayer.</p>${ADJ.map(([k,n])=>{const v=S.adj[k]||0;return `<div class="adjr"><span>${n}</span><button class="ib" data-adj="${k}" data-by="-1" aria-label="One minute earlier">−</button><b>${v>0?'+':''}${v} min</b><button class="ib" data-adj="${k}" data-by="1" aria-label="One minute later">+</button></div>`}).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-adj]');if(!b)return;const k=b.dataset.adj;S.adj[k]=Math.max(-30,Math.min(30,(S.adj[k]||0)+ +b.dataset.by));for(const x in ptCache)delete ptCache[x];save();render();resched()});
+/* Match my mosque: try every method with both Asr rules against the times on the mosque's board, keep the closest,
+   and turn what is left over into minute adjustments. Start (azan) times only: jamaat times follow no formula. */
+let mmOpen=false,mmIn={},mmRes=null;
+const MMK=['fajr','dhuhr','asr','maghrib','isha'];
+function mmMatch(want){const old=[S.cm,S.cmAuto,S.asrH,S.adj,S.mosq],cur=cmId();let best=null;
+  S.cmAuto=false;S.adj={};S.mosq=false;
+  for(const cm of [cur,...Object.keys(CM).filter(k=>k!==cur)])for(const asrH of [old[2],!old[2]]){S.cm=cm;S.asrH=asrH;const W=windows(today()),d={};
+    let sum=0,max=0;for(const k of MMK){const[h,m]=want[k].split(':').map(Number),x=fx(h*60+m-Math.round(W[k][2]*60)+720,1440)-720;d[k]=x;sum+=Math.abs(x);max=Math.max(max,Math.abs(x))}
+    if(!best||sum<best.sum)best={cm,asrH,d,sum,max}}
+  [S.cm,S.cmAuto,S.asrH,S.adj,S.mosq]=old;return best}
+function mmApply(r){if(!S.mm)S.mm={cm:S.cm,cmAuto:S.cmAuto,asrH:S.asrH,adj:{...S.adj},mosq:S.mosq};
+  S.cm=r.cm;S.cmAuto=false;S.asrH=r.asrH;S.mosq=false;S.adj={};for(const k of MMK)if(r.d[k])S.adj[k]=r.d[k]}
+function mmUndo(){const o=S.mm;if(!o)return;S.cm=o.cm;S.cmAuto=o.cmAuto;S.asrH=o.asrH;S.adj={...o.adj};S.mosq=o.mosq;S.mm=null}
+function mmSel(){const names=Object.fromEntries(ADJ);
+  if(!mmOpen)return `<div class="mm"><button class="btn ghost" style="width:100%" data-mm="open">🕌 Match my mosque timings</button>${S.mm?'<button class="btn ghost" style="width:100%" data-mm="undo">Undo mosque match</button>':''}</div>`;
+  const res=!mmRes?'':mmRes.max>30?'<p class="note badt">These times are very far from any method. Check that each time and your location are right.</p>':
+    `<div class="mmres"><b>${cmName(mmRes.cm)}</b><small>${mmRes.asrH?'Hanafi (later Asr)':'Shafi / Maliki / Hanbali'}</small>${MMK.map(k=>`<p><span>${names[k]}</span><b>${mmRes.d[k]>0?'+':''}${mmRes.d[k]} min</b></p>`).join('')}<button class="btn" style="width:100%" data-mm="apply">Use this</button></div>`;
+  return `<div class="mm"><b>Match my mosque timings</b><p class="note">Enter today’s start (azan) times from your mosque, not the jamaat times.</p>${ADJ.map(([k,n])=>`<label class="mmr"><span>${n}</span><input type="time" data-mmt="${k}" value="${mmIn[k]||''}"></label>`).join('')}
+  <div class="actions"><button class="btn" data-mm="find">Find the match</button><button class="btn ghost" data-mm="close">Cancel</button></div>${res}</div>`}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.mmt;if(k){mmIn[k]=e.target.value;mmRes=null}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!b)return;const a=b.dataset.mm;
+  if(a==='open'){if(!hasLoc()){toast('Choose your location first');return}mmOpen=true;mmRes=null}
+  else if(a==='close'){mmOpen=false;mmRes=null}
+  else if(a==='find'){if(!MMK.every(k=>/^\d{2}:\d{2}$/.test(mmIn[k]||''))){toast('Enter all five times');return}mmRes=mmMatch(mmIn)}
+  else{if(a==='apply'&&mmRes){mmApply(mmRes);mmOpen=false;mmRes=null;toast('Prayer times matched to your mosque')}else if(a==='undo')mmUndo();for(const x in ptCache)delete ptCache[x];save();resched()}
+  render()});
 const cmSub=k=>{const m=CM[k];return 'Fajr '+m[1]+'°, Isha '+(m[2]<0?(-m[2])+' min after sunset':m[2]+'°')};
-function methSel(){return `<label class="f">Juristic method (Asr time)<select data-jur><option value="h" ${S.asrH?'selected':''}>Hanafi (later Asr)</option><option value="s" ${S.asrH?'':'selected'}>Shafi / Maliki / Hanbali</option></select></label><label class="f">Calculation method<select data-cm>${Object.keys(CM).map(k=>`<option value="${k}" ${S.cm===k?'selected':''}>${CM[k][0]} — ${cmSub(k)}</option>`).join('')}</select></label>`}
-function ptimes(k){const L=getLoc(),key=k+S.city+(S.city==='gps'&&S.geo?S.geo.lat+','+S.geo.lng+S.geo.tz:'')+S.asrH+S.cm+MQ();if(ptCache[key])return ptCache[key];
+/* the user's own angles; Isha can instead be a fixed number of minutes after sunset */
+const cangNum=(v,lo,hi,d)=>{const x=parseFloat(v);return isFinite(x)?Math.round(Math.max(lo,Math.min(hi,x))*10)/10:d};
+function cangSel(){const c=S.cang,num=(k,n,v,lo,hi,step)=>`<label class="mmr"><span>${n}</span><input type="number" inputmode="decimal" data-cang="${k}" min="${lo}" max="${hi}" step="${step}" value="${v}"></label>`;
+  return `<div class="mm cang">${num('f','Fajr angle',c.f,9,22,.5)}<label class="mmr"><span>Isha by</span><select data-cang="mode"><option value="a"${c.im?'':' selected'}>Angle</option><option value="m"${c.im?' selected':''}>Minutes after sunset</option></select></label>${c.im?num('im','Isha minutes',c.im,60,120,1):num('i','Isha angle',c.i,9,22,.5)}<p class="note">Angles from 9° to 22°, or 60 to 120 minutes.</p></div>`}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.cang,v=e.target.value,c=S.cang;if(!k)return;
+  if(k==='mode')c.im=v==='m'?90:0;else if(k==='im')c.im=Math.round(cangNum(v,60,120,90));else c[k]=cangNum(v,9,22,18);
+  for(const x in ptCache)delete ptCache[x];save();render();resched()});
+function methSel(){return `<label class="f">Juristic method (Asr time)<select data-jur><option value="h" ${S.asrH?'selected':''}>Hanafi (later Asr)</option><option value="s" ${S.asrH?'':'selected'}>Shafi / Maliki / Hanbali</option></select></label><label class="f">Calculation method<select data-cm><option value="auto" ${S.cmAuto?'selected':''}>Automatic (by your country)</option>${Object.keys(CM).map(k=>`<option value="${k}" ${!S.cmAuto&&S.cm===k?'selected':''}>${CM[k][0]} — ${cmSub(k)}</option>`).join('')}<option value="custom" ${!S.cmAuto&&S.cm==='custom'?'selected':''}>Custom angles (set your own)</option></select></label>${!S.cmAuto&&S.cm==='custom'?cangSel():''}`}
+function ptimes(k){const L=getLoc(),key=k+S.city+(S.city==='gps'&&S.geo?S.geo.lat+','+S.geo.lng+S.geo.tz:'')+S.asrH+cmId()+JSON.stringify([S.adj,S.cang])+MQ();if(ptCache[key])return ptCache[key];
   const[y,m,d]=k.split('-').map(Number),tz=typeof L.tz==='number'?L.tz:L.tz?tzOff(L.tz,y,m,d):-new Date(y,m-1,d,12).getTimezoneOffset()/60,j=jdate(y,m,d)-L.lng/360,lat=Math.max(-65,Math.min(65,L.lat));/* beyond 65° the sun may not rise or set */
   const ang=(a,t,ccw)=>{const{dec,eq}=sunPos(j+t/24),v=(-sn(a)-sn(dec)*sn(lat))/(cs(dec)*cs(lat));if(Math.abs(v)>1)return NaN;const h=Math.acos(v)/RD/15;return ccw?12-eq-h:12-eq+h};
   const asr=f=>{const{dec}=sunPos(j+13/24);return ang(-Math.atan(1/(f+tn(Math.abs(lat-dec))))/RD,13,false)};
@@ -18,6 +59,9 @@ function ptimes(k){const L=getLoc(),key=k+S.city+(S.city==='gps'&&S.geo?S.geo.la
   const rf=MQ()?.22:FA()/60,ri=MQ()?.20:IV<0?1:IV/60;
   if(isNaN(T.fajr)||T.sunrise-T.fajr>rf*night)T.fajr=T.sunrise-rf*night;
   if(isNaN(T.isha)||T.isha-T.sunset>ri*night)T.isha=T.sunset+ri*night;
+  /* Turkey’s official timetable keeps its own margins (Diyanet “temkin” minutes) */
+  if(cmId()==='diyanet'){T.sunrise-=7/60;T.dhuhr+=3/60;for(const x of ['asr','asr1','asr2'])T[x]+=4/60;T.sunset+=7/60}
+  const A=S.adj;for(const[n,k]of[['fajr','fajr'],['dhuhr','dhuhr'],['asr','asr'],['asr1','asr'],['asr2','asr'],['sunset','maghrib'],['isha','isha']])T[n]+=(A[k]||0)/60;
   const off=tz-L.lng/15,base=Date.UTC(y,m-1,d),H={},M={};
   for(const n in T){H[n]=T[n]+off;M[n]=base+(H[n]-tz)*36e5}
   return ptCache[key]={h:H,ms:M}}

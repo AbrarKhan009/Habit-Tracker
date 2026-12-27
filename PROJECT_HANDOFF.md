@@ -13,7 +13,8 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 **This section is the truth. Everything below it is older history and may be out of date.**
 
 ### Where things stand
-- Published: **1.20.0 (versionCode 56)**. The live `version.json` is in `docs/`. The next release needs code 57 or higher.
+- Published: **1.21.0 (versionCode 57)**. The live `version.json` is in `docs/`. The next release needs code 58 or higher.
+- 1.21.0: user alarms (alarms.js, RingService.java), own exercises, auto location update, automatic method and minute adjustment, Match my mosque timings, custom angles, new qibla dial and Compass tab. Alarm ringing and compass turning were not tested on a phone before release.
 - 1.20.0: right/wrong prayer drawings (NZ_RW in namaz.js), dua references and new duas, tasbih names and next/previous, only prayer-time and qaza-warning notifications on by default.
 - 1.17.3 (50), published in 1.19.1: fixes What's New "Show me" for Tasbih and mushaf items.
 1.18.0 (51) test APK: framed mushaf page (border, line separators, para header, manzil, ruku margin numbers). All Quran numbers in English digits (qAn in quran.js), test APK 1.18.1 (52). 1.18.2 (53): bigger ayah circles so three digits fit. Next: 13 and 16 line Taj Company mushafs (files received). 1.19.0 (54): 13/15/16 line mushaf choice (www/quran/mp13.json, mp16.json). 1.19.1 (55): "mushaf" is now called "Printed Quran" in the app. Published as part of 1.19.1. Published as part of 1.19.1.

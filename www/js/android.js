@@ -18,7 +18,7 @@ async function scheduleAll(){if(!LN)return;if(schRun){schAgain=true;return}schRu
 async function schedOnce(){try{
   await LN.cancel({notifications:ALLIDS});
   const p=await LN.getPending();if(p.notifications&&p.notifications.length)await LN.cancel({notifications:p.notifications.filter(n=>n.id!==999).map(n=>({id:n.id}))});
-  const R=S.rem;if(!R.on){if(ATP)await ATP.schedule({items:[]});return}
+  const R=S.rem;if(!R.on){if(ATP)await ATP.schedule({items:almItems()});return}
   const now=Date.now(),L=[],AL=[],t0=today(),P5=P.filter(p=>p.k!=='witr');
   const add=(id,at,title,body,v,ch,day)=>{if(at>now+5000)L.push({id,title,body,schedule:{at:new Date(at),allowWhileIdle:true},channelId:ch||'reminders',smallIcon:'ic_stat_notify',iconColor:'#d9a441',extra:{view:v,day}})};if(R.mark)unmarkedNotes(add,t0);
   for(let d=0;d<14;d++){const k=addDays(t0,d),W=windows(k),b=nslot(k);
@@ -32,7 +32,7 @@ async function schedOnce(){try{
     if(R.evOn&&R.ev)add(b+70,atTime(k,R.ev),'Evening check-in','Mark today’s prayers, streak, goals and exercise.','today');
     if(R.week&&parse(k).getDay()===0&&!(S.rev[wkStart(k)]||{}).at)add(b+80,atTime(k,'20:00'),'Weekly review (2 min)','What went well, what you delayed, and one focus for next week.','goals')}
   for(const n of [...L,...AL]){n.title=T(n.title);n.body=T(n.body)}
-  if(ATP)await ATP.schedule({items:AL});
+  if(ATP)await ATP.schedule({items:[...AL,...almItems()]});
   if(L.length)await LN.schedule({notifications:L});
 }catch(e){console.error('schedule',e)}}
 async function testNotif(){if(!LN){toast('Notifications work only in the Android app');return}
@@ -57,7 +57,18 @@ let lastDay=today();
 function dayCheck(force){const t=today();if(t===lastDay)return;if(cur===lastDay||cur<t&&force)cur=t;const d=new Date();calY=d.getFullYear();calM=d.getMonth();gY=sY=xY=calY;gM=sM=xM=calM;lastDay=t;render()}
 setInterval(()=>dayCheck(false),30000);
 /* Qibla */
-function qiblaBearing(lat,lng){const la=lat*RD,lo=lng*RD,ka=21.4225*RD,ko=39.8262*RD,d=ko-lo;return fx(Math.atan2(Math.sin(d)*Math.cos(ka),Math.cos(la)*Math.sin(ka)-Math.sin(la)*Math.cos(ka)*Math.cos(d))/RD,360)}
+/* the direction (from true north) and the straight-line distance in km between two points on the globe */
+function bearingTo(lat,lng,lat2,lng2){const a=lat*RD,b=lat2*RD,d=(lng2-lng)*RD;return fx(Math.atan2(Math.sin(d)*Math.cos(b),Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(d))/RD,360)}
+function kmTo(lat,lng,lat2,lng2){const h=Math.sin((lat2-lat)*RD/2)**2+Math.cos(lat*RD)*Math.cos(lat2*RD)*Math.sin((lng2-lng)*RD/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(h)))}
+function qiblaBearing(lat,lng){return bearingTo(lat,lng,21.4225,39.8262)}
+/* famous places for the Compass tab, stored in the app so it works without internet */
+const QPL=[['Holy places',[['Makkah',21.4225,39.8262],['Madinah',24.4672,39.6111],['Masjid al-Aqsa',31.7761,35.2358]]],
+  ['Pakistan',[['Karachi',24.8607,67.0011],['Lahore',31.5497,74.3436],['Islamabad',33.6844,73.0479],['Peshawar',34.0151,71.5249],['Quetta',30.1798,66.975],['Multan',30.1575,71.5249]]],
+  ['World',[['Dubai',25.2048,55.2708],['Istanbul',41.0082,28.9784],['London',51.5074,-0.1278],['New York',40.7128,-74.006],['Kuala Lumpur',3.139,101.6869],['Beijing',39.9042,116.4074]]]];
+let qTab='q',qPl=null;
+function qPlace(){if(!qPl)return null;const p=QPL.flatMap(g=>g[1]).find(x=>x[0]===qPl),L=getLoc(),km=kmTo(L.lat,L.lng,p[1],p[2]);return {n:p[0],km:Math.round(km),b:bearingTo(L.lat,L.lng,p[1],p[2]),here:km<5}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-qtab]'),p=e.target.closest('[data-qpl]');if(t)qTab=t.dataset.qtab;else if(p)qPl=qPl===p.dataset.qpl?null:p.dataset.qpl;else return;
+  qHit=false;render();drawQ();if(p)window.scrollTo({top:0,behavior:'smooth'})});
 /* magnetic declination from Android's world magnetic model; 0 in a browser */
 const decl={};
 function declin(){const L=getLoc(),k=L.lat+','+L.lng;if(!(k in decl)){decl[k]=0;if(ATP)ATP.declination({lat:L.lat,lng:L.lng}).then(r=>{decl[k]=+r.deg||0}).catch(()=>{})}return decl[k]}
@@ -66,15 +77,37 @@ function onOri(e){if(e.alpha==null)return;qHead=fx(360-e.alpha+declin(),360);qLa
 window.addEventListener('deviceorientationabsolute',onOri);
 const dirName=b=>['N','NE','E','SE','S','SW','W','NW'][Math.round(b/45)%8];
 function drawQ(){const L=getLoc(),qb=qiblaBearing(L.lat,L.lng),dial=$('dial'),tx=$('qtxt'),box=$('qbox');if(!dial)return;
-  if(qHead==null||Date.now()-qLast>3000){tx.textContent=`No compass signal yet. Hold the phone flat. Qibla is ${Math.round(qb)}° (${dirName(qb)}) from North.`;return}
+  const live=qHead!=null&&Date.now()-qLast<=3000,num=$('qnum');
+  if(qTab==='c'){const P=qPlace();if(num&&!P)num.textContent=live?Math.round(qHead)%360+'°':'—';if(live)dial.style.transform=`rotate(${-qHead}deg)`;
+    let msg,ok=false;
+    if(!live)msg=T('No compass signal yet. Hold the phone flat.');
+    else if(P&&!P.here){const diff=fx(P.b-qHead+180,360)-180;ok=Math.abs(diff)<=5;msg=ok?T('You are facing')+' '+T(P.n)+' ✓':T(diff>0?'Turn right':'Turn left')+' '+Math.round(Math.abs(diff))+'°'}
+    else msg=T('You are facing')+' '+dirName(qHead)+' · '+Math.round(qHead)%360+'°';
+    box.classList.toggle('ok',ok);tx.textContent=msg;if(ok&&!qHit){try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}qHit=ok;return}
+  if(!live){tx.textContent=`No compass signal yet. Hold the phone flat. Qibla is ${Math.round(qb)}° (${dirName(qb)}) from North.`;return}
   dial.style.transform=`rotate(${-qHead}deg)`;let diff=fx(qb-qHead+180,360)-180,ok=Math.abs(diff)<=5;
   box.classList.toggle('ok',ok);tx.textContent=ok?'You are facing the qibla ✓':`Turn ${diff>0?'right':'left'} ${Math.round(Math.abs(diff))}°`;
   if(ok&&!qHit){try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}qHit=ok}
-function vQibla(){const L=getLoc(),qb=qiblaBearing(L.lat,L.lng);
-  let ticks='';for(let a=0;a<360;a+=30)ticks+=`<line x1="100" y1="12" x2="100" y2="${a%90?20:26}" transform="rotate(${a} 100 100)"/>`;
-  return `<div class="qbox" id="qbox"><div class="qptr" aria-hidden="true"></div><svg class="dial" id="dial" viewBox="0 0 200 200" aria-label="Compass"><circle cx="100" cy="100" r="92"/><g class="tk2">${ticks}</g>
-  <text x="100" y="44">N</text><text x="160" y="105">E</text><text x="100" y="166">S</text><text x="40" y="105">W</text>
-  <g transform="rotate(${qb} 100 100)"><line class="ql" x1="100" y1="100" x2="100" y2="30"/><rect class="kb" x="91" y="14" width="18" height="18" rx="2"/><rect class="kb2" x="91" y="18" width="18" height="3"/></g></svg></div>
+function dialHTML(tb,mark,mid,sub){
+  const at=(a,r)=>[(100+r*Math.sin(a*RD)).toFixed(2),(100-r*Math.cos(a*RD)).toFixed(2)];
+  let ticks='';for(let a=0;a<360;a+=2){const big=a%30===0,mid=a%10===0,[x1,y1]=at(a,97),[x2,y2]=at(a,big?87:mid?90:93.5);ticks+=`<line class="${big?'t3':mid?'t2':'t1'}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
+  const lab=(a,r,txt,cls)=>`<text class="${cls}" transform="rotate(${a} 100 100)" x="100" y="${100-r}" dy=".35em">${txt}</text>`;
+  let nums='';for(let a=0;a<360;a+=30)nums+=lab(a,78,a+'°','deg');
+  const cards=['N','E','S','W'].map((c,i)=>lab(i*90,62,c,c==='N'?'qdir north':'qdir')).join('')+['NE','SE','SW','NW'].map((c,i)=>lab(45+i*90,64,c,'inter')).join('');
+  return `<div class="qbox" id="qbox"><div class="qptr" aria-hidden="true"></div><svg class="dial" id="dial" viewBox="-10 -10 220 220" aria-label="Compass"><circle class="face" cx="100" cy="100" r="98"/><circle class="ring" cx="100" cy="100" r="52"/>
+  <path class="star" d="M100 56L108 92L144 100L108 108L100 144L92 108L56 100L92 92Z"/><path class="star2" d="M128 72L110 100L128 128L100 110L72 128L90 100L72 72L100 90Z"/>${ticks}
+  ${tb==null?`<path class="north-ndl" d="M100 14L107 100L93 100Z"/><path class="south-ndl" d="M100 186L107 100L93 100Z"/>`:`<g transform="rotate(${tb} 100 100)"><path class="qwedge" d="M100 100L88 6A95 95 0 0 1 112 6Z"/><path class="ndl" d="M100 14L106 100L94 100Z"/></g>`}${nums}${cards}
+  ${tb==null?'':mark==='kaaba'?`<g transform="rotate(${tb} 100 100)"><g class="kaaba"><rect class="qk" x="89" y="-8" width="22" height="22" rx="3"/><rect class="qk2" x="89" y="-2" width="22" height="3.5"/><rect class="qk2" x="102" y="5" width="5" height="9"/></g></g>`:`<g transform="rotate(${tb} 100 100)"><circle class="qk" cx="100" cy="3" r="11"/><circle class="qk2" cx="100" cy="3" r="4.5"/></g>`}</svg>
+  <div class="qmid"><b id="qnum">${mid}</b><small>${sub}</small></div></div>`}
+const qTabs=()=>`<div class="qtabs">${[['q','Qibla'],['c','Compass']].map(([k,t])=>`<button class="btn${qTab===k?'':' ghost'}" data-qtab="${k}" aria-pressed="${qTab===k}">${t}</button>`).join('')}</div>`;
+function vCompass(){const L=getLoc(),P=qPlace(),t=P&&!P.here?P:null;
+  return qTabs()+dialHTML(t?t.b:null,'pin',t?Math.round(t.b)+'°':'—',t?t.n:'Heading')+`
+  <p class="qt" id="qtxt">Hold the phone flat…</p>
+  ${P?`<p class="sub" style="text-align:center"><b>${P.n}</b>: ${P.here?'<span>You are here</span>':`<b>${Math.round(P.b)}° ${dirName(P.b)}</b> · <b>${P.km.toLocaleString('en')} km</b>`}</p>`:'<p class="sub" style="text-align:center">Tap a place to see which way it is.</p>'}
+  ${QPL.map(([g,l])=>`<h4 class="qgh">${g}</h4><div class="qpls">${l.map(([nm])=>`<button class="qpc${qPl===nm?' on':''}" data-qpl="${nm}" aria-pressed="${qPl===nm}">${nm}</button>`).join('')}</div>`).join('')}
+  <p class="note">The arrow shows the straight direction across the globe, not the road or flight route. Works offline with your last location.</p>`}
+function vQibla(){if(qTab==='c')return vCompass();const L=getLoc(),qb=qiblaBearing(L.lat,L.lng);
+  return qTabs()+dialHTML(qb,'kaaba',Math.round(qb)+'°','Qibla')+`
   <p class="qt" id="qtxt">Hold the phone flat…</p>
   <p class="sub" style="text-align:center">Qibla from ${esc(L.n)}: <b>${Math.round(qb)}° ${dirName(qb)}</b> from North. Turn until the Kaaba is under the gold pointer at the top.</p>
   <p class="note">Keep the phone flat and away from metal or magnets. If it seems wrong, move the phone in a figure-8 a few times to calibrate. Works offline.</p>`}

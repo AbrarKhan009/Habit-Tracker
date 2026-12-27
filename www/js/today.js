@@ -42,7 +42,7 @@ function dayReport(k){const ps=act(),t=today(),pend=k===t;
   const lab=Object.fromEntries(CHIPS);
   const habs=S.hab.map(h=>{const d=isDone(k,h.id);let ex=''
     return `<div class="rl"><b>${esc(h.n)}</b>${tag(d?true:false,d?'Done ✓':whyGet(k,'g:'+h.id)?'Skipped · '+whyLabel(whyGet(k,'g:'+h.id),k,'g:'+h.id):pend?'Not yet':'Not done ✗',pend&&!whyGet(k,'g:'+h.id))}${ex}</div>`}).join('');
-  const exs=EX.map(e=>{const v=xget(k,e.id);return tag(xIsDone(v)?true:v==='s'?false:null,`${e.n}: ${v==='d'?'done':v==='s'?'skipped'+(whyGet(k,'x:'+e.id)?' · '+whyLabel(whyGet(k,'x:'+e.id),k,'x:'+e.id):''):Array.isArray(v)&&v[0]?v[0]+' × '+v[1]+' '+(e.u||''):'—'}`)}).join('');
+  const exs=xShown(k).map(e=>{const v=xget(k,e.id);return tag(xIsDone(v)?true:v==='s'?false:null,`${e.n}: ${v==='d'?'done':v==='s'?'skipped'+(whyGet(k,'x:'+e.id)?' · '+whyLabel(whyGet(k,'x:'+e.id),k,'x:'+e.id):''):Array.isArray(v)&&v[0]?v[0]+' × '+v[1]+' '+(e.u||''):'—'}`)}).join('');
   return `<div class="card rep"><h3>${fmtDay(k)}${k===t?' · today':''}</h3>
   <p class="rh">Namaz</p><div class="rps">${pr}</div>
   <div class="actions" style="margin-top:12px"><button class="btn ghost" data-editday="${k}">Edit prayers for this day</button></div></div>`}

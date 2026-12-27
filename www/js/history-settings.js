@@ -19,7 +19,7 @@ function vSettings(){
   <div class="card"><h3>Theme</h3><div class="seg thm">${[['light','☀️ Light'],['dark','🌙 Dark'],['auto','📱 Phone']].map(([k,l])=>`<button class="${(S.theme||'light')===k?'on':''}" data-theme="${k}" aria-pressed="${(S.theme||'light')===k}">${l}</button>`).join('')}</div></div>
   <div class="card"><h3>Prayer times</h3><p>Times are calculated on the phone from your location.</p>${citySel()}<button class="btn ghost" style="width:100%;margin-top:8px" data-geo>📍 Use my location (GPS)</button>
   
-  <div style="margin-top:14px">${methSel()}</div>
+  <div style="margin-top:14px">${methSel()}${mmSel()}${adjSel()}</div>
   <div class="tog" style="margin-top:14px"><div><b>Safety margins</b><p style="margin:0">Fajr ends 8 min before sunrise, Maghrib starts 5 min after sunset — like mosque timetables.</p></div><button class="sw ${S.safe?'on':''}" data-safe role="switch" aria-checked="${S.safe}" aria-label="Safety margins"></button></div></div>
   <div class="card obl"><h3>Athan &amp; alerts</h3><p>Choose how each prayer alerts you. Tap a label to hear it.</p>${pmRows()}<h3 style="margin-top:16px">Athan sound</h3>${athPick()}</div>
   <div class="card"><div class="tog"><div><h3>Menstrual Mode</h3><p style="margin:0">For sisters: prayers are excused during your period, prayer alerts pause, and a period calendar helps you track it.</p></div><button class="sw pk ${S.mn.show?'on':''}" data-mnshow role="switch" aria-checked="${S.mn.show}" aria-label="Show Menstrual Mode"></button></div>${S.mn.show?'<button class="btn ghost" style="width:100%;margin-top:12px" data-tab="period">Open period calendar</button>':''}</div>

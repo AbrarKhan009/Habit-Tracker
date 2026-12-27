@@ -156,7 +156,27 @@ const EX=[
  {id:'pl',n:'Plank',t:'Straight line from head to heels.',sets:3,reps:30,step:5,u:'sec'},
  {id:'mc',n:'Mountain climbers',t:'Knees to chest in plank position.',sets:3,reps:20,step:5,u:'reps'},
  {id:'st',n:'Stretching',t:'Legs, chest & shoulders, slow breathing.',m:'3 min'}];
-const NX=EX.length,NEED=4,EXI=Object.fromEntries(EX.map(e=>[e.id,e]));
+const NEED=4,EXI=Object.fromEntries(EX.map(e=>[e.id,e])),EXB=EX.length;
+let NX=EXB,xForm=null;
+/* the user's own exercises follow the built-in ones; a removed one stays so that past days keep their count */
+function exSync(){EX.length=EXB;for(const c of S.xc){const e=c.u==='min'?{id:c.id,n:c.n,t:'',m:c.q+' min'}:{id:c.id,n:c.n,t:'',sets:c.s,reps:c.q,step:1,u:'reps'};e.own=true;e.del=c.del;EX.push(e);EXI[c.id]=e}NX=EX.filter(e=>!e.del).length}
+const xShown=k=>EX.filter(e=>!e.del||xget(k,e.id)!=null);
+const xName=v=>String(v||'').replace(/[<>&"`]/g,'').trim().slice(0,40);
+function xFormCard(){const c=S.xc.find(x=>x.id===xForm)||{n:'',u:'reps',q:10,s:3};
+  return `<div class="card xform"><label>Exercise name<input id="xfn" maxlength="40" value="${c.n}" placeholder="e.g. Pull-ups"></label>
+  <div class="xfr"><label>How many<input id="xfq" type="number" inputmode="numeric" min="1" max="600" value="${c.q}"></label><label>Count in<select id="xfu"><option value="reps"${c.u==='reps'?' selected':''}>Reps</option><option value="min"${c.u==='min'?' selected':''}>Minutes</option></select></label><label id="xfsl"${c.u==='min'?' hidden':''}>Sets<input id="xfs" type="number" inputmode="numeric" min="1" max="20" value="${c.s}"></label></div>
+  <div class="actions"><button class="btn" data-xfsave>Save</button><button class="btn ghost" data-xfx>Cancel</button></div></div>`}
+function xSave(){const n=xName($('xfn').value);if(!n){toast('Enter a name for the exercise');return}
+  const u=$('xfu').value==='min'?'min':'reps',q=Math.min(600,Math.max(1,int($('xfq').value)||10)),s=Math.min(20,Math.max(1,int($('xfs').value)||3)),old=S.xc.find(x=>x.id===xForm);
+  if(old)Object.assign(old,{n,u,q,s});else{if(S.xc.filter(x=>!x.del).length>=20){toast('You can add up to 20 exercises');return}S.xc.push({id:'u'+Date.now().toString(36),n,u,q,s,del:false})}
+  xForm=null;save();render()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.xfadd!==undefined){xForm='new';render();const i=$('xfn');i&&i.focus()}
+  else if(d.xfedit){xForm=d.xfedit;render();const i=$('xfn');i&&i.scrollIntoView({block:'center'})}
+  else if(d.xfx!==undefined){xForm=null;render()}
+  else if(d.xfsave!==undefined)xSave();
+  else if(d.xfdel){const c=S.xc.find(x=>x.id===d.xfdel);if(c&&confirm(T('Remove this exercise?'))){c.del=true;save();render()}}});
+document.addEventListener('change',e=>{if(e.target.id==='xfu')$('xfsl').hidden=e.target.value==='min'});
 const xget=(k,id)=>(S.xw[k]||{})[id];
 function xset(k,id,v){const o={...(S.xw[k]||{})};if(v==null)delete o[id];else o[id]=v;if(Object.keys(o).length)S.xw[k]=o;else delete S.xw[k]}
 const xIsDone=v=>v==='d'||(Array.isArray(v)&&v[0]>0);
@@ -170,24 +190,25 @@ const saveWT=()=>{try{localStorage.setItem(LS+'-wt',JSON.stringify(WT))}catch(e)
 let xSel=null;
 function vEx(){
   const T=today(),t=xD(),isT=t===T,dn=xDone(t),st=xStreak(),since=xSince();
-  const rows=EX.map(e=>{const v=xget(t,e.id),sk=v==='s',ok=xIsDone(v);
+  const rows=xShown(t).map(e=>{const v=xget(t,e.id),sk=v==='s',ok=xIsDone(v);
     let ctl;
     if(e.sets){const s=Array.isArray(v)?v[0]:0,r=Array.isArray(v)?v[1]:e.reps;
       ctl=`<div class="sr"><div class="stp"><span>Sets</span><button class="ib" data-xd="${e.id}" data-f="0" data-by="-1" aria-label="One set less" ${s?'':'disabled'}>−</button><b>${s}</b><button class="ib" data-xd="${e.id}" data-f="0" data-by="1" aria-label="One set more">+</button></div>
       <div class="stp"><span>${e.u==='sec'?'Sec':'Reps'}</span><button class="ib" data-xd="${e.id}" data-f="1" data-by="-${e.step}" aria-label="Fewer">−</button><b>${r}</b><button class="ib" data-xd="${e.id}" data-f="1" data-by="${e.step}" aria-label="More">+</button></div></div>
-      <div class="ptm"><small>${s?`${isT?'Today':'Done'}: ${s} × ${r} = <b>${s*r} ${e.u}</b>`:`Target ${e.sets} × ${e.reps} ${e.u}`} · ${e.t}</small><button class="sk ${sk?'on':''}" data-xsk="${e.id}">${sk?'✗ Skipped':'Skip'}</button></div>`}
-    else ctl=`<div class="seg"><button class="p ${ok?'on':''}" data-xdn="${e.id}" aria-pressed="${ok}">✓ Done</button><button class="m ${sk?'on':''}" data-xsk="${e.id}" aria-pressed="${sk}">✗ Skip</button></div><div class="ptm"><small>${e.m} · ${e.t}</small></div>`;
-    return `<div class="row xrow ${ok?'p':sk?'m':''}"><div class="nm"><b>${e.n}</b></div>${ctl}</div>`}).join('');
+      <div class="ptm"><small>${s?`${isT?'Today':'Done'}: ${s} × ${r} = <b>${s*r} ${e.u}</b>`:`Target ${e.sets} × ${e.reps} ${e.u}`} ${e.t?' · '+e.t:''}</small><button class="sk ${sk?'on':''}" data-xsk="${e.id}">${sk?'✗ Skipped':'Skip'}</button></div>`}
+    else ctl=`<div class="seg"><button class="p ${ok?'on':''}" data-xdn="${e.id}" aria-pressed="${ok}">✓ Done</button><button class="m ${sk?'on':''}" data-xsk="${e.id}" aria-pressed="${sk}">✗ Skip</button></div><div class="ptm"><small>${e.m}${e.t?' · '+e.t:''}</small></div>`;
+    return `<div class="row xrow ${ok?'p':sk?'m':''}"><div class="nm"><b>${e.n}</b>${e.own&&!e.del?`<span class="xown"><button data-xfedit="${e.id}">Edit</button><button data-xfdel="${e.id}">Remove</button></span>`:''}</div>${ctl}</div>`}).join('');
   let strip='';for(let i=13;i>=0;i--){const k=addDays(T,-i),n=xDone(k),dt=parse(k),cl=xDay(k)?'c':n?'r':'';strip+=`<button class="${cl} ${k===t?'cur':''}" data-xpick="${k}" aria-label="${fmtDay(k)}: ${n} of ${NX}"><span>${['Su','Mo','Tu','We','Th','Fr','Sa'][dt.getDay()]}</span><b>${dt.getDate()}</b></button>`}
   let det='';if(xSel){const p=EX.map(e=>{const v=xget(xSel,e.id);return v==null?null:v==='s'?`${e.n}: skipped`:v==='d'?`${e.n} ✓`:`${e.n}: ${v[0]} × ${v[1]}`}).filter(Boolean);det=`<p style="margin:10px 0 0"><b>${fmtDay(xSel)}</b><br>${p.length?p.join(' · '):'Nothing logged'}</p>`}
   const run=WT&&WT.end>Date.now();
   let wd=0;for(let i=0;i<7;i++)if(xDay(addDays(T,-i)))wd++;
-  return `${dayNav(t,'xday')}<h2>${dn===NX?'Full workout done — MashaAllah!':xDay(t)?`${dn} of ${NX} done — workout counted ✓`:`${dn} of ${NX} done · ${NEED-dn} more to count ${isT?'today':'that day'}`}</h2>
+  return `${dayNav(t,'xday')}<h2>${dn>=NX?'Full workout done — MashaAllah!':xDay(t)?`${dn} of ${NX} done — workout counted ✓`:`${dn} of ${NX} done · ${NEED-dn} more to count ${isT?'today':'that day'}`}</h2>
   <p class="sub">${st?`${st}-day workout streak`:since===null?'No workout logged yet':since===1?'Last workout: yesterday':`Last workout: ${since} days ago`}</p>
   <div class="bar" style="margin:0 0 14px"><i style="width:${Math.min(100,Math.round(dn*100/NEED))}%"></i></div>
-  ${EX.some(e=>{const v=xget(t,e.id);return !xIsDone(v)&&v!=='s'})?`<button class="btn ghost skall" data-xall2>✗ Didn’t exercise${isT?' today':' that day'} — skip all</button>`:''}
+  ${xShown(t).some(e=>{const v=xget(t,e.id);return !xIsDone(v)&&v!=='s'})?`<button class="btn ghost skall" data-xall2>✗ Didn’t exercise${isT?' today':' that day'} — skip all</button>`:''}
   ${isT?`<button class="btn wtb ${run?'warn run':''}" data-wt id="wtb">${run?'Stop timer · '+mmss(WT.end-Date.now())+' left':'▶ Start 30 min timer'}</button>`:''}
   ${rows}
+  ${xForm?xFormCard():'<button class="btn" style="width:100%;margin-bottom:14px" data-xfadd>+ Add my own exercise</button>'}
   <div class="card wsum"><b class="${wd>=4?'okt':wd>=2?'warnt':'badt'}">${wd} of 7</b><span>days with a workout in the last 7 days</span></div>
   <div class="stats"><div><b>${xWeek('pu')}</b><small>Push-ups (7 days)</small></div><div><b>${xWeek('sq')}</b><small>Squats (7 days)</small></div><div><b>${Math.round(xWeek('pl')/60*10)/10}</b><small>Plank min (7 days)</small></div></div>
   <div class="card">${mcal(xY,xM,'xmon',`Green = workout (${NEED}+ done) · red = less`,(k,d,fut)=>{const n=xDone(k),cl=xDay(k)?'c':n||EX.some(e=>xget(k,e.id)==='s')?'r':'';return `<button class="${cl} ${k===T?'today':''} ${k===t&&!isT?'cur':''}" data-xpick="${k}" ${fut?'disabled':''} aria-label="${fmtDay(k)}: ${n} of ${NX}"><span class="d">${d}</span>${n?`<small>${n}/${NX}</small>`:''}</button>`})}
