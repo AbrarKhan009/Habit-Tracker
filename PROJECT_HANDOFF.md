@@ -13,7 +13,8 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 **This section is the truth. Everything below it is older history and may be out of date.**
 
 ### Where things stand
-- Published: **1.21.0 (versionCode 57)**. The live `version.json` is in `docs/`. The next release needs code 58 or higher.
+- Published: **1.21.1 (versionCode 58)**. The live `version.json` is in `docs/`. The next release needs code 59 or higher.
+- 1.21.1: 11 more places in the Compass tab (QPL in android.js).
 - 1.21.0: user alarms (alarms.js, RingService.java), own exercises, auto location update, automatic method and minute adjustment, Match my mosque timings, custom angles, new qibla dial and Compass tab. Alarm ringing and compass turning were not tested on a phone before release.
 - 1.20.0: right/wrong prayer drawings (NZ_RW in namaz.js), dua references and new duas, tasbih names and next/previous, only prayer-time and qaza-warning notifications on by default.
 - 1.17.3 (50), published in 1.19.1: fixes What's New "Show me" for Tasbih and mushaf items.

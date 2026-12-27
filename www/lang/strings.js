@@ -173,6 +173,19 @@ The arrow shows the straight direction across the globe, not the road or flight 
 Enter your mosque’s times, or set your own Fajr and Isha angles.|اپنی مسجد کے اوقات لکھیں، یا فجر اور عشاء کے اپنے زاویے مقرر کریں۔|Apni masjid ke auqaat likhein, ya Fajr aur Isha ke apne angles set karein.
 Compass and famous places|قطب نما اور مشہور مقامات|Compass aur mashhoor maqamaat
 A new qibla dial, a normal compass, and directions to famous places without internet.|قبلہ کا نیا ڈائل، عام قطب نما، اور انٹرنیٹ کے بغیر مشہور مقامات کی سمت۔|Qibla ka naya dial, aam compass, aur internet ke baghair mashhoor jaghon ki simt.
+Berlin|برلن|Berlin
+Moscow|ماسکو|Moscow
+Astana|آستانہ|Astana
+Tokyo|ٹوکیو|Tokyo
+Hong Kong|ہانگ کانگ|Hong Kong
+Singapore|سنگاپور|Singapore
+Sydney|سڈنی|Sydney
+Malé|مالے|Malé
+Cape Town|کیپ ٹاؤن|Cape Town
+Nairobi|نیروبی|Nairobi
+Riyadh|ریاض|Riyadh
+More cities in the compass|کمپاس میں مزید شہر|Compass mein aur shehar
+Berlin, Tokyo, Sydney, Cape Town and more, in every direction.|برلن، ٹوکیو، سڈنی، کیپ ٹاؤن اور دیگر، ہر سمت میں۔|Berlin, Tokyo, Sydney, Cape Town aur doosre, har simt mein.
 Switch theme|تھیم بدلیں|Theme badlein
 Home|ہوم|Home
 Quran|قرآن|Quran

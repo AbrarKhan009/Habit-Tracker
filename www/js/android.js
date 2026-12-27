@@ -64,7 +64,7 @@ function qiblaBearing(lat,lng){return bearingTo(lat,lng,21.4225,39.8262)}
 /* famous places for the Compass tab, stored in the app so it works without internet */
 const QPL=[['Holy places',[['Makkah',21.4225,39.8262],['Madinah',24.4672,39.6111],['Masjid al-Aqsa',31.7761,35.2358]]],
   ['Pakistan',[['Karachi',24.8607,67.0011],['Lahore',31.5497,74.3436],['Islamabad',33.6844,73.0479],['Peshawar',34.0151,71.5249],['Quetta',30.1798,66.975],['Multan',30.1575,71.5249]]],
-  ['World',[['Dubai',25.2048,55.2708],['Istanbul',41.0082,28.9784],['London',51.5074,-0.1278],['New York',40.7128,-74.006],['Kuala Lumpur',3.139,101.6869],['Beijing',39.9042,116.4074]]]];
+  ['World',[['Dubai',25.2048,55.2708],['Istanbul',41.0082,28.9784],['London',51.5074,-0.1278],['New York',40.7128,-74.006],['Kuala Lumpur',3.139,101.6869],['Beijing',39.9042,116.4074],['Berlin',52.52,13.405],['Moscow',55.7558,37.6173],['Astana',51.1694,71.4491],['Tokyo',35.6762,139.6503],['Hong Kong',22.3193,114.1694],['Singapore',1.3521,103.8198],['Sydney',-33.8688,151.2093],['Malé',4.1755,73.5093],['Cape Town',-33.9249,18.4241],['Nairobi',-1.2921,36.8219],['Riyadh',24.7136,46.6753]]]];
 let qTab='q',qPl=null;
 function qPlace(){if(!qPl)return null;const p=QPL.flatMap(g=>g[1]).find(x=>x[0]===qPl),L=getLoc(),km=kmTo(L.lat,L.lng,p[1],p[2]);return {n:p[0],km:Math.round(km),b:bearingTo(L.lat,L.lng,p[1],p[2]),here:km<5}}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-qtab]'),p=e.target.closest('[data-qpl]');if(t)qTab=t.dataset.qtab;else if(p)qPl=qPl===p.dataset.qpl?null:p.dataset.qpl;else return;

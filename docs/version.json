@@ -1,11 +1,9 @@
 {
-  "versionCode": 57,
-  "versionName": "1.21.0",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=57",
+  "versionCode": 58,
+  "versionName": "1.21.1",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=58",
   "notes": [
-    "Alarms for waking up, Tahajjud, Quran and more, with your choice of tune",
-    "Add your own exercises",
-    "Times follow you when you travel, and you can match your mosque",
-    "Compass with famous places, and a new qibla dial"
+    "11 more cities in the compass, covering every direction",
+    "Alarms, own exercises, better prayer times and a compass (from 1.21.0)"
   ]
 }
