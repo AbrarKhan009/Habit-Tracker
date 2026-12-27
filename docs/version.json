@@ -1,9 +1,9 @@
 {
-  "versionCode": 58,
-  "versionName": "1.21.1",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=58",
+  "versionCode": 59,
+  "versionName": "1.21.2",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=59",
   "notes": [
-    "11 more cities in the compass, covering every direction",
-    "Alarms, own exercises, better prayer times and a compass (from 1.21.0)"
+    "Fixed: the bottom menu no longer moves or hides behind the phone's buttons when the compass turns",
+    "11 more cities in the compass (from 1.21.1)"
   ]
 }

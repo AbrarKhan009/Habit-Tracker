@@ -94,10 +94,10 @@ function dialHTML(tb,mark,mid,sub){
   const lab=(a,r,txt,cls)=>`<text class="${cls}" transform="rotate(${a} 100 100)" x="100" y="${100-r}" dy=".35em">${txt}</text>`;
   let nums='';for(let a=0;a<360;a+=30)nums+=lab(a,78,a+'°','deg');
   const cards=['N','E','S','W'].map((c,i)=>lab(i*90,62,c,c==='N'?'qdir north':'qdir')).join('')+['NE','SE','SW','NW'].map((c,i)=>lab(45+i*90,64,c,'inter')).join('');
-  return `<div class="qbox" id="qbox"><div class="qptr" aria-hidden="true"></div><svg class="dial" id="dial" viewBox="-10 -10 220 220" aria-label="Compass"><circle class="face" cx="100" cy="100" r="98"/><circle class="ring" cx="100" cy="100" r="52"/>
+  return `<div class="qbox" id="qbox"><div class="qptr" aria-hidden="true"></div><div class="dclip"><svg class="dial" id="dial" viewBox="-10 -10 220 220" aria-label="Compass"><circle class="face" cx="100" cy="100" r="98"/><circle class="ring" cx="100" cy="100" r="52"/>
   <path class="star" d="M100 56L108 92L144 100L108 108L100 144L92 108L56 100L92 92Z"/><path class="star2" d="M128 72L110 100L128 128L100 110L72 128L90 100L72 72L100 90Z"/>${ticks}
   ${tb==null?`<path class="north-ndl" d="M100 14L107 100L93 100Z"/><path class="south-ndl" d="M100 186L107 100L93 100Z"/>`:`<g transform="rotate(${tb} 100 100)"><path class="qwedge" d="M100 100L88 6A95 95 0 0 1 112 6Z"/><path class="ndl" d="M100 14L106 100L94 100Z"/></g>`}${nums}${cards}
-  ${tb==null?'':mark==='kaaba'?`<g transform="rotate(${tb} 100 100)"><g class="kaaba"><rect class="qk" x="89" y="-8" width="22" height="22" rx="3"/><rect class="qk2" x="89" y="-2" width="22" height="3.5"/><rect class="qk2" x="102" y="5" width="5" height="9"/></g></g>`:`<g transform="rotate(${tb} 100 100)"><circle class="qk" cx="100" cy="3" r="11"/><circle class="qk2" cx="100" cy="3" r="4.5"/></g>`}</svg>
+  ${tb==null?'':mark==='kaaba'?`<g transform="rotate(${tb} 100 100)"><g class="kaaba"><rect class="qk" x="89" y="-8" width="22" height="22" rx="3"/><rect class="qk2" x="89" y="-2" width="22" height="3.5"/><rect class="qk2" x="102" y="5" width="5" height="9"/></g></g>`:`<g transform="rotate(${tb} 100 100)"><circle class="qk" cx="100" cy="3" r="11"/><circle class="qk2" cx="100" cy="3" r="4.5"/></g>`}</svg></div>
   <div class="qmid"><b id="qnum">${mid}</b><small>${sub}</small></div></div>`}
 const qTabs=()=>`<div class="qtabs">${[['q','Qibla'],['c','Compass']].map(([k,t])=>`<button class="btn${qTab===k?'':' ghost'}" data-qtab="${k}" aria-pressed="${qTab===k}">${t}</button>`).join('')}</div>`;
 function vCompass(){const L=getLoc(),P=qPlace(),t=P&&!P.here?P:null;

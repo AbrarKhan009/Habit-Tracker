@@ -230,3 +230,5 @@ body.qfull .mfr>.msh{flex:none;justify-content:center}
 .qpls{display:flex;flex-wrap:wrap;gap:8px}
 .qpc{font:600 14px inherit;font-family:inherit;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .qpc.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,var(--card))}
+/* the turning dial's square corners must not widen the page: that made the bottom menu jump on phones */
+.dclip{width:100%;height:100%;border-radius:50%;overflow:hidden;contain:paint}.dclip .dial{display:block}
