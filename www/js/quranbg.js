@@ -2,6 +2,15 @@
 const QN=window.Capacitor&&Capacitor.isPluginAvailable&&Capacitor.isPluginAvailable('Quran')?capacitorExports.registerPlugin('Quran'):null;
 let qnItems=[];
 const qOn=()=>!!qPlay&&(QN?qPlay.on:!!qAud&&!qAud.paused);
+/* the screen stays on while a recitation is playing, and sleeps as usual once it is paused or stopped */
+let qAwk=false,qLock=null,qAsking=false;
+function qAwake(){const on=qOn();
+  if(QN){if(on!==qAwk){qAwk=on;QN.keepScreen({on}).catch(()=>{})}return}
+  if(!navigator.wakeLock)return;
+  if(!on){if(qLock)qLock.release().catch(()=>{});qLock=null;return}
+  if(qLock||qAsking||document.hidden)return;qAsking=true;
+  navigator.wakeLock.request('screen').then(l=>{qAsking=false;if(!qOn()){l.release().catch(()=>{});return}qLock=l;l.addEventListener('release',()=>{if(qLock===l)qLock=null})},()=>{qAsking=false})}
+document.addEventListener('visibilitychange',()=>qAwake());
 function qLeave(){if(!QN)qStop()}
 function qnCtl(action,speed){QN.control({action,speed:speed||1}).catch(()=>{})}
 function qToggle(){if(QN){qnCtl(qPlay.on?'pause':'resume');return}qAud.paused?qAud.play().catch(()=>{}):qAud.pause()}

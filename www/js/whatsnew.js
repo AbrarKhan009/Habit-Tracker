@@ -28,7 +28,10 @@ const WN=[
   {v:57,i:'📍',t:'Times that follow you',d:'The app updates your city when you travel, and you can match each prayer to your mosque.',go:'settings'},
   {v:57,i:'🕌',t:'Match my mosque timings',d:'Enter your mosque’s times, or set your own Fajr and Isha angles.',go:'settings'},
   {v:57,i:'🧭',t:'Compass and famous places',d:'A new qibla dial, a normal compass, and directions to famous places without internet.',go:'qibla'},
-  {v:58,i:'🌍',t:'More cities in the compass',d:'Berlin, Tokyo, Sydney, Cape Town and more, in every direction.',go:'qibla'}
+  {v:58,i:'🌍',t:'More cities in the compass',d:'Berlin, Tokyo, Sydney, Cape Town and more, in every direction.',go:'qibla'},
+  {v:62,i:'📜',t:'Choose how to read',d:'Pick Translation & Tafsir or the Printed Quran, and switch between Arabic only and translation.',go:'quran'},
+  {v:62,i:'⏯',t:'Easier listening',d:'The screen stays on while a surah plays, and a pause button stays at the top as you scroll.',go:'quran'},
+  {v:62,i:'🔠',t:'Bigger translations',d:'A− and A+ now resize the Urdu and English translations too.',go:'quran'}
 ];
 const WG=[
   {i:'📖',t:'Read the Quran',d:'Read verse by verse with translation, or open the 13, 15 or 16 line Printed Quran.',go:'quran'},

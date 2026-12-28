@@ -41,10 +41,14 @@ function vQuran(){if(!QD){qLoad().then(()=>{if(view==='quran')render()},()=>{con
   qUse();if(!qPg&&!qSur)qResume();return qPg?qMushaf():qSur?qReader():qIndex()}
 function qIndex(){const M=QD.m,l=S.qn.l,[ls,la]=l?l.split(':').map(Number):[0,0],g=S.qn.g,n=qToday();
   return `<div class="qsrch"><input id="qfind" type="search" placeholder="${qList==='tp'?'Search topics, or type a surah number':'Search surah, e.g. Yaseen'}" value="${esc(qFind)}" autocomplete="off" aria-label="Search surah"></div>
-  ${ls?`<button class="card qcont" data-qopen="${l}"><small>Continue reading</small><b>${esc(M[ls-1][1])} · ${ls}:${la}</b><span>›</span></button>`:''}
-  <div class="card qgoal"><b>Today: ${n} of ${g} ${g===1?'page':'pages'} read</b><div class="bar"><i style="width:${Math.min(100,Math.round(n*100/g))}%"></i></div><small>A page counts when it stays on screen for a few seconds. Change the goal under More → Goals.</small></div>
-  <button class="card qcont" data-qmp="${S.qn.pg}"><small>Printed Quran · ${qLn()} lines</small><b>Open Printed Quran · page ${S.qn.pg} of ${QD.np}</b><span>📖</span></button>
+  <div class="qpick">
+    <button class="card${S.qn.s.mv?'':' on'}" data-qvv><i>📜</i><b>Translation & Tafsir</b><small>Verse by verse</small><em>${esc(M[(ls||1)-1][1])} · ${ls||1}:${la||1}</em></button>
+    <button class="card${S.qn.s.mv?' on':''}" data-qmp="${S.qn.pg}"><i>📖</i><b>Printed Quran</b><small>${qLn()} lines</small><em>Page ${S.qn.pg} of ${QD.np}</em></button>
+  </div>
+  <p class="qlbl">Printed Quran lines</p>
   ${qLinesSw()}
+  <div class="card qgoal"><b>Today: ${n} of ${g} ${g===1?'page':'pages'} read</b><div class="bar"><i style="width:${Math.min(100,Math.round(n*100/g))}%"></i></div><small>A page counts when it stays on screen for a few seconds. Change the goal under More → Goals.</small></div>
+  <p class="qlbl">${S.qn.s.mv?'Surahs below open in the Printed Quran':'Surahs below open with translation'}</p>
   <div class="segtab"><button class="${qList==='all'?'on':''}" data-qlist="all">Surahs</button><button class="${qList==='pa'?'on':''}" data-qlist="pa">Paras</button><button class="${qList==='tp'?'on':''}" data-qlist="tp">Topics</button><button class="${qList==='bm'?'on':''}" data-qlist="bm">Bookmarks (${S.qn.b.length})</button></div>
   <div id="qlist">${qRows()}</div>
   <p class="note">Ruku divisions: Tanzil.net (CC BY 3.0). Arabic text, page layout and font: IndoPak Nastaleeq script and the Printed Quran layouts (13 and 16 lines Taj Company, 15 lines Qudratullah), from the Quranic Universal Library (QUL, Tarteel). Page numbers follow the Printed Quran you choose. Urdu: Fateh Muhammad Jalandhari or Mufti Taqi Usmani. English: Saheeh International. Recitation streamed from everyayah.com (needs internet). Tafsir: Tafsir-e-Usmani (text from Quran.com) and Mufti Taqi Usmani’s notes; a few verses also have Ma’ariful Quran scans. Taqi Usmani text and topic list: Quran-Text-with-Translations-And-Tafsirs (GitHub).</p>`}
@@ -64,8 +68,10 @@ function qReader(){const s=qSur,m=QD.m[s-1],Q=S.qn.s,bm=new Set(S.qn.b);
     <p class="qar" lang="ar" dir="rtl" style="font-size:${Q.fs}px">${qAn(t.join(' '),a)}</p>${Q.ur?`<p class="qur" lang="ur" dir="rtl">${esc(qUr(s,j))}</p>`:''}${Q.en?`<p class="qen">${esc(QD.en[s-1][j])}</p>`:''}</div>`}).join('');
   const by=Q.en?'<small class="trby">English: Saheeh International</small>':'';
   return qBar(s,m,Q)+`${Q.ur?`<button class="chip trsw" data-qtr>Urdu: ${qUrBy()} · change</button>`:''}${by}${s!==1&&s!==9?`<p class="bsm" lang="ar" dir="rtl">${QD.ar[0][0].slice(0,4).join(' ')}</p>`:''}${ays}`+qFoot(s)}
-function qBar(s,m,Q){return `<div class="qbar"><button class="ib" data-qback aria-label="Back to surah list">‹</button><div class="lbl"><b>${s}. ${esc(m[1])} <span class="ar" lang="ar">${m[0]}</span></b><small>${esc(m[2])} · ${m[4]} verses · page ${QD.pg[s-1][0]}</small></div><button class="ib" data-qsl aria-label="All surahs">☷</button></div>
-  <div class="qtools">${Q.ao?'':`<button class="${Q.ur?'on':''}" data-qtog="ur" aria-pressed="${Q.ur}">اردو</button><button class="${Q.en?'on':''}" data-qtog="en" aria-pressed="${Q.en}">English</button>`}<button class="${Q.ao?'on':''}" data-qtog="ao" aria-pressed="${Q.ao}">Arabic only</button><button data-qtf="${s}:0">📚 Tafsir</button><button data-qmv>📖 Printed Quran</button><button data-qfs="-2" aria-label="Smaller Arabic">A−</button><button data-qfs="2" aria-label="Bigger Arabic">A+</button><button data-qrc>🎙 ${esc(RCS[Q.rc]||'Reciter')}</button><button data-qsp aria-label="Recitation speed">⏩ ${Q.sp}×</button><button data-qall>▶ Play surah</button><button data-qoff>⬇ Offline</button></div>`}
+const qZoom=()=>document.documentElement.style.setProperty('--qz',S.qn.s.fs/26);
+function qBar(s,m,Q){qZoom();return `<div class="qbar"><button class="ib" data-qback aria-label="Back to surah list">‹</button><div class="lbl"><b>${s}. ${esc(m[1])} <span class="ar" lang="ar">${m[0]}</span></b><small>${esc(m[2])} · ${m[4]} verses · page ${QD.pg[s-1][0]}</small></div><button class="ib" data-qpp aria-label="${qOn()?'Pause recitation':'Play recitation'}" ${qPlay?'':'hidden'}>${qOn()?'⏸':'▶'}</button><button class="btn ghost qsl" data-qsl aria-label="All surahs">☷ <span>Surahs</span></button></div>
+  <div class="segtab qao"><button class="${Q.ao?'on':''}" data-qao="1" aria-pressed="${Q.ao}">Arabic only</button><button class="${Q.ao?'':'on'}" data-qao="0" aria-pressed="${!Q.ao}">With translation</button></div>
+  <div class="qtools">${Q.ao?'':`<button class="${Q.ur?'on':''}" data-qtog="ur" aria-pressed="${Q.ur}">اردو</button><button class="${Q.en?'on':''}" data-qtog="en" aria-pressed="${Q.en}">English</button>`}<button data-qtf="${s}:0">📚 Tafsir</button><button data-qmv>📖 Printed Quran</button><button data-qfs="-2" aria-label="Smaller Arabic">A−</button><button data-qfs="2" aria-label="Bigger Arabic">A+</button><button data-qrc>🎙 <span>Reciter</span></button><button data-qsp aria-label="Recitation speed">⏩ ${Q.sp}×</button><button data-qall>▶ Play surah</button><button data-qoff>⬇ Offline</button></div>`}
 function qFoot(s){return `<div class="actions qnav">${s>1?`<button class="btn ghost" data-qopen="${s-1}:1">‹ ${esc(QD.m[s-2][1])}</button>`:''}${s<114?`<button class="btn" data-qopen="${s+1}:1">${esc(QD.m[s][1])} ›</button>`:''}</div>`}
 /* ---------- v1.9: IndoPak 15-line mushaf ---------- */
 /* ruku: QD.ru[surah-1] holds the first verse of every ruku (Tanzil metadata) */
@@ -133,7 +139,7 @@ function qStart(s,a,all){wnForget();if(QN){qnStart(s,a,all);return}qAudio();qPla
 function qNext(){if(!qPlay)return;if(qPlay.b){qPlay.b=false;qGo();return}
   if(qPlay.all&&qPlay.a<QD.m[qPlay.s-1][4]){qPlay.a++;qGo();qMark(true);return}qStop()}
 function qStop(){if(QN&&qPlay)qnCtl('stop');if(qAud&&!qAud.paused)qAud.pause();qPlay=null;qMark()}
-function qMark(scroll){document.querySelectorAll('.ay.pl').forEach(e=>e.classList.remove('pl'));document.querySelectorAll('[data-qplay]').forEach(b=>b.textContent='▶');
+function qMark(scroll){qAwake();const pp=document.querySelector('[data-qpp]');if(pp){pp.hidden=!qPlay;pp.textContent=qOn()?'⏸':'▶';pp.setAttribute('aria-label',qOn()?'Pause recitation':'Play recitation')}document.querySelectorAll('.ay.pl').forEach(e=>e.classList.remove('pl'));document.querySelectorAll('[data-qplay]').forEach(b=>b.textContent='▶');
   const on=qOn(),all=document.querySelector('[data-qall]');if(all)all.textContent=qPlay&&qPlay.all&&qPlay.s===qSur&&on?'⏸ Pause':'▶ Play surah';
   if(!qPlay||qPlay.s!==qSur)return;const e=$('ay-'+qPlay.a);if(!e)return;e.classList.add('pl');const b=e.querySelector('[data-qplay]');if(b)b.textContent=on?'⏸':'▶';if(scroll===true)qCentre(e)}
 /* put the playing verse in the middle of what is visible between the surah bar and the tabs; a tall one starts just under the bar */
@@ -147,6 +153,7 @@ function qRcPick(){let m=$('qrcm');if(m){m.remove();return}m=document.createElem
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Reciter"><h3>Reciter</h3><div class="qrcl">${RC.map(([id,n])=>`<button data-qrcs="${id}" class="${S.qn.s.rc===id?'on':''}">${esc(n)}${S.qn.s.rc===id?' ✓':''}</button>`).join('')}</div><div class="actions" style="margin-top:12px"><button class="btn ghost" data-qrcx>Close</button></div></div>`;document.body.appendChild(m)}
 function qGoalExtra(k){const n=(S.qp[k]||[]).length,g=S.qn.g;return `<div class="cnt">Pages read <b>${n}</b> · goal <button class="ib" data-qg="-1" aria-label="Lower page goal">−</button><b>${g}</b><button class="ib" data-qg="1" aria-label="Raise page goal">+</button></div><button class="btn ghost qgo" data-qcont>📖 ${S.qn.l?'Continue reading':'Open Quran'}</button>`}
 function qClick(d){
+  if(d.qpp!==undefined){if(qPlay)qToggle();return true}
   if(d.qopen){const m=$('qsm');m&&m.remove();qOpen(d.qopen);return true}
   if(d.qdk!==undefined){S.qn.s.dk=!S.qn.s.dk;qQuiet();render();return true}
   if(d.qsl!==undefined){qSurPick();return true}
@@ -155,6 +162,7 @@ function qClick(d){
   if(d.qcont!==undefined){qOpen(S.qn.l||'1:1');return true}
   if(d.qback!==undefined){qLeave();qSur=null;qPg=null;render();window.scrollTo(0,0);return true}
   if(d.qlist){qList=d.qlist;qFind='';render();return true}
+  if(d.qao!==undefined){const a=qTopA(),Q=S.qn.s;Q.ao=d.qao==='1';if(!Q.ao&&!Q.ur&&!Q.en)Q.ur=Q.en=true;qQuiet();render();if(a){const e=$('ay-'+a);e&&e.scrollIntoView({block:'start'})}return true}
   if(d.qtog){const a=qTopA();S.qn.s[d.qtog]=!S.qn.s[d.qtog];qQuiet();render();if(a){const e=$('ay-'+a);e&&e.scrollIntoView({block:'start'})}return true}
   if(d.qln){qSetLines(+d.qln);return true}
   if(d.qmp){S.qn.s.mv=true;qQuiet();qPage(+d.qmp);return true}
@@ -162,7 +170,7 @@ function qClick(d){
   if(d.qvv!==undefined){S.qn.s.mv=false;qQuiet();qOpen(S.qn.l||'1:1');return true}
   if(d.qpg){qPage(qPg+ +d.qpg);return true}
   if(d.qsp!==undefined){const Q=S.qn.s,i=QSP.indexOf(Q.sp);Q.sp=QSP[(i+1)%QSP.length];qQuiet();if(qAud)qAud.defaultPlaybackRate=qAud.playbackRate=Q.sp;if(QN&&qPlay)qnCtl('speed',Q.sp);const b=document.querySelector('[data-qsp]');if(b)b.textContent='⏩ '+Q.sp+'×';toast('Recitation speed '+Q.sp+'×');return true}
-  if(d.qfs){S.qn.s.fs=Math.max(18,Math.min(44,S.qn.s.fs+ +d.qfs));qQuiet();document.querySelectorAll('.qar').forEach(e=>e.style.fontSize=S.qn.s.fs+'px');return true}
+  if(d.qfs){S.qn.s.fs=Math.max(18,Math.min(44,S.qn.s.fs+ +d.qfs));qZoom();qQuiet();document.querySelectorAll('.qar').forEach(e=>e.style.fontSize=S.qn.s.fs+'px');return true}
   if(d.qresume!==undefined){shClose();if(S.qn.lm==='p')qPage(S.qn.pg);else{S.qn.s.mv=false;qOpen(S.qn.l)}return true}
   if(d.qoff!==undefined){qOffline();return true}
   if(d.qoffget!==undefined){qOffGet();return true}
@@ -170,7 +178,7 @@ function qClick(d){
   if(d.qoffstop!==undefined){if(QN)QN.cancelDownload().catch(()=>{});shClose();toast('Download stopped');return true}
   if(d.qtr!==undefined){const a=qTopA();S.qn.s.tr=qTq()?'':'tq';qQuiet();render();const e=a&&$('ay-'+a);if(e)e.scrollIntoView();toast('Urdu translation: '+qUrBy());return true}
   if(d.qrc!==undefined){qRcPick();return true}
-  if(d.qrcs){S.qn.s.rc=d.qrcs;qQuiet();qStop();const m=$('qrcm');m&&m.remove();const b=document.querySelector('[data-qrc]');if(b)b.textContent='🎙 '+RCS[d.qrcs];toast('Reciter: '+RCI[d.qrcs]);return true}
+  if(d.qrcs){S.qn.s.rc=d.qrcs;qQuiet();qStop();const m=$('qrcm');m&&m.remove();toast('Reciter: '+RCI[d.qrcs]);return true}
   if(d.qrcx!==undefined){const m=$('qrcm');m&&m.remove();return true}
   if(d.qplay){const a=+d.qplay;if(qPlay&&qPlay.s===qSur&&qPlay.a===a&&!qPlay.b){qToggle()}else qStart(qSur,a,true);return true}
   if(d.qall!==undefined){if(qPlay&&qPlay.all&&qPlay.s===qSur){qToggle()}else qStart(qSur,qTopA()||1,true);return true}

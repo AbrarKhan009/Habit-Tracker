@@ -163,6 +163,8 @@ body.qfull .mfr>.msh{flex:none;justify-content:center}
 /* The circle is drawn a little larger than the words so three digits fit. The digits are set at 4x and
    scaled down, because Android will not draw text under 8px. */
 .an{position:relative;font-size:1.2em;line-height:0}
+/* the justified Arabic-only text would otherwise push the number to the side of its circle */
+.an::after{text-align-last:center}
 .an::after{content:attr(data-n);position:absolute;font:800 1.4em/1.571em Figtree,sans-serif;width:1.571em;height:1.571em;left:-.536em;top:.061em;transform:scale(.25);letter-spacing:-.02em;text-align:center;direction:ltr;border-radius:50%;pointer-events:none}
 .an.n3::after{font-size:1.16em;line-height:1.897em;width:1.897em;height:1.897em;left:-.647em;top:.073em}
 .an.an-cov::after{background:var(--card)}.an.an-sj::after{background:currentColor;content:attr(data-n);-webkit-text-fill-color:var(--card)}

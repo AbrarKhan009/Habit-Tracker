@@ -130,7 +130,7 @@ Match my mosque timings|اپنی مسجد کے اوقات سے ملائیں|Apni
 Undo mosque match|مسجد والی ترتیب ختم کریں|Masjid wali setting hatayein
 These times are very far from any method. Check that each time and your location are right.|یہ اوقات کسی بھی طریقے سے بہت دور ہیں۔ ہر وقت اور اپنا مقام دوبارہ دیکھیں۔|Yeh auqaat kisi bhi tareeqe se bohat door hain. Har waqt aur apni location dobara check karein.
 Use this|یہی لگائیں|Yehi lagayein
-Enter today’s start (azan) times from your mosque, not the jamaat times.|اپنی مسجد سے آج کے اذان (وقت شروع ہونے) کے اوقات لکھیں، جماعت کے نہیں۔|Apni masjid se aaj ke azaan (waqt shuru hone) ke auqaat likhein, jamaat ke nahi.
+Enter today’s waqt start times from a printed timetable, not the jamaat times on the mosque clock.|چھپے ہوئے ٹائم ٹیبل سے آج کے وقت شروع ہونے کے اوقات لکھیں، مسجد کی گھڑی والے جماعت کے اوقات نہیں۔|Chhape hue timetable se aaj waqt shuru hone ke auqaat likhein, masjid ki ghari wale jamaat ke auqaat nahi.
 Find the match|ملان کریں|Match dhoondein
 Choose your location first|پہلے اپنا مقام چنیں|Pehle apni location chunein
 Enter all five times|پانچوں اوقات لکھیں|Paanchon auqaat likhein
@@ -188,6 +188,20 @@ More cities in the compass|کمپاس میں مزید شہر|Compass mein aur sh
 Berlin, Tokyo, Sydney, Cape Town and more, in every direction.|برلن، ٹوکیو، سڈنی، کیپ ٹاؤن اور دیگر، ہر سمت میں۔|Berlin, Tokyo, Sydney, Cape Town aur doosre, har simt mein.
 Anonymous usage statistics|گمنام استعمال کے اعداد و شمار|Gumnaam istemal ke aadad o shumar
 Counts installs and daily use. No names or personal data are sent.|انسٹال اور روزانہ استعمال گنے جاتے ہیں۔ کوئی نام یا ذاتی معلومات نہیں بھیجی جاتیں۔|Install aur rozana istemal gine jaate hain. Koi naam ya zaati maloomat nahi bheji jaati.
+Verse by verse|آیت بہ آیت|Aayat ba aayat
+Printed Quran lines|چھپے ہوئے قرآن کی سطریں|Printed Quran ki lines
+Surahs below open in the Printed Quran|نیچے کی سورتیں چھپے ہوئے قرآن میں کھلیں گی|Neeche ki surtein Printed Quran mein khulengi
+Surahs below open with translation|نیچے کی سورتیں ترجمے کے ساتھ کھلیں گی|Neeche ki surtein tarjume ke saath khulengi
+Page {} of {}|صفحہ {} از {}|Page {} of {}
+Pause recitation|تلاوت روکیں|Tilawat rokein
+Play recitation|تلاوت چلائیں|Tilawat chalayein
+With translation|ترجمے کے ساتھ|Tarjume ke saath
+Choose how to read|پڑھنے کا طریقہ چنیں|Parhne ka tareeqa chunein
+Pick Translation & Tafsir or the Printed Quran, and switch between Arabic only and translation.|ترجمہ و تفسیر یا چھپا ہوا قرآن چنیں، اور صرف عربی اور ترجمے کے درمیان بدلیں۔|Tarjuma aur Tafsir ya Printed Quran chunein, aur sirf Arabi aur tarjume ke darmiyan badlein.
+Easier listening|سننا آسان|Sunna asaan
+The screen stays on while a surah plays, and a pause button stays at the top as you scroll.|سورت چلتے وقت اسکرین آن رہتی ہے، اور اسکرول کرتے ہوئے روکنے کا بٹن اوپر رہتا ہے۔|Surah chalte waqt screen on rehti hai, aur scroll karte hue pause ka button upar rehta hai.
+Bigger translations|بڑا ترجمہ|Bara tarjuma
+A− and A+ now resize the Urdu and English translations too.|A− اور A+ سے اب اردو اور انگریزی ترجمہ بھی چھوٹا بڑا ہوتا ہے۔|A− aur A+ se ab Urdu aur English tarjuma bhi chhota bara hota hai.
 Switch theme|تھیم بدلیں|Theme badlein
 Home|ہوم|Home
 Quran|قرآن|Quran

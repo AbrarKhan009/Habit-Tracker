@@ -1,6 +1,7 @@
 package com.abrarkhan.habittracker;
 
 import android.content.Intent;
+import android.view.WindowManager;
 import androidx.core.content.ContextCompat;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -136,6 +137,17 @@ public class QuranPlugin extends Plugin {
 
     private Intent intent(String action) {
         return new Intent(getContext(), QuranService.class).setAction(action);
+    }
+
+    /* keeps the screen on while the app is showing a recitation that is playing */
+    @PluginMethod
+    public void keepScreen(PluginCall call) {
+        boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        getActivity().runOnUiThread(() -> {
+            if (on) getActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            else getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            call.resolve();
+        });
     }
 
     @PluginMethod

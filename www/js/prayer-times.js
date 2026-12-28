@@ -31,7 +31,7 @@ function mmSel(){const names=Object.fromEntries(ADJ);
   if(!mmOpen)return `<div class="mm"><button class="btn ghost" style="width:100%" data-mm="open">🕌 Match my mosque timings</button>${S.mm?'<button class="btn ghost" style="width:100%" data-mm="undo">Undo mosque match</button>':''}</div>`;
   const res=!mmRes?'':mmRes.max>30?'<p class="note badt">These times are very far from any method. Check that each time and your location are right.</p>':
     `<div class="mmres"><b>${cmName(mmRes.cm)}</b><small>${mmRes.asrH?'Hanafi (later Asr)':'Shafi / Maliki / Hanbali'}</small>${MMK.map(k=>`<p><span>${names[k]}</span><b>${mmRes.d[k]>0?'+':''}${mmRes.d[k]} min</b></p>`).join('')}<button class="btn" style="width:100%" data-mm="apply">Use this</button></div>`;
-  return `<div class="mm"><b>Match my mosque timings</b><p class="note">Enter today’s start (azan) times from your mosque, not the jamaat times.</p>${ADJ.map(([k,n])=>`<label class="mmr"><span>${n}</span><input type="time" data-mmt="${k}" value="${mmIn[k]||''}"></label>`).join('')}
+  return `<div class="mm"><b>Match my mosque timings</b><p class="note">Enter today’s waqt start times from a printed timetable, not the jamaat times on the mosque clock.</p>${ADJ.map(([k,n])=>`<label class="mmr"><span>${n}</span><input type="time" data-mmt="${k}" value="${mmIn[k]||''}"></label>`).join('')}
   <div class="actions"><button class="btn" data-mm="find">Find the match</button><button class="btn ghost" data-mm="close">Cancel</button></div>${res}</div>`}
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.mmt;if(k){mmIn[k]=e.target.value;mmRes=null}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!b)return;const a=b.dataset.mm;

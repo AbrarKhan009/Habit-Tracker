@@ -13,7 +13,8 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 **This section is the truth. Everything below it is older history and may be out of date.**
 
 ### Where things stand
-- Published: **1.23.0 (versionCode 61)**. The live `version.json` is in `docs/`. The next release needs code 62 or higher.
+- Published: **1.24.0 (versionCode 62)**. The live `version.json` is in `docs/`. The next release needs code 63 or higher.
+- 28 Dec: 1.24.0 (62): Quran screen has two cards (Translation & Tafsir / Printed Quran), Arabic only | With translation switch, centred ayah numbers, A−/A+ resize translations, screen stays on during recitation, pause button in the surah bar. Mosque match is Settings only (mosque boards show jamaat times; do not put it on the welcome screen).
 - 28 Dec: anonymous user count (`countMe()` in account.js; totals in Firestore `stats`, readable only in the Firebase console). `firebase/firestore.rules` is published in the console.
 - 28 Dec: 1.23.0 (61): GoatCounter counts (www/js/stats.js, habittracker.goatcounter.com), Settings switch (on by default). Test: node scripts/stats-test.js (after cap sync).
 - New share link: https://abrarkhan009.github.io/azan/ (repo AbrarKhan009/azan, folder ..\azan-page). Old link stays; NEVER rename the Habit-Tracker repo (installed apps update from it). The APK is served as Azan.apk and HabitTracker.apk. Next app release: point APPURL (adhkar-badges-more.js) to the new link.
