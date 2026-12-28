@@ -1,9 +1,8 @@
 {
-  "versionCode": 59,
-  "versionName": "1.21.2",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=59",
+  "versionCode": 60,
+  "versionName": "1.22.0",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=60",
   "notes": [
-    "Fixed: the bottom menu no longer moves or hides behind the phone's buttons when the compass turns",
-    "11 more cities in the compass (from 1.21.1)"
+    "Adds an anonymous user count (no names or personal data) - see the privacy page"
   ]
 }

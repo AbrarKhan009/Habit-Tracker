@@ -126,3 +126,18 @@ function accCard(){const notice='<p class="acn">Saved online under your account 
   ${acErr?`<p class="acerr" role="alert">${esc(acErr)}</p>`:''}${acMsg&&acMsg!=='Waiting for Google…'?`<p class="acok">${esc(acMsg)}</p>`:''}
   <div class="actions" style="margin-top:12px"><button class="btn" data-acgo="${up?'up':'in'}" ${acBusy?'disabled':''}>${acBusy?'Please wait…':up?'Create account':'Sign in'}</button>${up?'':'<button class="btn ghost" data-acgo="forgot">Forgot password</button>'}</div>
   <p class="acn" style="margin-top:12px">No email? Choose a username instead. Password reset only works with a real email.</p></div>`}
+/* anonymous user count: each phone adds 1 to a counter once a day, once a month, once per version and once ever.
+   Nothing that identifies the phone or the person is sent. The owner reads the numbers in the Firebase console (collection "stats"). */
+const CNT='azan-count';
+let cntBusy=false;
+async function countMe(){if(!CAP||cntBusy||!navigator.onLine)return;cntBusy=true;
+  try{let c={};try{c=JSON.parse(localStorage.getItem(CNT))||{}}catch(e){}
+    const d=today(),m=d.slice(0,7),v=APPCODE+'-'+m,ids=[];
+    if(!c.total)ids.push('total');if(c.d!==d)ids.push('d-'+d);if(c.m!==m)ids.push('m-'+m);if(c.v!==v)ids.push('v'+v);
+    if(!ids.length)return;
+    const base=`projects/${FB.project}/databases/(default)/documents`;
+    const r=await fetch(`https://firestore.googleapis.com/v1/${base}:commit?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({writes:ids.map(id=>({transform:{document:`${base}/stats/${id}`,fieldTransforms:[{fieldPath:'users',increment:{integerValue:'1'}}]}}))})});
+    if(r.ok)localStorage.setItem(CNT,JSON.stringify({total:1,d,m,v}))}
+  catch(e){}finally{cntBusy=false}}
+setTimeout(countMe,6000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)countMe()});
