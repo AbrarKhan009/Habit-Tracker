@@ -2,7 +2,7 @@
 """GitHub release for the published version, and the download count. Needs the `gh` tool, signed in.
 Usage: python3 scripts/release.py          (after publish.py, commit and push)
        python3 scripts/release.py --count  (downloads of the APK across all releases)
-The download page and README link to releases/latest/download/HabitTracker.apk, so every publish needs a release.
+The download page and README link to releases/latest/download/Azan.apk, so every publish needs a release.
 In-app updates keep using the GitHub Pages APK (www/js/update.js accepts only that)."""
 import json, pathlib, subprocess, sys
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -25,5 +25,5 @@ else:
     if head != run('git', 'ls-remote', 'origin', 'refs/heads/main').split()[0]:
         sys.exit('Push first: main on GitHub is not at this commit.')
     tag = 'v' + info['versionName']
-    print(run('gh', 'release', 'create', tag, 'docs/HabitTracker.apk', '-R', REPO, '--target', head, '--latest',
+    print(run('gh', 'release', 'create', tag, 'docs/Azan.apk', 'docs/HabitTracker.apk', '-R', REPO, '--target', head, '--latest',
               '--title', f"Azan {info['versionName']}", '--notes', '\n'.join('- ' + n for n in info['notes'])))

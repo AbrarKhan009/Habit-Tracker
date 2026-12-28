@@ -16,6 +16,7 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 - Published: **1.23.0 (versionCode 61)**. The live `version.json` is in `docs/`. The next release needs code 62 or higher.
 - 28 Dec: anonymous user count (`countMe()` in account.js; totals in Firestore `stats`, readable only in the Firebase console). `firebase/firestore.rules` is published in the console.
 - 28 Dec: 1.23.0 (61): GoatCounter counts (www/js/stats.js, habittracker.goatcounter.com), Settings switch (on by default). Test: node scripts/stats-test.js (after cap sync).
+- New share link: https://abrarkhan009.github.io/azan/ (repo AbrarKhan009/azan, folder ..\azan-page). Old link stays; NEVER rename the Habit-Tracker repo (installed apps update from it). The APK is served as Azan.apk and HabitTracker.apk. Next app release: point APPURL (adhkar-badges-more.js) to the new link.
 - Publish steps now end with: push, then `python scripts/release.py` (the download button uses the latest GitHub release; `--count` shows downloads).
 - 1.21.2: bottom menu fix (rotating compass widened the page, now clipped by .dclip; MainActivity also re-measures the navigation bar overlap).
 - 1.21.1: 11 more places in the Compass tab (QPL in android.js).
