@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download-Android%20APK-0E4A44?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://github.com/AbrarKhan009/Habit-Tracker/releases/latest/download/HabitTracker.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download-Android%20APK-0E4A44?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="https://abrarkhan009.github.io/Habit-Tracker/"><img alt="Website" src="https://img.shields.io/badge/Website-GitHub%20Pages-2563EB?style=for-the-badge"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.22.0-E0A93B?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.23.0-E0A93B?style=for-the-badge">
 </p>
 
 <p align="center">
@@ -155,6 +155,7 @@ npx cap sync android
 cd android && ./gradlew assembleRelease && cd ..
 
 # 3. Publish: copies the APK to docs/ and writes docs/version.json
+#    then commit, push and run: python3 scripts/release.py  (GitHub release; --count shows downloads)
 python3 scripts/publish.py "What changed"
 
 # 4. Commit and push — GitHub Pages publishes it, phones see the update

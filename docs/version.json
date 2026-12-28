@@ -1,8 +1,8 @@
 {
-  "versionCode": 60,
-  "versionName": "1.22.0",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=60",
+  "versionCode": 61,
+  "versionName": "1.23.0",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/HabitTracker.apk?v=61",
   "notes": [
-    "Adds an anonymous user count (no names or personal data) - see the privacy page"
+    "New switch in Settings: Anonymous usage statistics (on by default, no names or personal data)"
   ]
 }

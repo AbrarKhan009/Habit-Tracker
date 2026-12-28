@@ -88,6 +88,7 @@ document.addEventListener('click',e=>{
   if(d.test!==undefined){testNotif();return}
   if(d.mosq!==undefined){S.mosq=!S.mosq;save();render();return}
   if(d.asrh!==undefined){S.asrH=!S.asrH;save();render();return}
+  if(d.stats!==undefined){setStats(statsOff());render();return}
   if(d.witr!==undefined){S.witr=!S.witr;save();render();return}
   if(d.copy!==undefined){if(!confirm('This copies ALL your data to the clipboard, including private entries such as period and streak records. Other apps may be able to read the clipboard. Copy anyway?'))return;navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast('Backup copied'),()=>{const t=$('rest');t.value=JSON.stringify(S);t.select();toast('Copy the selected text')});return}
   if(d.restore!==undefined){const txt=$('rest').value.trim();if(!txt){toast('Paste a backup first');return}

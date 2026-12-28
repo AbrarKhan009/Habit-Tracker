@@ -186,6 +186,8 @@ Nairobi|نیروبی|Nairobi
 Riyadh|ریاض|Riyadh
 More cities in the compass|کمپاس میں مزید شہر|Compass mein aur shehar
 Berlin, Tokyo, Sydney, Cape Town and more, in every direction.|برلن، ٹوکیو، سڈنی، کیپ ٹاؤن اور دیگر، ہر سمت میں۔|Berlin, Tokyo, Sydney, Cape Town aur doosre, har simt mein.
+Anonymous usage statistics|گمنام استعمال کے اعداد و شمار|Gumnaam istemal ke aadad o shumar
+Counts installs and daily use. No names or personal data are sent.|انسٹال اور روزانہ استعمال گنے جاتے ہیں۔ کوئی نام یا ذاتی معلومات نہیں بھیجی جاتیں۔|Install aur rozana istemal gine jaate hain. Koi naam ya zaati maloomat nahi bheji jaati.
 Switch theme|تھیم بدلیں|Theme badlein
 Home|ہوم|Home
 Quran|قرآن|Quran

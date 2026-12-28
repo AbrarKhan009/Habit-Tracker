@@ -39,6 +39,7 @@ function vSettings(){
   <div class="actions" style="margin-top:10px"><button class="btn ${confirmRestore?'warn':'ghost'}" data-restore>${confirmRestore?'Tap again to replace all data':'Restore backup'}</button></div></div>
   <div class="card"><h3>Start over</h3><p>Deletes all history and counts.</p><button class="btn ghost" data-reset>Reset all data</button></div>
   ${fixUndoCard()}
+  <div class="card"><div class="tog"><div><h3>Anonymous usage statistics</h3><p style="margin:0">Counts installs and daily use. No names or personal data are sent.</p></div><button class="sw ${statsOff()?'':'on'}" data-stats role="switch" aria-checked="${!statsOff()}" aria-label="Anonymous usage statistics"></button></div></div>
   <p class="sect">About</p>
   <div class="card ab">
     <div class="abr abh"><div><b>Azan: Prayer Times &amp; Dua</b><small>Namaz, qaza, duas and daily habits</small></div></div>
