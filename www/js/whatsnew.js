@@ -31,7 +31,8 @@ const WN=[
   {v:58,i:'🌍',t:'More cities in the compass',d:'Berlin, Tokyo, Sydney, Cape Town and more, in every direction.',go:'qibla'},
   {v:62,i:'📜',t:'Choose how to read',d:'Pick Translation & Tafsir or the Printed Quran, and switch between Arabic only and translation.',go:'quran'},
   {v:62,i:'⏯',t:'Easier listening',d:'The screen stays on while a surah plays, and a pause button stays at the top as you scroll.',go:'quran'},
-  {v:62,i:'🔠',t:'Bigger translations',d:'A− and A+ now resize the Urdu and English translations too.',go:'quran'}
+  {v:62,i:'🔠',t:'Bigger translations',d:'A− and A+ now resize the Urdu and English translations too.',go:'quran'},
+  {v:63,i:'🌙',t:'Islamic date and more times',d:'See the Islamic date, Sahri, Ishraq and Zawal on the Home screen, with all of today’s times in one table.',go:'today'}
 ];
 const WG=[
   {i:'📖',t:'Read the Quran',d:'Read verse by verse with translation, or open the 13, 15 or 16 line Printed Quran.',go:'quran'},
@@ -66,7 +67,7 @@ function wnBack(){if(!wnRet)return false;const g=wnRet==='guide';wnForget();if(g
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tabs button'))wnForget()},true);
 /* every “go” value used above needs its own line here; scripts/check.js fails otherwise */
 function wnGo(k){
-  if(k==='namaz'||k==='duas'||k==='sin'||k==='settings'||k==='alarms'||k==='ex'||k==='qibla')go(k);
+  if(k==='today'||k==='namaz'||k==='duas'||k==='sin'||k==='settings'||k==='alarms'||k==='ex'||k==='qibla')go(k);
   else if(k==='tasbih'){tbSub='dh';go(k);const e=document.querySelector('[data-sort="tb"]');e&&e.scrollIntoView({block:'start'})}
   else if(k==='period'){go('settings');const e=document.querySelector('[data-mnshow]');e&&e.scrollIntoView({block:'center'})}
   else if(k==='quran')go('quran');

@@ -205,6 +205,32 @@ A− and A+ now resize the Urdu and English translations too.|A− اور A+ س�
 This is the web version.|یہ ویب ورژن ہے۔|Yeh web version hai.
 Azan alerts and alarms need the Android app.|اذان اور الارم کے لیے اینڈرائیڈ ایپ چاہیے۔|Azan aur alarm ke liye Android app chahiye.
 Get the Android app|اینڈرائیڈ ایپ حاصل کریں|Android app hasil karein
+Sahri ends|سحری ختم|Sehri khatam
+Ishraq|اشراق|Ishraq
+Zawal (no namaz)|زوال (نماز نہیں)|Zawal (namaz nahi)
+{} of {} marked|{} از {} نشان زد|{} of {} marked
+qaza at {} (8 min safety)|{} پر قضا (8 منٹ احتیاط)|{} par qaza (8 minute ihtiyat)
+Fajr ends 8 min before sunrise, like mosque timetables.|فجر طلوع سے 8 منٹ پہلے ختم، مسجد کے ٹائم ٹیبل کی طرح۔|Fajr tuloo se 8 minute pehle khatam, masjid ke timetable ki tarah.
+Islamic date|اسلامی تاریخ|Islami tareekh
+Moon sighting can differ by a day. Change this if the date is not right.|چاند دیکھنے سے ایک دن کا فرق ہو سکتا ہے۔ تاریخ درست نہ ہو تو اسے بدلیں۔|Chand dekhne se aik din ka farq ho sakta hai. Tareekh theek na ho to isay badlein.
+Muharram|محرم|Muharram
+Safar|صفر|Safar
+Rabi al-Awwal|ربیع الاول|Rabi ul Awwal
+Rabi al-Thani|ربیع الثانی|Rabi us Sani
+Jumada al-Awwal|جمادی الاولیٰ|Jamadi ul Awwal
+Jumada al-Thani|جمادی الثانی|Jamadi us Sani
+Rajab|رجب|Rajab
+Shaban|شعبان|Shaban
+Ramadan|رمضان|Ramzan
+Shawwal|شوال|Shawwal
+Dhu al-Qadah|ذوالقعدہ|Zil Qadah
+Dhu al-Hijjah|ذوالحجہ|Zil Hijjah
+Today’s timings|آج کے اوقات|Aaj ke auqaat
+Timings|اوقات|Auqaat
+Fajr ends|فجر ختم|Fajr khatam
+Zawal|زوال|Zawal
+Islamic date and more times|اسلامی تاریخ اور مزید اوقات|Islami tareekh aur mazeed auqaat
+See the Islamic date, Sahri, Ishraq and Zawal on the Home screen, with all of today’s times in one table.|ہوم اسکرین پر اسلامی تاریخ، سحری، اشراق اور زوال دیکھیں، اور آج کے تمام اوقات ایک جدول میں۔|Home screen par Islami tareekh, sehri, ishraq aur zawal dekhein, aur aaj ke tamam auqaat aik table mein.
 Switch theme|تھیم بدلیں|Theme badlein
 Home|ہوم|Home
 Quran|قرآن|Quran
@@ -624,7 +650,6 @@ Theme|تھیم|Theme
 Prayer times|اوقاتِ نماز|Namaz ke auqat
 Times are calculated on the phone from your location.|اوقات آپ کے مقام سے فون ہی میں نکالے جاتے ہیں۔|Auqat aap ki location se phone par hi calculate hote hain.
 Use my location (GPS)|میرا مقام (GPS)|Meri location (GPS)
-Fajr ends 8 min before sunrise, Maghrib starts 5 min after sunset — like mosque timetables.|فجر طلوع سے 8 منٹ پہلے ختم، مغرب غروب کے 5 منٹ بعد — مسجد کے نقشوں کی طرح۔|Fajr sunrise se 8 min pehle khatam, Maghrib sunset ke 5 min baad — masjid ke timetable ki tarah.
 Choose how each prayer alerts you. Tap a label to hear it.|ہر نماز کی اطلاع کا طریقہ چنیں۔ سننے کو نام دبائیں۔|Har namaz ka alert chunein. Sunne ko naam tap karein.
 For sisters: prayers are excused during your period, prayer alerts pause, and a period calendar helps you track it.|بہنوں کے لیے: ماہواری میں نمازیں معاف، اطلاعات بند، اور کیلنڈر۔|Behnon ke liye: period mein namazein maaf, alerts band, aur period calendar.
 Track Witr as a 6th prayer (Hanafi: wajib).|وتر کو چھٹی نماز شمار کریں (حنفی: واجب)۔|Witr ko 6thi namaz count karein (Hanafi: wajib).

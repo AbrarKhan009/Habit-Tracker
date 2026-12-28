@@ -13,7 +13,8 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 **This section is the truth. Everything below it is older history and may be out of date.**
 
 ### Where things stand
-- Published: **1.24.0 (versionCode 62)**. The live `version.json` is in `docs/`. The next release needs code 63 or higher.
+- Published: **1.25.0 (versionCode 63)**. The live `version.json` is in `docs/`. The next release needs code 64 or higher.
+- 29 Dec: 1.25.0 (63): Islamic date (civil calendar, -2..+2 adjust in Settings), today's timings table plus Sahri/Ishraq/Zawal rows, Maghrib now starts at sunset. Web version is installable and works offline (files in `web/`, added by `scripts/web.py`).
 - Web version: https://abrarkhan009.github.io/Habit-Tracker/app/ (copy of `www/` in `docs/app/`, made by `scripts/web.py`, which `publish.py` runs). Run web.py and push after any web-only change. No Google sign-in there.
 - 28 Dec: 1.24.0 (62): Quran screen has two cards (Translation & Tafsir / Printed Quran), Arabic only | With translation switch, centred ayah numbers, A−/A+ resize translations, screen stays on during recitation, pause button in the surah bar. Mosque match is Settings only (mosque boards show jamaat times; do not put it on the welcome screen).
 - 28 Dec: anonymous user count (`countMe()` in account.js; totals in Firestore `stats`, readable only in the Firebase console). `firebase/firestore.rules` is published in the console.

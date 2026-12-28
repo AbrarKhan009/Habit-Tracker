@@ -1,10 +1,10 @@
 {
-  "versionCode": 62,
-  "versionName": "1.24.0",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/Azan.apk?v=62",
+  "versionCode": 63,
+  "versionName": "1.25.0",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/Azan.apk?v=63",
   "notes": [
-    "Choose Translation & Tafsir or Printed Quran, and switch Arabic only or translation",
-    "Screen stays on while a surah plays, with a pause button at the top",
-    "A- and A+ resize the translations too; ayah numbers centred"
+    "Islamic date, with a day adjustment in Settings",
+    "Today's timings table, with Sahri, Ishraq and Zawal",
+    "Maghrib now starts at sunset"
   ]
 }

@@ -40,6 +40,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!
   else if(a==='find'){if(!MMK.every(k=>/^\d{2}:\d{2}$/.test(mmIn[k]||''))){toast('Enter all five times');return}mmRes=mmMatch(mmIn)}
   else{if(a==='apply'&&mmRes){mmApply(mmRes);mmOpen=false;mmRes=null;toast('Prayer times matched to your mosque')}else if(a==='undo')mmUndo();for(const x in ptCache)delete ptCache[x];save();resched()}
   render()});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.hj!==undefined){S.hj=+e.target.value;save();render()}});
+const hjSel=()=>`<label class="mmr hjr"><span>Islamic date</span><select data-hj>${[-2,-1,0,1,2].map(n=>`<option value="${n}"${(S.hj||0)===n?' selected':''}>${n>0?'+'+n:n}</option>`).join('')}</select></label><p class="note">Moon sighting can differ by a day. Change this if the date is not right.</p>`;
 const cmSub=k=>{const m=CM[k];return 'Fajr '+m[1]+'°, Isha '+(m[2]<0?(-m[2])+' min after sunset':m[2]+'°')};
 /* the user's own angles; Isha can instead be a fixed number of minutes after sunset */
 const cangNum=(v,lo,hi,d)=>{const x=parseFloat(v);return isFinite(x)?Math.round(Math.max(lo,Math.min(hi,x))*10)/10:d};
@@ -67,7 +69,7 @@ function ptimes(k){const L=getLoc(),key=k+S.city+(S.city==='gps'&&S.geo?S.geo.la
   return ptCache[key]={h:H,ms:M}}
 const fmtH=h=>{h=fx(h,24);let hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm===60){mm=0;hh=(hh+1)%24}return (hh%12||12)+':'+String(mm).padStart(2,'0')+' '+(hh<12?'AM':'PM')};
 function windows(k){const a=ptimes(k),b=ptimes(addDays(k,1)),mid=(a.ms.sunset+b.ms.fajr)/2,midH=a.h.sunset+(b.h.fajr+24-a.h.sunset)/2;
-  const sf=S.safe?1:0,fe=MQ()?8:8*sf,ms=MQ()?8:5*sf;
+  const sf=S.safe?1:0,fe=MQ()?8:8*sf,ms=MQ()?8:0;
   const W={fajr:[a.ms.fajr,a.ms.sunrise-fe*6e4,a.h.fajr,a.h.sunrise-fe/60],dhuhr:[a.ms.dhuhr,a.ms.asr,a.h.dhuhr,a.h.asr],dsafe:[a.ms.asr1,a.h.asr1],asr:[a.ms.asr,a.ms.sunset,a.h.asr,a.h.sunset],maghrib:[a.ms.sunset+ms*6e4,a.ms.isha,a.h.sunset+ms/60,a.h.isha],isha:[a.ms.isha,b.ms.fajr,a.h.isha,b.h.fajr]};
   W.witr=W.isha;W.mid=midH;return W}
 const dur=ms=>{const m=Math.max(0,Math.round(ms/6e4)),h=Math.floor(m/60);return h?`${h}h ${m%60}m`:`${m} min`};
