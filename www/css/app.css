@@ -409,3 +409,7 @@ html[dir=rtl] .qtr:not(.ur),html[dir=rtl] .dua-l,html[dir=rtl] .en{direction:ltr
 html[dir=rtl] .ticker{direction:ltr}
 /* the longer Urdu and Roman Urdu buttons still fit beside Maghrib */
 html:not([lang=en]) .row.cmp button{font-size:13px;padding-left:7px;padding-right:7px;gap:3px}
+/* web version */
+.web [data-qoff]{display:none}
+#webnote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:560px;margin:10px auto 0;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:14px;box-sizing:border-box;width:calc(100% - 32px)}
+#webnote p{flex:1;min-width:200px;margin:0}#webnote a{color:var(--goldtx);font-weight:700}

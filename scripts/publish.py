@@ -14,3 +14,6 @@ info = {"versionCode": code, "versionName": name,
         "notes": sys.argv[1:] or ["Bug fixes and improvements"]}
 (root / 'docs/version.json').write_text(json.dumps(info, indent=2) + "\n")
 print("published", name, code)
+# keep the browser version the same as the app
+import runpy
+runpy.run_path(str(root / 'scripts/web.py'))

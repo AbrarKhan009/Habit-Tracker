@@ -202,6 +202,9 @@ Easier listening|سننا آسان|Sunna asaan
 The screen stays on while a surah plays, and a pause button stays at the top as you scroll.|سورت چلتے وقت اسکرین آن رہتی ہے، اور اسکرول کرتے ہوئے روکنے کا بٹن اوپر رہتا ہے۔|Surah chalte waqt screen on rehti hai, aur scroll karte hue pause ka button upar rehta hai.
 Bigger translations|بڑا ترجمہ|Bara tarjuma
 A− and A+ now resize the Urdu and English translations too.|A− اور A+ سے اب اردو اور انگریزی ترجمہ بھی چھوٹا بڑا ہوتا ہے۔|A− aur A+ se ab Urdu aur English tarjuma bhi chhota bara hota hai.
+This is the web version.|یہ ویب ورژن ہے۔|Yeh web version hai.
+Azan alerts and alarms need the Android app.|اذان اور الارم کے لیے اینڈرائیڈ ایپ چاہیے۔|Azan aur alarm ke liye Android app chahiye.
+Get the Android app|اینڈرائیڈ ایپ حاصل کریں|Android app hasil karein
 Switch theme|تھیم بدلیں|Theme badlein
 Home|ہوم|Home
 Quran|قرآن|Quran

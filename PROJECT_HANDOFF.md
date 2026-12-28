@@ -14,6 +14,7 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 
 ### Where things stand
 - Published: **1.24.0 (versionCode 62)**. The live `version.json` is in `docs/`. The next release needs code 63 or higher.
+- Web version: https://abrarkhan009.github.io/Habit-Tracker/app/ (copy of `www/` in `docs/app/`, made by `scripts/web.py`, which `publish.py` runs). Run web.py and push after any web-only change. No Google sign-in there.
 - 28 Dec: 1.24.0 (62): Quran screen has two cards (Translation & Tafsir / Printed Quran), Arabic only | With translation switch, centred ayah numbers, A−/A+ resize translations, screen stays on during recitation, pause button in the surah bar. Mosque match is Settings only (mosque boards show jamaat times; do not put it on the welcome screen).
 - 28 Dec: anonymous user count (`countMe()` in account.js; totals in Firestore `stats`, readable only in the Firebase console). `firebase/firestore.rules` is published in the console.
 - 28 Dec: 1.23.0 (61): GoatCounter counts (www/js/stats.js, habittracker.goatcounter.com), Settings switch (on by default). Test: node scripts/stats-test.js (after cap sync).

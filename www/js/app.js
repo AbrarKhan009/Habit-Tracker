@@ -116,3 +116,10 @@ render();
 setTimeout(()=>{try{widgetPush();if(CAP)checkUpd(false);if(AU)cloudSync('pull')}catch(e){}},1500);
 syncMsg('v'+APPV);
 setTimeout(()=>{if(!localStorage.getItem('onb2'))onbOpen()},700);
+/* the web version: a note with the Android download, and nothing that only works on a phone */
+if(!CAP){document.documentElement.classList.add('web');
+  const m=document.querySelector('main');
+  if(m&&!localStorage.getItem('azan-web-note')){const n=document.createElement('div');n.id='webnote';
+    n.innerHTML='<p><span>This is the web version.</span> <span>Azan alerts and alarms need the Android app.</span></p><a href="https://abrarkhan009.github.io/azan/" target="_blank" rel="noopener">Get the Android app</a><button class="ib" aria-label="Close">✕</button>';
+    n.querySelector('button').onclick=()=>{localStorage.setItem('azan-web-note','1');n.remove()};
+    m.parentNode.insertBefore(n,m)}}

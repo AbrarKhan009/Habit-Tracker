@@ -9,8 +9,8 @@ function duClick(d){
   if(d.bdgx!==undefined){const m=$('bdgm');m&&m.remove();return true}
   if(d.bdgsh!==undefined&&bdgCur){const I=bdgInfo(...bdgCur);shareCv(bdgImg(...bdgCur),'Badge: '+I.name,'Alhamdulillah! I earned the "'+I.name+'" badge ('+I.sub+') in the Azan app. Download it free: '+APPURL);return true}
   if(d.bdgv){const ty=d.bdgv[0],n=+d.bdgv.slice(1);if(bdgEarned().includes(d.bdgv))bdgShow(ty,n);else{const I=bdgInfo(ty,n);toast(I.name+': '+(ty==='p'?(n-prTotal())+' more prayers to go':'reach a '+n+'-day streak'))}return true}
-  if(d.onbn!==undefined){pvStop();if(onbS===1&&!hasLoc())return true;onbS=Math.min(ONBN-1,onbS+1);onbMsg='';onbDraw();return true}
-  if(d.onbb!==undefined){pvStop();onbS=Math.max(0,onbS-1);onbDraw();return true}
+  if(d.onbn!==undefined){pvStop();if(onbS===1&&!hasLoc())return true;onbS=Math.min(ONBN-1,onbS+1);if(!CAP&&(onbS===2||onbS===3))onbS=4;onbMsg='';onbDraw();return true}
+  if(d.onbb!==undefined){pvStop();onbS=Math.max(0,onbS-1);if(!CAP&&(onbS===2||onbS===3))onbS=1;onbDraw();return true}
   if(d.onbdone!==undefined){onbDone();return true}
   if(d.onbgeo!==undefined){onbMsg='Finding your location…';onbDraw();useGeo(()=>{onbMsg='';onbDraw()});return true}
   if(d.onbr){const k=d.onbr;if(k==='ev')S.rem.ev=S.rem.ev?'':'21:30';else S.rem[k]=!S.rem[k];S.rem.on=true;save();onbDraw();return true}
