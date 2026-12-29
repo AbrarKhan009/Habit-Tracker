@@ -1,16 +1,20 @@
 /* adhkar-badges-more: see README, 'Project structure' */
 function adkList(){const L=DHX.map(x=>({id:x.id,t:x.n,a:x.a,l:x.l,e:x.tr}));if(DU)DU.forEach((c,ci)=>{if(c.g!=='Azkar')return;c.a.forEach((x,i)=>L.push({id:'z'+c.k+'i'+i,t:x.t,a:x.a,l:x.l,e:x.e}))});return L}
 function vAdhkar(){if(!DU)return duWait();
-  const C=[1,3,7,10,33,100];
-  return `<p class="sub" style="margin:0 0 12px">Select your favourite dhikr to do every day. Each one you turn on shows on Home with a counter.</p>`+adkList().map(x=>{const h=S.hab.find(y=>y.id===x.id),on=!!h;
-    return `<div class="card adk ${on?'on':''}"><div class="tog"><b>${esc(x.t)}</b><button class="sw ${on?'on':''}" data-adk="${x.id}" role="switch" aria-checked="${on}" aria-label="${esc(x.t)}"></button></div><p class="dua-ar adka" lang="ar" dir="rtl">${esc(x.a)}</p>${x.l?`<p class="dua-l adkl">${esc(x.l)}</p>`:''}${on?`<label class="adc"><span>Count per day</span><select data-dkc="${x.id}">${(C.includes(h.t)?C:C.concat([h.t])).map(n=>`<option value="${n}" ${h.t===n?'selected':''}>${n} ${n===1?'time':'times'}</option>`).join('')}</select></label>`:''}</div>`}).join('')}
+  return `<p class="sub" style="margin:0 0 12px">Select your favourite dhikr to do every day. Each one you turn on shows on Home with a counter.</p>`+adkList().map(x=>{const h=S.hab.find(y=>y.id===x.id),on=!!h,n0=on&&h.t>0?h.t:3;
+    return `<div class="card adk ${on?'on':''}"><div class="tog"><b>${esc(x.t)}</b><button class="sw ${on?'on':''}" data-adk="${x.id}" role="switch" aria-checked="${on}" aria-label="${esc(x.t)}"></button></div><p class="dua-ar adka" lang="ar" dir="rtl">${esc(x.a)}</p>${x.l?`<p class="dua-l adkl">${esc(x.l)}</p>`:''}<label class="adc"><span>Count per day</span><select data-dkc="${x.id}">${cntList(n0).map(n=>`<option value="${n}" ${n0===n?'selected':''}>${n} ${n===1?'time':'times'}</option>`).join('')}</select></label></div>`}).join('')}
+/* how many times a day: the same choices on the dua list and in the three-dot menu */
+const cntList=cur=>[...new Set([1,3,7,10,11,33,100,cur])].sort((a,b)=>a-b);
+function adkAdd(id,n){const x=adkList().find(y=>y.id===id);if(!x)return false;if(S.hab.length>=40){toast('Maximum 40 goals — remove one first');return false}S.hab.push({id,n:x.t.slice(0,40),m:0,c:today(),e:'',t:n,a:(x.a||'').slice(0,1500),l:(x.l||'').slice(0,800),tr:(x.e||'').slice(0,800)});save();render();return true}
+function setCount(id,n){const h=S.hab.find(x=>x.id===id);if(!h)return adkAdd(id,n)&&toast('Added to Home');const t=today(),c=dcGet(t,id);h.t=n;if(c>=n)setDone(t,id,true);else if(c>0&&isDone(t,id))setDone(t,id,false);save();render();toast('Count: '+n+(n===1?' time':' times')+' a day')}
 function duClick(d){
   if(athClick(d)||trackClick(d))return true;
   if(d.bdgx!==undefined){const m=$('bdgm');m&&m.remove();return true}
   if(d.bdgsh!==undefined&&bdgCur){const I=bdgInfo(...bdgCur);shareCv(bdgImg(...bdgCur),'Badge: '+I.name,'Alhamdulillah! I earned the "'+I.name+'" badge ('+I.sub+') in the Azan app. Download it free: '+APPURL);return true}
   if(d.bdgv){const ty=d.bdgv[0],n=+d.bdgv.slice(1);if(bdgEarned().includes(d.bdgv))bdgShow(ty,n);else{const I=bdgInfo(ty,n);toast(I.name+': '+(ty==='p'?(n-prTotal())+' more prayers to go':'reach a '+n+'-day streak'))}return true}
-  if(d.onbn!==undefined){pvStop();if(onbS===1&&!hasLoc())return true;onbS=Math.min(ONBN-1,onbS+1);if(!CAP&&(onbS===2||onbS===3))onbS=4;onbMsg='';onbDraw();return true}
-  if(d.onbb!==undefined){pvStop();onbS=Math.max(0,onbS-1);if(!CAP&&(onbS===2||onbS===3))onbS=1;onbDraw();return true}
+  if(d.onbskip!==undefined){pvStop();S.noloc=true;save();if(onbGate){onbDone();return true}onbS=4;onbMsg='';onbDraw();return true}
+  if(d.onbn!==undefined){pvStop();if(onbS===1&&!hasLoc())return true;onbS=Math.min(ONBN-1,onbS+1);if((!CAP||!hasLoc())&&(onbS===2||onbS===3))onbS=4;onbMsg='';onbDraw();return true}
+  if(d.onbb!==undefined){pvStop();onbS=Math.max(0,onbS-1);if((!CAP||!hasLoc())&&(onbS===2||onbS===3))onbS=1;onbDraw();return true}
   if(d.onbdone!==undefined){onbDone();return true}
   if(d.onbgeo!==undefined){onbMsg='Finding your location…';onbDraw();useGeo(()=>{onbMsg='';onbDraw()});return true}
   if(d.onbr){const k=d.onbr;if(k==='ev')S.rem.ev=S.rem.ev?'':'21:30';else S.rem[k]=!S.rem[k];S.rem.on=true;save();onbDraw();return true}
@@ -34,11 +38,12 @@ function duClick(d){
   if(d.theme){S.theme=d.theme;save();render();return true}
   if(d.shx!==undefined){shClose();return true}
   if(d.hsur){go('quran');qOpen(d.hsur+':1');return true}
-  if(d.adk){const id=d.adk,h=S.hab.find(x=>x.id===id);if(h){if(goalDel(id,!Object.values(S.hd).some(a=>a.includes(id))))toast('Removed from Home')}else{const x=adkList().find(y=>y.id===id);if(!x)return true;if(S.hab.length>=40){toast('Maximum 40 goals — remove one first');return true}S.hab.push({id,n:x.t.slice(0,40),m:0,c:today(),e:'',t:3,a:(x.a||'').slice(0,1500),l:(x.l||'').slice(0,800),tr:(x.e||'').slice(0,800)});save();render();toast('Added to Home')}return true}
+  if(d.adk){const id=d.adk,h=S.hab.find(x=>x.id===id);if(h){if(goalDel(id,!Object.values(S.hd).some(a=>a.includes(id))))toast('Removed from Home')}else if(adkAdd(id,+document.querySelector('[data-dkc="'+id+'"]')?.value||3))toast('Added to Home');return true}
   if(d.dos!==undefined){dodSheet();return true}
   if(d.dodd!==undefined){const t=today();if(S.dod[t])delete S.dod[t];else{S.dod[t]=1;toast('Dua of the day done ✓')}save();shClose();render();return true}
   if(d.dom!==undefined){if(!DU)return true;const [ci,i]=duDay(today());duSel=[ci,i];shOpen(`<h3>Dua of the day</h3><div class="shl"><button data-tab="dotd">Full details &amp; previous days</button><button data-dushare>Share as image</button><button data-shx>Cancel</button></div>`);return true}
-  if(d.gm){const h=S.hab.find(x=>x.id===d.gm);if(h)shOpen(`<h3>${esc(h.n)}</h3><div class="shl"><button data-gme="${h.id}">Edit goal</button><button class="red" data-gmr="${h.id}">Remove</button><button data-shx>Cancel</button></div>`);return true}
+  if(d.gm){const h=S.hab.find(x=>x.id===d.gm);if(h)shOpen(`<h3>${esc(h.n)}</h3>${h.t>0?`<p class="cntl">Count per day</p><div class="cnts">${cntList(h.t).map(n=>`<button class="${h.t===n?'on':''}" data-gmc="${n}" data-gmid="${h.id}" aria-pressed="${h.t===n}">${n}</button>`).join('')}</div>`:''}<div class="shl"><button data-gme="${h.id}">Edit goal</button><button class="red" data-gmr="${h.id}">Remove</button><button data-shx>Cancel</button></div>`);return true}
+  if(d.gmc){shClose();setCount(d.gmid,+d.gmc);return true}
   if(d.gme){const id=d.gme;shClose();go('goals');editH=true;render();const el=document.querySelector('[data-hn="'+id+'"]');el&&el.scrollIntoView({block:'center'});return true}
   if(d.gmr){shClose();goalDel(d.gmr);return true}
   if(d.dks){dkSheet(d.dks);return true}

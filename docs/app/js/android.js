@@ -106,7 +106,7 @@ function vCompass(){const L=getLoc(),P=qPlace(),t=P&&!P.here?P:null;
   ${P?`<p class="sub" style="text-align:center"><b>${P.n}</b>: ${P.here?'<span>You are here</span>':`<b>${Math.round(P.b)}° ${dirName(P.b)}</b> · <b>${P.km.toLocaleString('en')} km</b>`}</p>`:'<p class="sub" style="text-align:center">Tap a place to see which way it is.</p>'}
   ${QPL.map(([g,l])=>`<h4 class="qgh">${g}</h4><div class="qpls">${l.map(([nm])=>`<button class="qpc${qPl===nm?' on':''}" data-qpl="${nm}" aria-pressed="${qPl===nm}">${nm}</button>`).join('')}</div>`).join('')}
   <p class="note">The arrow shows the straight direction across the globe, not the road or flight route. Works offline with your last location.</p>`}
-function vQibla(){if(qTab==='c')return vCompass();const L=getLoc(),qb=qiblaBearing(L.lat,L.lng);
+function vQibla(){if(!hasLoc())return `<div class="card locc"><h4>Set your location to find the Qibla</h4><button class="btn" data-geo>📍 Use my location</button></div>`;if(qTab==='c')return vCompass();const L=getLoc(),qb=qiblaBearing(L.lat,L.lng);
   return qTabs()+dialHTML(qb,'kaaba',Math.round(qb)+'°','Qibla')+`
   <p class="qt" id="qtxt">Hold the phone flat…</p>
   <p class="sub" style="text-align:center">Qibla from ${esc(L.n)}: <b>${Math.round(qb)}° ${dirName(qb)}</b> from North. Turn until the Kaaba is under the gold pointer at the top.</p>

@@ -13,7 +13,8 @@ Items marked **(needs confirmation)** were not verified, or may have changed. Ch
 **This section is the truth. Everything below it is older history and may be out of date.**
 
 ### Where things stand
-- Published: **1.25.0 (versionCode 63)**. The live `version.json` is in `docs/`. The next release needs code 64 or higher.
+- Published: **1.26.0 (versionCode 64)**. The live `version.json` is in `docs/`. The next release needs code 65 or higher.
+- 29 Dec: 1.26.0 (64): location is optional (`S.noloc`, "Skip for now"); clock and date in the top bar replace the version/sync text; count per day in the ⋮ menu and on every dhikr in the list. Not built yet: Google sign-in for the web version (needs a redirect address added in Google Cloud).
 - 29 Dec: 1.25.0 (63): Islamic date (civil calendar, -2..+2 adjust in Settings), today's timings table plus Sahri/Ishraq/Zawal rows, Maghrib now starts at sunset. Web version is installable and works offline (files in `web/`, added by `scripts/web.py`).
 - Web version: https://abrarkhan009.github.io/Habit-Tracker/app/ (copy of `www/` in `docs/app/`, made by `scripts/web.py`, which `publish.py` runs). Run web.py and push after any web-only change. No Google sign-in there.
 - 28 Dec: 1.24.0 (62): Quran screen has two cards (Translation & Tafsir / Printed Quran), Arabic only | With translation switch, centred ayah numbers, A−/A+ resize translations, screen stays on during recitation, pause button in the surah bar. Mosque match is Settings only (mosque boards show jamaat times; do not put it on the welcome screen).

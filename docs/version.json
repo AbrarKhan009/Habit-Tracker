@@ -1,10 +1,10 @@
 {
-  "versionCode": 63,
-  "versionName": "1.25.0",
-  "apk": "https://abrarkhan009.github.io/Habit-Tracker/Azan.apk?v=63",
+  "versionCode": 64,
+  "versionName": "1.26.0",
+  "apk": "https://abrarkhan009.github.io/Habit-Tracker/Azan.apk?v=64",
   "notes": [
-    "Islamic date, with a day adjustment in Settings",
-    "Today's timings table, with Sahri, Ishraq and Zawal",
-    "Maghrib now starts at sunset"
+    "Location is optional: Skip for now",
+    "Clock, day and date on the Home screen",
+    "Change the daily dhikr count from the three-dot menu"
   ]
 }

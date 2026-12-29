@@ -231,6 +231,17 @@ Fajr ends|فجر ختم|Fajr khatam
 Zawal|زوال|Zawal
 Islamic date and more times|اسلامی تاریخ اور مزید اوقات|Islami tareekh aur mazeed auqaat
 See the Islamic date, Sahri, Ishraq and Zawal on the Home screen, with all of today’s times in one table.|ہوم اسکرین پر اسلامی تاریخ، سحری، اشراق اور زوال دیکھیں، اور آج کے تمام اوقات ایک جدول میں۔|Home screen par Islami tareekh, sehri, ishraq aur zawal dekhein, aur aaj ke tamam auqaat aik table mein.
+Set your location to see prayer times|نماز کے اوقات دیکھنے کے لیے اپنا مقام سیٹ کریں|Namaz ke auqaat dekhne ke liye apni location set karein
+Set your location to find the Qibla|قبلہ معلوم کرنے کے لیے اپنا مقام سیٹ کریں|Qibla maloom karne ke liye apni location set karein
+Skip for now|ابھی چھوڑیں|Abhi chhorein
+You can set your location later.|آپ بعد میں اپنا مقام سیٹ کر سکتے ہیں۔|Aap baad mein apni location set kar sakte hain.
+📍 Use my location|📍 میرا مقام استعمال کریں|📍 Meri location istemal karein
+Location is now optional|مقام دینا اب ضروری نہیں|Location dena ab zaroori nahi
+Tap “Skip for now” on the welcome screen to use Quran, Duas and Tasbih without sharing your location.|مقام دیے بغیر قرآن، دعائیں اور تسبیح استعمال کرنے کے لیے پہلی اسکرین پر “ابھی چھوڑیں” دبائیں۔|Location diye baghair Quran, Duain aur Tasbih istemal karne ke liye pehli screen par “Abhi chhorein” dabayein.
+Clock and date on top|اوپر گھڑی اور تاریخ|Upar ghari aur tareekh
+The top of the Home screen now shows the current time, day and date.|ہوم اسکرین کے اوپر اب موجودہ وقت، دن اور تاریخ نظر آتی ہے۔|Home screen ke upar ab maujooda waqt, din aur tareekh nazar aati hai.
+Change dhikr count quickly|ذکر کی تعداد فوراً بدلیں|Zikr ki tadaad foran badlein
+Tap ⋮ on any dhikr to choose how many times a day, such as 7 or 11.|کسی بھی ذکر پر ⋮ دبا کر دن میں کتنی بار پڑھنا ہے چنیں، جیسے 7 یا 11۔|Kisi bhi zikr par ⋮ daba kar din mein kitni baar parhna hai chunein, jaise 7 ya 11.
 Switch theme|تھیم بدلیں|Theme badlein
 Home|ہوم|Home
 Quran|قرآن|Quran

@@ -32,7 +32,10 @@ const WN=[
   {v:62,i:'📜',t:'Choose how to read',d:'Pick Translation & Tafsir or the Printed Quran, and switch between Arabic only and translation.',go:'quran'},
   {v:62,i:'⏯',t:'Easier listening',d:'The screen stays on while a surah plays, and a pause button stays at the top as you scroll.',go:'quran'},
   {v:62,i:'🔠',t:'Bigger translations',d:'A− and A+ now resize the Urdu and English translations too.',go:'quran'},
-  {v:63,i:'🌙',t:'Islamic date and more times',d:'See the Islamic date, Sahri, Ishraq and Zawal on the Home screen, with all of today’s times in one table.',go:'today'}
+  {v:63,i:'🌙',t:'Islamic date and more times',d:'See the Islamic date, Sahri, Ishraq and Zawal on the Home screen, with all of today’s times in one table.',go:'today'},
+  {v:64,i:'📍',t:'Location is now optional',d:'Tap “Skip for now” on the welcome screen to use Quran, Duas and Tasbih without sharing your location.',go:'today'},
+  {v:64,i:'🕒',t:'Clock and date on top',d:'The top of the Home screen now shows the current time, day and date.',go:'today'},
+  {v:64,i:'🔢',t:'Change dhikr count quickly',d:'Tap ⋮ on any dhikr to choose how many times a day, such as 7 or 11.',go:'today'}
 ];
 const WG=[
   {i:'📖',t:'Read the Quran',d:'Read verse by verse with translation, or open the 13, 15 or 16 line Printed Quran.',go:'quran'},
